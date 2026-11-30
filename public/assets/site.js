@@ -86,4 +86,10 @@
     })
   );
   search?.addEventListener('input', update);
+
+  // Load GA4 analytics (auto-skips localhost, file:, and ?ga_exclude=1 browsers)
+  const ga = document.createElement('script');
+  ga.defer = true;
+  ga.src = '/assets/ga4.js';
+  document.head.appendChild(ga);
 })();
