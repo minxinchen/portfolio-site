@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="WP Search Lab：把 WordPress 網站的檢測證據轉為改善計畫、AI 指令與重新驗證。輸入網址直接檢測，無需 API Key。">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>WP Search Lab · Nio｜線上網站檢測</title><meta name="theme-color" content="#0b1015"><link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/wp-search-lab/">
+<title>WP Search Lab · Nio｜線上網站檢測</title><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1015"><script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;document.querySelector('meta[name="color-scheme"]').content=s;}}catch{}</script><link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/wp-search-lab/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"沒有技術背景或沒學過 SEO，也能操作這個工具嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。輸入公開網址即可開始，不需要寫程式，也不用先背技術術語。工具會把檢測結果整理成優先順序，直接對應到 WordPress 後台的調整位置與修改建議。"}},{"@type":"Question","name":"SEO、AIO、GEO 各自是什麼？差在哪裡？","acceptedAnswer":{"@type":"Answer","text":"三者對應三種被找到的管道：SEO 著重 Google 等傳統搜尋結果的排名與點擊；AIO 針對搜尋結果頂端的 AI 摘要框（AI Overviews），讓重點能被準確摘錄；GEO 則是面向 ChatGPT、Perplexity、Gemini、Claude 等對話式 AI，讓可驗證的優質內容在回答中被引用。良好的網頁結構與內容清楚度，是同時兼顧三者的共同基礎。"}},{"@type":"Question","name":"使用這個工具會修改我的網站，或需要提供後台帳密嗎？","acceptedAnswer":{"@type":"Answer","text":"不會。本工具只讀取公開網頁與 robots.txt，不需登入 WordPress，所有分析都在瀏覽器本機完成，絕不會更動你的網站內容。"}}]}</script>
 <style>/*__STYLE__*/</style>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
-<header class="portfolio-header"><a class="portfolio-logo" href="/" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a><nav aria-label="作品集導覽"><a href="/">首頁</a><a href="/projects/index.html">作品與實驗室</a><a href="/journal/index.html">技術文章</a><a href="/about.html">關於</a><a class="current-tool" href="/projects/wp-search-lab.html">作品介紹 ↗</a></nav></header>
+<header class="portfolio-header"><a class="portfolio-logo" href="/" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a><nav aria-label="作品集導覽"><a href="/">首頁</a><a href="/projects/index.html">作品與實驗室</a><a href="/journal/index.html">技術文章</a><a href="/about.html">關於</a><a class="current-tool" href="/projects/wp-search-lab.html">作品介紹 ↗</a><button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式"><span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span><span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span></button></nav></header>
 <div class="workspace">
 <aside class="sidebar">
 <a class="brand" href="#start" aria-label="WP Search Lab 首頁"><span class="brand-mark" aria-hidden="true">W<span>◦</span></span><span>WP Search Lab<small>網站改善工作台</small></span></a>
@@ -38,5 +38,6 @@
 <dialog id="reset-dialog"><h2>開始新的檢測？</h2><p>這會清除本次記憶體中的網頁、改善計畫與比較結果。請先匯出需要的報告。</p><div class="actions"><button id="cancel-reset" class="quiet">保留本次工作</button><button id="confirm-reset" class="primary">清除並開始</button></div></dialog>
 <noscript>請開啟瀏覽器的 JavaScript，才能執行本機 HTML 檢測。匯入網頁內的程式不會執行。</noscript>
 <script>/*__APP__*/</script>
+<script>(()=>{const b=document.querySelector('[data-theme-toggle]'),m=document.querySelector('meta[name="color-scheme"]');const set=v=>{const t=v==='light'?'light':'dark';document.documentElement.dataset.theme=t;if(m)m.content=t;};try{set(localStorage.getItem('color-scheme')||'dark');}catch{set('dark');}b?.addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='light'?'dark':'light';try{localStorage.setItem('color-scheme',t);}catch{}set(t);});window.addEventListener('storage',e=>{if(e.key==='color-scheme')set(e.newValue);});})();</script>
 </body>
 </html>

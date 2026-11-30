@@ -30,28 +30,27 @@
     }
   };
 
-  const applyMeta = (val) => {
-    if (meta) meta.content = val ?? 'dark';
+  const applyTheme = (val) => {
+    const mode = val === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = mode;
+    if (meta) meta.content = mode;
   };
 
-  if (meta) {
-    applyMeta(getStored() ?? 'dark');
-  }
+  applyTheme(getStored() ?? 'dark');
 
-  if (toggleBtn && meta) {
+  if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
-      const current = getStored() ?? 'dark';
+      const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
       const target = current === 'dark' ? 'light' : 'dark';
       try {
         localStorage.setItem('color-scheme', target);
       } catch {}
-      applyMeta(target);
+      applyTheme(target);
     });
 
     window.addEventListener('storage', (e) => {
       if (e.key === 'color-scheme') {
-        const v = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'dark';
-        applyMeta(v);
+        applyTheme(e.newValue === 'light' ? 'light' : 'dark');
       }
     });
   }

@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1015">
+<script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;document.querySelector('meta[name="color-scheme"]').content=s;}}catch{}</script>
 <meta name="description" content="TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：用 524 位真實公開癌症臨床資料，親手體驗切點 P-hacking、群組存活曲線比較與交叉驗證信賴區間。">
 <title>TCGA-KIRC 存活敏感度實驗室 · Nio</title>
 <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/">
@@ -13,18 +15,24 @@
 <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/">
 <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
 <style>
-:root{color-scheme:dark;--paper:#0b1015;--panel:#111820;--soft:#151e28;--ink:#eaf0f6;--muted:#8a9bb0;--brand:#34d399;--brand-dark:#4de2aa;--accent-ink:#062118;--cyan:#38bdf8;--line:#1f2b38;--line-strong:#2c3d4f;--good:#34d399;--good-bg:rgba(52,211,153,.12);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--bad:#f87171;--bad-bg:rgba(248,113,113,.13);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper)}
+:root{color-scheme:dark;--paper:#0b1015;--panel:#111820;--soft:#151e28;--header-bg:rgba(11,16,21,.86);--ink:#eaf0f6;--ink-2:#c9d5e2;--muted:#8a9bb0;--brand:#34d399;--brand-dark:#4de2aa;--brand-border:rgba(52,211,153,.35);--accent-ink:#062118;--cyan:#38bdf8;--line:#1f2b38;--line-strong:#2c3d4f;--grid:#1f2b38;--grid-5yr:#33465a;--good:#34d399;--good-bg:rgba(52,211,153,.12);--good-bd:rgba(52,211,153,.35);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--warn-bd:rgba(251,191,36,.35);--bad:#f87171;--bad-bg:rgba(248,113,113,.13);--bad-bd:rgba(248,113,113,.35);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper)}
+:root[data-theme="light"]{color-scheme:light;--paper:#f4f7f9;--panel:#ffffff;--soft:#ebf0f4;--header-bg:rgba(244,247,249,.88);--ink:#0f1720;--ink-2:#3b4b5c;--muted:#627487;--brand:#059669;--brand-dark:#047857;--brand-border:rgba(5,150,105,.32);--accent-ink:#ffffff;--cyan:#0284c7;--line:#d5dfe8;--line-strong:#b8c7d4;--grid:#e4ebf1;--grid-5yr:#b8c7d4;--good:#047857;--good-bg:#e7f6ef;--good-bd:#a7e2c8;--warn:#92400e;--warn-bg:#fef6e0;--warn-bd:#f3d58d;--bad:#b91c1c;--bad-bg:#feecec;--bad-bd:#f5bcbc}
 *{box-sizing:border-box}body{margin:0;background:var(--paper)}a{color:var(--brand)}
-.site-header{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 32px;background:rgba(11,16,21,.86);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.site-header{height:68px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 32px;background:var(--header-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.logo strong{font:700 18px/1 var(--mono);letter-spacing:-.04em}.logo strong span{color:var(--brand)}.logo small{font:600 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
-.site-header nav{display:flex;align-items:center;gap:18px}.site-header nav a{font-size:13.5px;color:#a9b7c6;text-decoration:none;padding:5px 10px;border-radius:7px}.site-header nav a:hover{color:var(--ink);background:var(--soft)}
-.site-header nav .pill-link{border:1px solid rgba(52,211,153,.35);background:var(--good-bg);border-radius:99px;padding:6px 14px;color:var(--brand);font-weight:600}
+.site-header nav{display:flex;align-items:center;gap:14px}.site-header nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:5px 10px;border-radius:7px}.site-header nav a:hover{color:var(--ink);background:var(--soft)}
+.site-header nav .pill-link{border:1px solid var(--brand-border);background:var(--good-bg);border-radius:99px;padding:6px 14px;color:var(--brand);font-weight:600}
+.theme-toggle{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);border-radius:999px;padding:6px 11px;font:500 12px/1 var(--mono);transition:border-color .15s,color .15s}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.theme-toggle .mode-dark{display:none}.theme-toggle .mode-light{display:inline-flex;align-items:center;gap:5px}
+:root[data-theme="light"] .theme-toggle .mode-light{display:none}
+:root[data-theme="light"] .theme-toggle .mode-dark{display:inline-flex;align-items:center;gap:5px}
 .wrap{max-width:1140px;margin:0 auto;padding:32px 24px 64px}
 .kicker{font:600 11.5px/1.4 var(--mono);letter-spacing:.1em;color:var(--brand);margin:0 0 8px}
 h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.5px;color:var(--ink)}
-.lead{color:#a9b7c6;max-width:780px;margin:0 0 22px;font-size:15px}
+.lead{color:var(--ink-2);max-width:780px;margin:0 0 22px;font-size:15px}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
-.tab{cursor:pointer;border:1px solid var(--line-strong);background:var(--panel);color:#a9b7c6;padding:10px 18px;border-radius:10px;font:600 14px/1.2 inherit;transition:all .12s}
+.tab{cursor:pointer;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);padding:10px 18px;border-radius:10px;font:600 14px/1.2 inherit;transition:all .12s}
 .tab:hover{border-color:var(--brand);color:var(--ink)}
 .tab.active{background:var(--brand);border-color:var(--brand);color:var(--accent-ink);font-weight:700}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:20px;align-items:start}
@@ -41,26 +49,26 @@ h1{font-size:30px;line-height:1.3;margin:0 0 10px;letter-spacing:-.5px;color:var
 input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer}
 .svg-wrap{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden}
 svg{width:100%;height:auto;display:block}
-.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:#a9b7c6}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12px;color:var(--ink-2)}
 .legend-item{display:inline-flex;align-items:center;gap:6px}.dot{width:11px;height:11px;border-radius:3px;display:inline-block}
 .grade-card{border-radius:12px;padding:16px 18px;border:1px solid var(--line);margin-bottom:14px}
-.grade-card.good{background:var(--good-bg);border-color:rgba(52,211,153,.35);color:var(--good)}
-.grade-card.warn{background:var(--warn-bg);border-color:rgba(251,191,36,.35);color:var(--warn)}
-.grade-card.bad{background:var(--bad-bg);border-color:rgba(248,113,113,.35);color:var(--bad)}
+.grade-card.good{background:var(--good-bg);border-color:var(--good-bd);color:var(--good)}
+.grade-card.warn{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn)}
+.grade-card.bad{background:var(--bad-bg);border-color:var(--bad-bd);color:var(--bad)}
 .grade-badge{font:700 11px/1.2 var(--mono);letter-spacing:.8px;text-transform:uppercase}
 .grade-card strong{display:block;font-size:21px;margin:4px 0}
 .grade-card p{margin:0;font-size:13px;color:var(--ink)}
 .kv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
 .kv{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
 .kv span{display:block;font:500 11px/1.3 var(--mono);color:var(--muted)}.kv b{display:block;font:700 17px/1.3 var(--mono);margin-top:2px;color:var(--ink)}
-.savant-row{margin-bottom:12px}.savant-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;color:#a9b7c6}
+.savant-row{margin-bottom:12px}.savant-head{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;color:var(--ink-2)}
 .savant-track{height:12px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
 .savant-fill{height:100%;border-radius:99px;transition:width .2s}
 .scan-strip{display:flex;gap:2px;height:26px;align-items:flex-end;margin:10px 0 6px}
 .scan-bar{flex:1;border-radius:3px 3px 0 0;min-height:4px;cursor:pointer;transition:opacity .12s}
 .scan-bar:hover{opacity:.75}
-.callout{background:var(--soft);border-left:3px solid var(--brand);border-radius:8px;padding:13px 16px;font-size:13px;color:#c9d5e2;margin-top:12px}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;color:#c9d5e2}th{background:var(--soft);color:var(--muted);font:600 12px/1.3 var(--mono)}
+.callout{background:var(--soft);border-left:3px solid var(--brand);border-radius:8px;padding:13px 16px;font-size:13px;color:var(--ink-2);margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;color:var(--ink-2)}th{background:var(--soft);color:var(--muted);font:600 12px/1.3 var(--mono)}
 .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font:500 12px/1.6 var(--mono);color:var(--muted)}
 .hidden{display:none}
 @media(max-width:860px){.grid{grid-template-columns:1fr}.site-header{padding:0 16px}.site-header nav a:not(.pill-link){display:none}}
@@ -74,6 +82,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;
     <a href="/projects/index.html">作品</a>
     <a href="/tools/wp-search-lab/">WP Search Lab</a>
     <a class="pill-link" href="/projects/nera.html">研究說明 ↗</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+      <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+      <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+    </button>
   </nav>
 </header>
 
@@ -196,7 +208,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 8px;
 </main>
 
 <script>
-const COLORS = ['#34d399', '#38bdf8', '#fbbf24', '#f87171'];
+const COLORS = ['var(--brand)', 'var(--cyan)', 'var(--warn)', 'var(--bad)'];
 
 function erfc(x) {
   const z = Math.abs(x), t = 1 / (1 + 0.5 * z);
@@ -268,13 +280,13 @@ function renderKmSvg(targetId, legendId, series) {
   let grid = '';
   for (const pct of [0, 0.25, 0.5, 0.75, 1]) {
     const yy = y(pct).toFixed(1);
-    grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="#1f2b38" stroke-width="1"/>`;
-    grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="#8a9bb0">${Math.round(pct * 100)}%</text>`;
+    grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid)" stroke-width="1"/>`;
+    grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(pct * 100)}%</text>`;
   }
   for (const yr of [0, 1, 3, 5, 8, 10]) {
     const xx = x(yr * 365).toFixed(1);
-    grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="${yr === 5 ? '#33465a' : '#19232e'}" stroke-dasharray="${yr === 5 ? '4 4' : ''}" stroke-width="1"/>`;
-    grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#8a9bb0">${yr}年</text>`;
+    grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="${yr === 5 ? 'var(--grid-5yr)' : 'var(--grid)'}" stroke-dasharray="${yr === 5 ? '4 4' : ''}" stroke-width="1"/>`;
+    grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">${yr}年</text>`;
   }
   let paths = '';
   series.forEach((s, idx) => {
@@ -349,7 +361,7 @@ function renderPhack() {
   const strip = document.getElementById('scan-strip');
   strip.innerHTML = scans.map(s => {
     const score = s.valid ? Math.min(100, Math.round(-Math.log10(Math.max(s.p, 1e-6)) * 18)) : 8;
-    const bg = !s.valid ? '#1f2b38' : s.c === cut ? '#34d399' : s.p < 0.05 ? '#38bdf8' : '#2c3d4f';
+    const bg = !s.valid ? 'var(--line)' : s.c === cut ? 'var(--brand)' : s.p < 0.05 ? 'var(--cyan)' : 'var(--line-strong)';
     return `<div class="scan-bar" data-cut="${s.c}" title="${s.c} 歲：p = ${fmtP(s.p)}" style="height:${Math.max(16, score)}%;background:${bg}"></div>`;
   }).join('');
 }
@@ -397,14 +409,14 @@ function renderCp04() {
 
   const W = 520, H = 190, minX = -0.025, maxX = 0.045;
   const x = v => 120 + ((v - minX) / (maxX - minX)) * (W - 150);
-  let svg = `<line x1="${x(0).toFixed(1)}" y1="16" x2="${x(0).toFixed(1)}" y2="${H - 30}" stroke="#f87171" stroke-dasharray="4 4" stroke-width="1.5"/>`;
-  svg += `<text x="${x(0).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#f87171" font-weight="700">0（無改善）</text>`;
+  let svg = `<line x1="${x(0).toFixed(1)}" y1="16" x2="${x(0).toFixed(1)}" y2="${H - 30}" stroke="var(--bad)" stroke-dasharray="4 4" stroke-width="1.5"/>`;
+  svg += `<text x="${x(0).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--bad)" font-weight="700">0（無改善）</text>`;
   times.forEach(([k, label], i) => {
     const y = 44 + i * 44, d = diff[k];
-    svg += `<text x="108" y="${y + 4}" text-anchor="end" font-size="12" fill="#eaf0f6" font-weight="600">${label.split('（')[0]}</text>`;
-    svg += `<line x1="${x(d.dAUC_CI_NB[0]).toFixed(1)}" y1="${y}" x2="${x(d.dAUC_CI_NB[1]).toFixed(1)}" y2="${y}" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>`;
-    svg += `<circle cx="${x(d.dAUC).toFixed(1)}" cy="${y}" r="6" fill="#34d399"/>`;
-    svg += `<text x="${x(d.dAUC_CI_NB[1]) + 8}" y="${y + 4}" font-size="11" fill="#8a9bb0">${d.dAUC >= 0 ? '+' : ''}${d.dAUC.toFixed(3)}</text>`;
+    svg += `<text x="108" y="${y + 4}" text-anchor="end" font-size="12" fill="var(--ink)" font-weight="600">${label.split('（')[0]}</text>`;
+    svg += `<line x1="${x(d.dAUC_CI_NB[0]).toFixed(1)}" y1="${y}" x2="${x(d.dAUC_CI_NB[1]).toFixed(1)}" y2="${y}" stroke="var(--cyan)" stroke-width="4" stroke-linecap="round"/>`;
+    svg += `<circle cx="${x(d.dAUC).toFixed(1)}" cy="${y}" r="6" fill="var(--brand)"/>`;
+    svg += `<text x="${x(d.dAUC_CI_NB[1]) + 8}" y="${y + 4}" font-size="11" fill="var(--muted)">${d.dAUC >= 0 ? '+' : ''}${d.dAUC.toFixed(3)}</text>`;
   });
   document.getElementById('forest-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="ΔAUC 95% 信賴區間森林圖">${svg}</svg>`;
 }
@@ -449,6 +461,22 @@ document.addEventListener('click', e => {
   }
 });
 document.getElementById('cut-slider').addEventListener('input', renderPhack);
+(() => {
+  const b = document.querySelector('[data-theme-toggle]');
+  const m = document.querySelector('meta[name="color-scheme"]');
+  const set = v => {
+    const t = v === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    if (m) m.content = t;
+  };
+  try { set(localStorage.getItem('color-scheme') || 'dark'); } catch { set('dark'); }
+  b?.addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    try { localStorage.setItem('color-scheme', t); } catch {}
+    set(t);
+  });
+  window.addEventListener('storage', e => { if (e.key === 'color-scheme') set(e.newValue); });
+})();
 </script>
 </body>
 </html>

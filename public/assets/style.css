@@ -14,6 +14,7 @@
   --accent-dark: #34d399;
   --accent-hover-dark: #4de2aa;
   --accent-soft-dark: rgba(52, 211, 153, 0.12);
+  --accent-border-dark: rgba(52, 211, 153, 0.28);
   --accent-ink-dark: #062118;
   --earth-dark: #38bdf8;
   --earth-soft-dark: rgba(56, 189, 248, 0.12);
@@ -24,19 +25,20 @@
   --header-bg-dark: rgba(11, 16, 21, 0.84);
   --shadow-dark: 0 18px 42px rgba(0, 0, 0, 0.42);
 
-  /* Light tokens (Optional toggle) */
-  --bg-light: #f6f8fa;
+  /* Light tokens (First-class Research Lab Light) */
+  --bg-light: #f4f7f9;
   --surface-light: #ffffff;
-  --surface-alt-light: #eef2f6;
-  --surface-code-light: #e7edf3;
-  --ink-light: #111922;
-  --ink-2-light: #3d4d5c;
-  --mute-light: #647485;
-  --line-light: #d7e0e8;
-  --line-strong-light: #bcc8d4;
+  --surface-alt-light: #ebf0f4;
+  --surface-code-light: #e5ecf1;
+  --ink-light: #0f1720;
+  --ink-2-light: #3b4b5c;
+  --mute-light: #627487;
+  --line-light: #d5dfe8;
+  --line-strong-light: #b8c7d4;
   --accent-light: #059669;
   --accent-hover-light: #047857;
   --accent-soft-light: rgba(5, 150, 105, 0.1);
+  --accent-border-light: rgba(5, 150, 105, 0.3);
   --accent-ink-light: #ffffff;
   --earth-light: #0284c7;
   --earth-soft-light: rgba(2, 132, 199, 0.1);
@@ -44,8 +46,8 @@
   --inv-bg-light: #0f1720;
   --inv-ink-light: #f1f5f9;
   --inv-mute-light: #a5b4c4;
-  --header-bg-light: rgba(246, 248, 250, 0.86);
-  --shadow-light: 0 14px 34px rgba(15, 23, 32, 0.07);
+  --header-bg-light: rgba(244, 247, 249, 0.88);
+  --shadow-light: 0 14px 34px rgba(15, 23, 32, 0.08);
 
   /* Semantic tokens (Dark-first default matching Proposal A) */
   --bg: var(--bg-dark);
@@ -60,6 +62,7 @@
   --accent: var(--accent-dark);
   --accent-hover: var(--accent-hover-dark);
   --accent-soft: var(--accent-soft-dark);
+  --accent-border: var(--accent-border-dark);
   --accent-ink: var(--accent-ink-dark);
   --earth: var(--earth-dark);
   --earth-soft: var(--earth-soft-dark);
@@ -79,6 +82,7 @@
   accent-color: var(--accent);
 }
 
+:root[data-theme="light"],
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
   --bg: var(--bg-light);
@@ -93,6 +97,7 @@
   --accent: var(--accent-light);
   --accent-hover: var(--accent-hover-light);
   --accent-soft: var(--accent-soft-light);
+  --accent-border: var(--accent-border-light);
   --accent-ink: var(--accent-ink-light);
   --earth: var(--earth-light);
   --earth-soft: var(--earth-soft-light);
@@ -269,7 +274,9 @@ main { overflow-x: clip; }
 /* Dark-first toggle icon visibility */
 .theme-toggle .mode-dark { display: none; }
 .theme-toggle .mode-light { display: inline-flex; align-items: center; gap: 5px; }
+:root[data-theme="light"] .theme-toggle .mode-light,
 :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .mode-light { display: none; }
+:root[data-theme="light"] .theme-toggle .mode-dark,
 :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-toggle .mode-dark { display: inline-flex; align-items: center; gap: 5px; }
 
 .menu-toggle {
@@ -340,7 +347,7 @@ main { overflow-x: clip; }
   align-items: center;
   color: var(--accent);
   background: var(--accent-soft);
-  border: 1px solid rgba(52, 211, 153, 0.24);
+  border: 1px solid var(--accent-border);
   border-radius: 999px;
   padding: 4px 12px;
   font-family: var(--mono);
@@ -498,7 +505,7 @@ main { overflow-x: clip; }
   justify-content: space-between;
   gap: 12px;
   background: var(--accent-soft);
-  border: 1px solid rgba(52, 211, 153, 0.24);
+  border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   padding: 11px 14px;
   font-family: var(--mono);
@@ -851,7 +858,7 @@ main { overflow-x: clip; }
   height: 52px;
   border-radius: 12px;
   background: var(--accent-soft);
-  border: 1px solid rgba(52, 211, 153, 0.24);
+  border: 1px solid var(--accent-border);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1186,7 +1193,7 @@ main { overflow-x: clip; }
 /* CTA & Footer */
 .cta {
   margin: 36px 0 0;
-  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 60%, rgba(52, 211, 153, 0.08) 100%);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 65%, var(--accent-soft) 100%);
   color: var(--ink);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
