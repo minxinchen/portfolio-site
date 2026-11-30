@@ -17,10 +17,9 @@
     );
   }
 
-  // Two-state color-scheme toggle (modern-web-guidance: dark-mode-toggle)
+  // Two-state color-scheme toggle (Dark-first default matching Proposal A)
   const meta = document.querySelector('meta[name="color-scheme"]');
   const toggleBtn = document.querySelector('[data-theme-toggle]');
-  const mql = window.matchMedia('(prefers-color-scheme: dark)');
 
   const getStored = () => {
     try {
@@ -32,30 +31,26 @@
   };
 
   const applyMeta = (val) => {
-    if (meta) meta.content = val ?? 'light dark';
+    if (meta) meta.content = val ?? 'dark';
   };
+
+  if (meta) {
+    applyMeta(getStored() ?? 'dark');
+  }
 
   if (toggleBtn && meta) {
     toggleBtn.addEventListener('click', () => {
-      const systemScheme = mql.matches ? 'dark' : 'light';
-      const currentRendered = getStored() ?? systemScheme;
-      const target = currentRendered === 'dark' ? 'light' : 'dark';
+      const current = getStored() ?? 'dark';
+      const target = current === 'dark' ? 'light' : 'dark';
       try {
-        if (target === systemScheme) {
-          localStorage.removeItem('color-scheme');
-          applyMeta(null);
-        } else {
-          localStorage.setItem('color-scheme', target);
-          applyMeta(target);
-        }
-      } catch {
-        applyMeta(target);
-      }
+        localStorage.setItem('color-scheme', target);
+      } catch {}
+      applyMeta(target);
     });
 
     window.addEventListener('storage', (e) => {
       if (e.key === 'color-scheme') {
-        const v = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null;
+        const v = e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : 'dark';
         applyMeta(v);
       }
     });

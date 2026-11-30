@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="description" content="Nio Chen｜以人機協作，將生醫資料、B2B 網站優化與 AI 工作流做成可操作的工具與實測筆記。">
   <title>Nio Chen｜人機協作：可驗證工具與跨領域實測筆記</title>
@@ -43,103 +43,213 @@
         <div class="hero-copy">
           <span class="eyebrow">NIO CHEN · HUMAN–AI COLLABORATION</span>
           <h1>以人機協作，把跨領域問題做成<em>可驗證的工具與實測筆記。</em></h1>
-          <p class="hero-sub">我是 Nio（陳明昕），生醫資訊背景，歷經醫材臨床支援與 B2B 技術行銷。無論面對生醫資料、網站效能還是 AI 流程，我都採用同一套人機協作方法：人負責定義真實問題與驗收邊界，搭配開源套件與 AI 加速實作，再用公開資料與測試檢驗結果。</p>
+          <p class="hero-sub">生醫資訊背景 × 醫材臨床支援 × B2B 技術行銷。人負責定義真實問題與驗收邊界，搭配開源套件與 AI 加速實作，再用公開資料與自動化測試檢驗結果。</p>
           <div class="hero-actions">
             <a class="round-link" href="tools/wp-search-lab/">開啟 WP Search Lab ↗</a>
-            <a class="round-link alt" href="tools/survival-evidence-lab/">TCGA-KIRC 實驗室</a>
-            <a class="round-link alt" href="journal/index.html">看 7 篇實戰筆記</a>
+            <a class="round-link alt" href="#journal">看 7 篇實戰筆記 ↓</a>
           </div>
           <div class="hero-foot">
-            <span class="dash"></span>
-            <span>人機協作實踐 · 生醫資料驗證 · B2B 網站優化 · 工作流設計</span>
+            <span><i aria-hidden="true"></i>2 個免登入線上工具</span>
+            <span><i aria-hidden="true"></i>公開資料交叉驗證</span>
+            <span><i aria-hidden="true"></i>43 項自動化回歸測試</span>
           </div>
         </div>
 
-        <aside class="spec-panel" aria-label="人機協作三步驟分工">
-          <div class="spec-bar">
-            <span class="spec-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>method // human-ai-workflow</span>
+        <aside class="evidence-panel" aria-label="人機協作與驗證總覽">
+          <div class="evidence-bar">
+            <span>workflow // human-ai-verification</span>
+            <span class="evidence-badge">43/43 TESTS PASS</span>
           </div>
-          <div class="spec-body">
-            <div class="spec-row">
-              <div class="spec-row-head"><span>01 / HUMAN</span><span class="tag-earth">DEFINE &amp; DECIDE</span></div>
-              <strong>定義現場問題與驗收邊界</strong>
-              <p>從跨領域現場痛點出發，先訂出可量測的成功條件、停止條件與不應跨越的推論界線。</p>
+          <div class="evidence-body">
+            <div class="ev-card">
+              <div class="ev-head">
+                <span>人機協作三階段邊界</span>
+                <span class="ev-tag">METHOD</span>
+              </div>
+              <div class="mini-flow-stack" style="margin-top:4px">
+                <div class="mini-flow-node"><i></i><span><strong>01 HUMAN</strong> — 定義現場問題、驗收標準與推論界線</span></div>
+                <div class="mini-flow-node cyan"><i></i><span><strong>02 AI + OPEN SOURCE</strong> — 開源選型與快速互動原型</span></div>
+                <div class="mini-flow-node"><i></i><span><strong>03 VERIFY</strong> — 公開資料交叉驗證，保留陰性結論</span></div>
+              </div>
             </div>
-            <div class="spec-row">
-              <div class="spec-row-head"><span>02 / AI + OPEN SOURCE</span><span class="tag-earth">BUILD FAST</span></div>
-              <strong>開源選型與 AI 協作原型</strong>
-              <p>優先整合成熟開源元件並核對授權，透過 AI 協作快速把想法做成免登入、可直接操作的網頁工具。</p>
-            </div>
-            <div class="spec-row">
-              <div class="spec-row-head"><span>03 / VERIFICATION</span><span class="tag-earth">TEST &amp; AUDIT</span></div>
-              <strong>公開資料實測與自動化檢查</strong>
-              <p>用真實資料、自動化測試與交叉驗證抓出模型誤判，誠實保留陰性結論與能力限制。</p>
-            </div>
+
+            <a class="ev-card" href="tools/survival-evidence-lab/">
+              <div class="ev-head">
+                <span>TCGA-KIRC 腎細胞癌存活敏感度</span>
+                <span class="ev-tag">N=524 · PYTHON/R</span>
+              </div>
+              <svg viewBox="0 0 340 68" width="100%" height="68" role="img" aria-label="TCGA-KIRC 存活曲線示意預覽">
+                <line x1="8" y1="14" x2="332" y2="14" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+                <line x1="8" y1="36" x2="332" y2="36" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+                <line x1="8" y1="58" x2="332" y2="58" stroke="currentColor" stroke-opacity="0.12"/>
+                <polyline fill="none" stroke="var(--accent)" stroke-width="2.2" points="10,12 68,12 68,17 132,17 132,24 204,24 204,29 278,29 278,34 330,34"/>
+                <polyline fill="none" stroke="var(--earth)" stroke-width="2.2" points="10,12 54,12 54,23 112,23 112,34 176,34 176,44 248,44 248,52 330,52"/>
+              </svg>
+            </a>
+
+            <a class="ev-ci-strip" href="tools/wp-search-lab/">
+              <div>
+                <strong>WP Search Lab 線上體檢台</strong>
+                <small>parse5 · Readability · robots-parser · CI</small>
+              </div>
+              <span class="ev-ci-pass">開啟工具 ↗</span>
+            </a>
           </div>
         </aside>
       </div>
     </section>
 
-    <section class="section section-band" id="projects">
+    <section class="section section-band" id="tools">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="smallcaps">01 / LIVE TOOLS &amp; CASE STUDIES</span>
-            <h2>人機協作的實際產出：互動工具與案例</h2>
+            <span class="smallcaps">01 / LIVE TOOLS</span>
+            <h2>線上可互動工具</h2>
+            <p>不只呈現結論，直接把免登入、可操作的驗證工具交付給讀者。</p>
           </div>
           <a class="tiny-link" href="projects/index.html">全部作品與 GitHub 實驗室</a>
         </div>
 
-        <div class="project-stack">
-          <a class="project-card project-featured" href="tools/wp-search-lab/">
-            <div class="project-body">
-              <div class="project-meta"><span>LIVE TOOL · 網站搜尋體檢</span><span>可直接操作</span></div>
-              <h3>WP Search Lab</h3>
-              <p>給不懂程式的 WordPress 經營者使用的免費體檢台：支援單頁與全站 10 頁抽樣、內鏈建議、Google 速度與 SEO 分數、跨日存檔與前後驗證。</p>
-              <div class="project-tags"><span>全站 10 頁抽樣</span><span>內鏈建議</span><span>速度與 SEO 檢測</span><span>自動化測試＋CI</span></div>
+        <div class="tool-showcase-grid">
+          <article class="tool-card">
+            <div class="tool-preview" aria-hidden="true">
+              <div class="tool-preview-bar">
+                <span class="tool-dots"><i></i><i></i><i></i><span>wp-search-lab // audit</span></span>
+                <span class="tool-preview-tag">CLIENT-SIDE</span>
+              </div>
+              <div class="tool-preview-body">
+                <div class="mini-seo-grid">
+                  <svg viewBox="0 0 76 76" width="76" height="76">
+                    <circle cx="38" cy="38" r="30" fill="none" stroke="var(--line-strong)" stroke-width="6"/>
+                    <circle cx="38" cy="38" r="30" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="168 188" stroke-linecap="round" transform="rotate(-90 38 38)"/>
+                    <text x="38" y="39" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,monospace" font-size="18" font-weight="700">94</text>
+                    <text x="38" y="52" text-anchor="middle" fill="var(--mute)" font-family="ui-monospace,monospace" font-size="8">SEO / CWV</text>
+                  </svg>
+                  <div class="mini-serp">
+                    <small>example.org › product-spec</small>
+                    <strong>SERP 標題與摘要預覽檢查</strong>
+                    <span>自動比對 Canonical、H1、內鏈孤島與行動版速度分數…</span>
+                  </div>
+                </div>
+                <div class="mini-log-list">
+                  <div class="mini-log-row"><span>Sitemap 10 頁抽樣與內鏈建議</span><b>PASS</b></div>
+                  <div class="mini-log-row"><span>GSC 未索引網址一鍵分流</span><b>READY</b></div>
+                </div>
+              </div>
             </div>
-            <div class="card-foot"><span>開啟線上工具（免登入）</span><span aria-hidden="true">↗</span></div>
-          </a>
-
-          <a class="project-card project-featured" href="tools/survival-evidence-lab/">
-            <div class="project-body">
-              <div class="project-meta"><span>LIVE TOOL · 生醫臨床資料（N=524）</span><span>可直接操作</span></div>
-              <h3>TCGA-KIRC 存活敏感度實驗室</h3>
-              <p>以 524 位腎細胞癌公開臨床資料打造的互動實驗台：拖動年齡切點觀察統計假象如何產生，並直接檢視 Python／R 交叉驗證後的陰性結論。</p>
-              <div class="project-tags"><span>切點滑桿</span><span>存活曲線</span><span>Python／R 交叉驗證</span><span>靜態預計算</span></div>
+            <h3>WP Search Lab</h3>
+            <p>給不懂程式的 WordPress 經營者使用的免費體檢台：支援單頁與全站 10 頁抽樣、內鏈建議、Google 速度與 SEO 分數、跨日存檔與前後驗證。</p>
+            <div class="project-tags">
+              <span>全站 10 頁抽樣</span>
+              <span>內鏈建議</span>
+              <span>速度與 SEO 檢測</span>
+              <span>42 項測試＋CI</span>
             </div>
-            <div class="card-foot"><span>開啟存活敏感度實驗室</span><span aria-hidden="true">↗</span></div>
-          </a>
+            <a class="round-link block" href="tools/wp-search-lab/">開啟線上工具（免登入）↗</a>
+          </article>
 
-          <a class="project-card" href="projects/b2b-multilingual-seo.html">
-            <div class="project-body">
-              <div class="project-meta"><span>CASE STUDY · B2B 多語網站</span><span>去識別案例</span></div>
+          <article class="tool-card">
+            <div class="tool-preview" aria-hidden="true">
+              <div class="tool-preview-bar">
+                <span class="tool-dots"><i></i><i></i><i></i><span>tcga-kirc // survival-lab</span></span>
+                <span class="tool-preview-tag cyan">N=524 CLINICAL</span>
+              </div>
+              <div class="tool-preview-body">
+                <svg viewBox="0 0 360 104" width="100%" height="104">
+                  <line x1="12" y1="18" x2="348" y2="18" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+                  <line x1="12" y1="50" x2="348" y2="50" stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="3 4"/>
+                  <line x1="12" y1="84" x2="348" y2="84" stroke="currentColor" stroke-opacity="0.15"/>
+                  <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="14,16 74,16 74,23 142,23 142,31 224,31 224,39 296,39 296,45 346,45"/>
+                  <polyline fill="none" stroke="var(--earth)" stroke-width="2.4" points="14,16 62,16 62,32 126,32 126,48 196,48 196,62 268,62 268,74 346,74"/>
+                </svg>
+                <div class="mini-slider-box">
+                  <div class="mini-slider-head"><span>Age Cutoff Sensitivity</span><b>Python / R 交叉驗證</b></div>
+                  <div class="mini-slider-track">
+                    <div class="mini-slider-fill"></div>
+                    <div class="mini-slider-thumb"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3>TCGA-KIRC 存活敏感度實驗室</h3>
+            <p>以 524 位腎細胞癌公開臨床資料打造的互動實驗台：拖動年齡切點觀察統計假象如何產生，並直接檢視 Python／R 交叉驗證後的陰性結論。</p>
+            <div class="project-tags">
+              <span>切點滑桿</span>
+              <span>存活曲線</span>
+              <span>Python／R 交叉驗證</span>
+              <span>靜態預計算</span>
+            </div>
+            <a class="round-link alt block" href="tools/survival-evidence-lab/">開啟存活敏感度實驗室 ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="smallcaps">02 / CASE STUDIES</span>
+            <h2>代表案例與成效驗證</h2>
+            <p>保留真實量測過程、分工邊界與陰性結論，不包裝未驗證數字。</p>
+          </div>
+          <a class="tiny-link" href="projects/index.html">查看完整索引</a>
+        </div>
+
+        <div class="case-strip-stack">
+          <a class="case-strip" href="projects/b2b-multilingual-seo.html">
+            <div class="case-strip-left">
+              <span class="smallcaps">PERFORMANCE ENGINEERING · 去識別案例</span>
               <h3>B2B 工業多語網站優化</h3>
-              <p>整理多語系產品規格、排查未索引頁面與舊轉址，並透過首屏隔離測試將行動版載入時間（LCP）由 13.10 秒降至 2.72 秒。</p>
-              <div class="project-tags"><span>LCP 13.1s → 2.72s</span><span>隔離測試</span><span>多語系網站</span></div>
+              <div class="big-metric">
+                13.10s → 2.72s
+                <small>Mobile LCP 首屏隔離測試紀錄</small>
+              </div>
             </div>
-            <div class="card-foot"><span>查看量測紀錄</span><span aria-hidden="true">↗</span></div>
+            <div class="case-strip-right">
+              <p>整理多語系產品規格、排查 GSC 未索引頁面與舊轉址內鏈，並透過首屏隔離測試定位真正拖慢行動版載入的關鍵瓶頸，將 Mobile LCP 由 13.10 秒壓降至 2.72 秒。</p>
+              <div class="case-strip-foot">
+                <div class="project-tags" style="margin-bottom:0">
+                  <span>LCP 13.1s → 2.72s</span>
+                  <span>隔離測試</span>
+                  <span>多語系網站</span>
+                </div>
+                <span class="tiny-link">查看量測紀錄</span>
+              </div>
+            </div>
           </a>
 
-          <a class="project-card" href="projects/wp-search-lab.html">
-            <div class="project-body">
-              <div class="project-meta"><span>ARCHITECTURE · 人與開源分工</span><span>設計紀錄</span></div>
-              <h3>WP Search Lab 產品設計與分工</h3>
-              <p>說明如何區分個人產品決策、開源解析元件與 AI 協作實作，以及用真實網站測試修掉 3 類常見誤判的過程。</p>
-              <div class="project-tags"><span>開源整合</span><span>安全邊界</span><span>回歸測試</span></div>
+          <a class="case-strip" href="projects/wp-search-lab.html">
+            <div class="case-strip-left">
+              <span class="smallcaps">HUMAN-IN-THE-LOOP DESIGN · 設計紀錄</span>
+              <h3>WP Search Lab 產品設計與開源分工</h3>
+              <div class="mini-flow-stack" aria-hidden="true">
+                <div class="mini-flow-node"><i></i><span>01 Human：定義問題、安全邊界與驗收規則</span></div>
+                <div class="mini-flow-node cyan"><i></i><span>02 Open Source：parse5 / Readability / robots-parser</span></div>
+                <div class="mini-flow-node"><i></i><span>03 Automated CI：42 項回歸測試防誤判</span></div>
+              </div>
             </div>
-            <div class="card-foot"><span>閱讀設計與授權分工</span><span aria-hidden="true">↗</span></div>
+            <div class="case-strip-right">
+              <p>完整拆解如何區分個人產品決策、成熟開源解析元件（保留授權宣告）與 AI 協作實作，並記錄用真實 WordPress 網站實測修掉 3 類常見誤判的過程。</p>
+              <div class="case-strip-foot">
+                <div class="project-tags" style="margin-bottom:0">
+                  <span>開源整合</span>
+                  <span>安全邊界</span>
+                  <span>回歸測試</span>
+                </div>
+                <span class="tiny-link">閱讀設計與授權分工</span>
+              </div>
+            </div>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="section" id="journal">
+    <section class="section section-band" id="journal">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="smallcaps">02 / FIELD NOTES</span>
+            <span class="smallcaps">03 / FIELD NOTES</span>
             <h2>近期實戰文章</h2>
           </div>
           <a class="tiny-link" href="journal/index.html">全部 7 篇文章</a>
@@ -174,7 +284,7 @@
       <div class="container">
         <div class="cta">
           <div>
-            <span class="smallcaps">CONTACT</span>
+            <span class="smallcaps">COLLABORATION &amp; EXCHANGE</span>
             <h2>歡迎交流人機協作、資料驗證或合作機會</h2>
             <p>可以直接來信，或從 GitHub 查看各實驗室的原始碼與測試紀錄。</p>
           </div>
