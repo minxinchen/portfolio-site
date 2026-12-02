@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="lab-dark" data-density="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="拼圖式輕量 B2B CRM 與業務工作台：SVG 互動拼圖流程、項目型錄 CRUD、階段閘門、停滯警示、銷售流速、甘特圖與 Google Sheets 後台。">
+  <title>PuzzleCRM Studio · Nio Chen</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="btn ghost sm" href="/projects/index.html" style="padding:4px 8px">← 作品</a>
+      <div class="brand-mark">P.</div>
+      <div class="brand-title">
+        <strong id="ws-title-display">PuzzleCRM Studio</strong>
+        <small id="ws-id-display">ws: local-default · 零月費高響應</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="sync-pill" id="sync-pill">
+        <span class="sync-dot"></span>
+        <span id="sync-label">Local 模式</span>
+      </span>
+      <button class="btn sm" id="btn-wp-form" type="button">WP 進線模擬</button>
+      <button class="btn sm" id="btn-open-settings" type="button">⚙ 外觀與設定</button>
+      <button class="btn primary sm" id="btn-new-record" type="button">＋ 新增案件</button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Signature Interactive SVG + Vibe Motion Puzzle Flow Canvas -->
+    <section class="puzzle-canvas" id="puzzle-canvas" aria-label="拼圖式模組流程區">
+      <div class="puzzle-head">
+        <div class="puzzle-head-left">
+          <h2>🧩 互動拼圖工作流（點擊拼圖塊，即時串起資料流與下方功能）</h2>
+          <span class="puzzle-sub" id="puzzle-active-summary">已接上 10 / 10 塊拼圖</span>
+        </div>
+        <button class="btn ghost sm" id="btn-collapse-puzzle" type="button">收合拼圖區</button>
+      </div>
+      <div class="puzzle-flow-wrap" id="puzzle-flow-wrap">
+        <svg class="puzzle-svg-bg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path id="flow-1-2" class="flow-line active" d="M 270 60 C 315 60, 315 60, 360 60" />
+          <path id="flow-2-3" class="flow-line active" d="M 580 60 C 625 60, 625 60, 670 60" />
+          <path id="flow-3-4" class="flow-line active" d="M 890 60 C 935 60, 935 60, 980 60" />
+        </svg>
+        <div class="puzzle-zones" id="puzzle-zones"></div>
+      </div>
+    </section>
+
+    <!-- Sales Velocity & Core KPI Strip -->
+    <section class="kpi-strip" id="kpi-strip" aria-label="銷售流速與關鍵指標"></section>
+
+    <!-- Clean Workspace Tabs & Filters -->
+    <section class="toolbar">
+      <div class="view-tabs" id="view-tabs" role="tablist">
+        <button class="view-tab active" data-view="kanban" role="tab" type="button">階段看板 Pipeline</button>
+        <button class="view-tab" data-view="items" role="tab" type="button">項目型錄 Items CRUD</button>
+        <button class="view-tab" data-view="insights" role="tab" type="button">甘特圖與流速 Insights</button>
+        <button class="view-tab" data-view="table" role="tab" type="button">表格 Table</button>
+        <button class="view-tab" data-view="faq" role="tab" type="button">延伸實戰 FAQ</button>
+      </div>
+
+      <div class="filter-bar">
+        <input class="search-input" id="search-input" type="search" placeholder="搜尋案件、代理商、終端、標籤…">
+        <select class="select-input" id="category-filter" aria-label="依自訂類別篩選">
+          <option value="">全部類別</option>
+        </select>
+        <button class="btn sm" id="btn-open-cf-modal" type="button">＋ 自訂類別／欄位</button>
+      </div>
+    </section>
+
+    <section id="view-root" aria-live="polite"></section>
+  </main>
+
+  <div class="toast hidden" id="toast" role="alert">
+    <strong id="toast-title">STAGE EXIT GATE</strong>
+    <span id="toast-body"></span>
+  </div>
+
+  <!-- Case / Deal CRUD Drawer (with Dealer/End User, Linked Items, Quote Versioning, Immutable Activity Log) -->
+  <div class="overlay hidden" id="record-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="drawer-title">案件詳情</h2>
+        <button class="btn sm ghost" id="btn-close-drawer" type="button">✕ 關閉</button>
+      </div>
+      <form id="record-form" class="form-grid">
+        <input type="hidden" name="id">
+        <div class="field full">
+          <label>案件名稱 *</label>
+          <input name="name" required maxlength="120" placeholder="例：企業年約導入專案">
+        </div>
+        <div class="field">
+          <label>主公司／客戶</label>
+          <input name="company" maxlength="120" placeholder="例：晨光雲端科技">
+        </div>
+        <div class="field">
+          <label>聯絡 Email</label>
+          <input name="email" type="email" maxlength="120">
+        </div>
+
+        <!-- B2B Dual Customer (Dealer + End User) -->
+        <div class="field b2b-only">
+          <label>合作夥伴／代理（選填）</label>
+          <input name="dealer" maxlength="120" placeholder="例：亞太整合夥伴">
+        </div>
+        <div class="field b2b-only">
+          <label>終端客戶（選填）</label>
+          <input name="endUser" maxlength="120" placeholder="例：晨光雲端科技">
+        </div>
+
+        <div class="field">
+          <label>目前階段（受 Exit Criteria 保護）</label>
+          <select name="stage" id="form-stage-select"></select>
+        </div>
+        <div class="field">
+          <label>預估金額（NT$）</label>
+          <input name="value" type="number" min="0" step="100" value="0">
+        </div>
+        <div class="field">
+          <label>開始日（甘特圖）</label>
+          <input name="startDate" type="date">
+        </div>
+        <div class="field">
+          <label>預計結案／到期日</label>
+          <input name="dueDate" type="date">
+        </div>
+        <div class="field">
+          <label>負責人</label>
+          <input name="owner" maxlength="40" placeholder="Nio">
+        </div>
+        <div class="field">
+          <label>標籤（逗號分隔）</label>
+          <input name="tags" placeholder="高優先, 外銷, 續約">
+        </div>
+
+        <!-- Lost Reason (Required when stage = lost) -->
+        <div class="field full hidden" id="lost-reason-wrap">
+          <label style="color:var(--bad)">流失原因（Closed-Lost 必填）*</label>
+          <select name="lostReason" id="form-lost-reason">
+            <option value="">— 請選擇流失原因 —</option>
+            <option value="價格過高">價格過高</option>
+            <option value="交期太長">交期太長</option>
+            <option value="規格不符">規格不符</option>
+            <option value="競品得標">競品得標</option>
+            <option value="逾期無下文">逾期無下文</option>
+          </select>
+        </div>
+
+        <!-- Linked Item Catalog Picker -->
+        <div class="field full section-divider" id="drawer-items-picker"></div>
+
+        <!-- B2B Quotation Versioning & Approval Gate -->
+        <div class="field full section-divider b2b-only" id="drawer-quote-section">
+          <div class="section-kicker">報價版本與批示（單一生效版計入預測）</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>目前生效版次</label>
+              <div style="display:flex;gap:6px">
+                <input name="quoteVersion" value="v1" style="width:76px;font-family:var(--font-mono)" readonly>
+                <button class="btn sm" id="btn-bump-quote" type="button">＋ 複製新版</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>批示狀態</label>
+              <select name="quoteStatus">
+                <option value="draft">草稿（Draft）</option>
+                <option value="pending_approval">待主管批示</option>
+                <option value="approved">已核准（可寄送）</option>
+                <option value="sent">已寄送（鎖定）</option>
+                <option value="expired">已過期（>30天）</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label>報價有效截止日（預設寄送起 30 天）</label>
+              <input name="quoteValidUntil" type="date">
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Custom Fields -->
+        <div class="field full section-divider" id="drawer-custom-fields-wrap"></div>
+
+        <div class="field full" style="flex-direction:row;justify-content:space-between;margin-top:4px">
+          <button class="btn danger sm" id="btn-delete-record" type="button">刪除此案件</button>
+          <button class="btn primary" type="submit">儲存變更</button>
+        </div>
+      </form>
+
+      <!-- Immutable Activity Log -->
+      <div id="notes-section" class="section-divider">
+        <div class="section-kicker">活動紀錄（Immutable · 歷程保留不可刪除）</div>
+        <div class="note-list" id="drawer-notes"></div>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <select id="new-note-type" style="padding:7px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg);font-size:12px">
+            <option value="電話聯繫">電話</option>
+            <option value="來信回覆">來信</option>
+            <option value="視訊會議">視訊</option>
+            <option value="主管批注">主管批注</option>
+          </select>
+          <input id="new-note-input" style="flex:1;padding:7px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--bg)" placeholder="記錄本次結論與下一步行動…">
+          <button class="btn sm primary" id="btn-add-note" type="button">追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Appearance Drawer (Tucked away cleanly!) -->
+  <div class="overlay hidden" id="settings-drawer-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <h2 id="settings-title">外觀、階段與 Google Drive 連線設定</h2>
+        <button class="btn sm ghost" id="btn-close-settings" type="button">✕ 關閉</button>
+      </div>
+
+      <div>
+        <div class="section-kicker">01 · 視覺主題與強調色</div>
+        <div class="theme-grid" id="theme-grid" style="margin-bottom:10px"></div>
+        <div class="swatch-row" id="swatch-row"></div>
+      </div>
+
+      <div class="section-divider">
+        <div class="section-kicker">02 · 圓角與資訊密度</div>
+        <div class="seg-group" id="radius-group" style="margin-bottom:6px">
+          <button class="seg-btn" data-radius="4px" type="button">俐落直角</button>
+          <button class="seg-btn active" data-radius="10px" type="button">現代圓角</button>
+          <button class="seg-btn" data-radius="18px" type="button">柔和膠囊</button>
+        </div>
+        <div class="seg-group" id="density-group">
+          <button class="seg-btn" data-density="compact" type="button">緊湊</button>
+          <button class="seg-btn active" data-density="normal" type="button">標準</button>
+          <button class="seg-btn" data-density="spacious" type="button">寬鬆</button>
+        </div>
+      </div>
+
+      <div class="section-divider">
+        <div class="section-kicker">03 · Google Drive 總控 GAS 連線（1 總控 → N 獨立 Sheet）</div>
+        <div class="field full" style="margin-bottom:8px">
+          <label>Master GAS Web App URL 或 Cloudflare /api/crm</label>
+          <input id="gas-endpoint-input" placeholder="https://script.google.com/macros/s/XXXX/exec">
+        </div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="btn primary sm" id="btn-save-endpoint" type="button">儲存連線</button>
+          <button class="btn sm" id="btn-create-drive-sheet" type="button">在 Drive 建新專屬 Sheet</button>
+          <a class="btn sm ghost hidden" id="link-open-sheet" target="_blank" rel="noopener noreferrer">開啟 Sheet ↗</a>
+        </div>
+        <div class="code-box" id="drive-status-box">尚未設定遠端 Endpoint，目前使用本機 localStorage（?ws= 多工作區隔離）。</div>
+      </div>
+
+      <div class="section-divider">
+        <div class="section-kicker">04 · 工作區控制</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn sm" id="btn-new-ws" type="button">＋ 開新獨立工作區 (?ws=)</button>
+          <button class="btn sm ghost" id="btn-reset-demo" type="button">重置示範資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Category / Field Builder Modal -->
+  <div class="overlay center hidden" id="cf-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cf-modal-title">
+    <div class="modal">
+      <div class="drawer-head" style="margin-bottom:10px">
+        <h2 id="cf-modal-title">自訂類別與欄位（自動擴充 Google Sheet 表頭）</h2>
+        <button class="btn sm ghost" id="btn-close-cf" type="button">✕</button>
+      </div>
+      <div class="cf-list" id="cf-list"></div>
+      <form id="cf-add-form" class="form-grid" style="margin-top:10px">
+        <div class="field">
+          <label>欄位名稱 *</label>
+          <input name="label" required maxlength="30" placeholder="例：客戶分級、市場區域">
+        </div>
+        <div class="field">
+          <label>欄位型別</label>
+          <select name="type" id="cf-type-select">
+            <option value="select">類別選單（Category）</option>
+            <option value="text">文字（Text）</option>
+            <option value="number">數字（Number）</option>
+            <option value="date">日期（Date）</option>
+          </select>
+        </div>
+        <div class="field full" id="cf-options-wrap">
+          <label>類別選項（逗號分隔）</label>
+          <input name="options" placeholder="例：歐洲, 美洲, 亞洲, 東南亞">
+        </div>
+        <div class="field full">
+          <button class="btn primary" type="submit">＋ 建立自訂類別／欄位</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- WordPress Lead Form Simulator & Embed Modal -->
+  <div class="overlay center hidden" id="wp-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="wp-modal-title">
+    <div class="modal">
+      <div class="drawer-head" style="margin-bottom:10px">
+        <h2 id="wp-modal-title">WordPress 官網進線模擬 ＋ 嵌入碼</h2>
+        <button class="btn sm ghost" id="btn-close-wp" type="button">✕</button>
+      </div>
+      <form id="wp-sim-form" class="form-grid" style="margin-bottom:14px">
+        <div class="field">
+          <label>訪客姓名／詢價主題 *</label>
+          <input name="name" required placeholder="例：慕尼黑代理商詢問標準機型">
+        </div>
+        <div class="field">
+          <label>公司名稱</label>
+          <input name="company" placeholder="例：Bavaria Tech GmbH">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input name="email" type="email" placeholder="buyer@example.com">
+        </div>
+        <div class="field">
+          <label>預估預算（NT$）</label>
+          <input name="value" type="number" min="0" value="150000">
+        </div>
+        <div class="field full">
+          <button class="btn primary" type="submit">送出模擬 WP 表單 → 寫入 CRM</button>
+        </div>
+      </form>
+      <div class="section-kicker">WordPress HTML 嵌入碼（append-only submit_lead）</div>
+      <div class="code-box" id="wp-embed-code"></div>
+      <div style="margin-top:8px"><button class="btn sm" id="btn-copy-wp-code" type="button">複製 WP 嵌入碼</button></div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
