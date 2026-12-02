@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <meta name="description" content="將 Lauren Tan 的 pstack 紀律實際落地到 CRM Studio 開發：先定資料契約、前後端平行分工、用 Codex CLI (gpt-6.1-sol / gpt-6-astra) 自動化唯讀審查並抓出真實 P0/P1 漏洞的完整實戰紀錄。">
+  <title>借鏡 pstack 建立多代理開發與 Codex 跨模型審查：開發 CRM Studio 抓出的真實 P0/P1 漏洞 · Nio Chen</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/pstack-multi-agent-codex-review.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container head-inner">
+      <a class="logo" href="../index.html" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+      <nav class="site-nav" id="main-nav" aria-label="主選單">
+        <a href="../index.html">首頁</a>
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html" aria-current="page">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a class="nav-contact" href="../about.html#contact">聯絡 ↗</a>
+      </nav>
+      <div class="head-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+          <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+          <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="reading">
+        <header class="article-head">
+          <a class="back-link" href="index.html">← 返回技術文章</a>
+          <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // PSTACK &amp; CROSS-MODEL REVIEW</p>
+          <h1>借鏡 pstack 建立多代理開發與 Codex 跨模型審查：開發 CRM Studio 抓出的真實 P0/P1 漏洞</h1>
+          <p class="lead">之前在 GitHub 雷達看過 Lauren Tan 的 pstack，也在另一篇筆記踩過「同時開兩個 AI 淪為複製貼上搬運工」的坑。這次打造 CRM Studio 時，我把這兩件事接起來：用單一契約切開檔案權責，並透過終端機自動呼叫 Codex CLI 做跨模型唯讀審查，實戰抓出多個肉眼差點放過的 P0／P1 漏洞。</p>
+          <div class="article-info">
+            <span>Nio Chen</span>
+            <span>2026-12</span>
+            <span>實測紀錄：32 項單元測試 ＋ 瀏覽器 E2E</span>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <h2>一、這次的分工結構（不當人工傳話筒）</h2>
+          <p>借鏡 <code>pstack</code> 的核心信條「先深入、再平行；產出者不能自己決定放行」，整個開發切成了四個邊界清晰的角色，所有執行紀錄統一透過打包好的 Python Skill（<code>pstack-audit-log</code>）寫入 <code>docs/subagents-log.md</code>：</p>
+
+          <div class="flow-grid">
+            <div class="flow-node">
+              <div class="tag">01 // CONTRACT &amp; FRONTEND</div>
+              <strong>先定死 CONTRACT.md，再寫 UI</strong>
+              <p>先鎖定 Record Schema、API 路由契約與資安護欄，搭配 Stitch 產出視覺參考，再獨立撰寫前端互動、SVG 拼圖畫布與圖表。</p>
+            </div>
+            <div class="flow-node earth">
+              <div class="tag">02 // BACKEND SUBAGENT</div>
+              <strong>獨立子代理專責 GAS 與單測</strong>
+              <p>嚴格禁止碰觸前端檔案，專注撰寫 <code>MasterCode.gs</code>、共用純函式庫 <code>crm-core.mjs</code> 與 <code>node:test</code> 回歸測試。</p>
+            </div>
+            <div class="flow-node">
+              <div class="tag">03 // CODEX CLI REVIEWER</div>
+              <strong>跨模型唯讀對抗審查</strong>
+              <p>透過腳本自動呼叫 <code>codex exec --sandbox read-only</code>（<code>gpt-6.1-sol</code> / <code>gpt-6-astra</code>），依 P0/P1/P2 輸出審查報告，不直接改檔。</p>
+            </div>
+            <div class="flow-node earth">
+              <div class="tag">04 // BROWSER E2E</div>
+              <strong>Prove It Works 實機驗證</strong>
+              <p>啟動本機預覽後由瀏覽器子代理實際點擊各視圖、表單與拼圖開關，確認 0 Console Error 並保留實測截圖。</p>
+            </div>
+          </div>
+
+          <h2>二、跨模型審查＋實機驗證實際抓出的 5 個真實 Bug</h2>
+          <p>這套流程最有價值的地方不是「看起來很專業」，而是它真的在我們上線前攔下了五個致命或高風險問題：</p>
+
+          <details open>
+            <summary>1. [P0] 前端預設 rottingDays = 999，被 GAS 1–365 驗證直接拒絕</summary>
+            <p>前端把 <code>won</code>／<code>lost</code> 的停滯天數設成 <code>999</code>，但後端 <code>MasterCode.gs</code> 嚴格限制 <code>1–365</code>。Codex 直接用 Node <code>vm</code> 跑完驗證函式重現錯誤，避免使用者一按建立工作區就失敗。</p>
+          </details>
+          <details open>
+            <summary>2. [P0] 公開表單權限過大，重構為 ADMIN_API_TOKEN ＋ append-only submit_lead</summary>
+            <p>初版 WordPress 嵌入碼直接呼叫 <code>upsert_record</code>，等同暴露完整讀寫權限。審查後拆成獨立的 <code>submit_lead</code>（只允許往第一階段追加新名單，不可讀、不可改、不可刪），其餘管理動作改由 Token 保護。</p>
+          </details>
+          <details>
+            <summary>3. [P1] WordPress 嵌入碼 &lt;/script&gt; 逃逸與離線同步競態</summary>
+            <p>修正 <code>JSON.stringify()</code> 未跳脫 <code>&lt;/script&gt;</code> 的潛在腳本逃逸風險，並補上工作區切換時的非同步回應防覆蓋檢查與 <code>SpreadsheetApp.flush()</code>。</p>
+          </details>
+          <details>
+            <summary>4. [P1] 關閉模組後抽屜殘留舊 DOM，與已成交誤推向已流失</summary>
+            <p>修正切換拼圖塊時清空隱藏區 DOM、保留原案件關聯資料，並將「已成交／已流失」獨立為結案分支。</p>
+          </details>
+          <details>
+            <summary>5. [E2E 實測抓出] 到期日欄位名不一致（status vs. bucket）</summary>
+            <p>單元測試全綠，但瀏覽器實測時發現到期日健康度圖表顯示 0 筆——追查才發現前端把共用函式回傳的 <code>status</code> 誤讀成 <code>bucket</code>。這再次驗證單元測試不能取代真實瀏覽器端到端驗證。</p>
+          </details>
+
+          <h2>三、心得：工作流留下的資產比單一專案更耐用</h2>
+          <p>做完 CRM Studio 後，我順手把這套標準化留檔腳本抽離成可跨專案複用的 Python Skill（<code>pstack-audit-log</code>），搭配 <code>codex-ci.sh</code> 的模型白名單防呆。下次再開新專案，不需要重寫流程，直接套用同一套「契約 → 平行實作 → 跨模型審查 → 瀏覽器證明」就能快速收斂。</p>
+
+          <hr class="soft-rule" style="margin:36px 0 22px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <a class="tiny-link" href="index.html">← 返回技術文章列表</a>
+            <a class="tiny-link" href="../tools/puzzle-crm-studio/">查看成品：CRM Studio ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../index.html"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+        <p>© 2026 Nio Chen · Built with static HTML &amp; Cloudflare Pages</p>
+      </div>
+      <div class="footer-links">
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a href="https://github.com/minxinchen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../assets/site.js"></script>
+</body>
+</html>

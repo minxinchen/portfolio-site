@@ -206,7 +206,7 @@ function defaultSeedRecords() {
 function defaultWorkspace(wsId) {
   return {
     workspaceId: wsId,
-    title: "PuzzleCRM Studio",
+    title: "CRM Studio",
     stages: DEFAULT_STAGES.map(s => ({ ...s })),
     customFields: DEFAULT_CUSTOM_FIELDS.map(f => ({ ...f, options: [...(f.options || [])] })),
     items: defaultSeedItems(),

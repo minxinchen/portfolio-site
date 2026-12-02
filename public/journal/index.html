@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
-  <meta name="description" content="Nio Chen 的 7 篇技術實戰筆記：開源工具選型、階段式研究管線、生醫論文壓縮驗證、多 Agent 協作踩坑與 B2B 網站實測。">
+  <meta name="description" content="Nio Chen 的 9 篇技術實戰筆記：CRM Studio B2B 業務邏輯、pstack 多代理與 Codex 審查、開源工具選型、階段式研究管線與 B2B 網站實測。">
   <title>技術文章 · Nio Chen</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/">
   <link rel="stylesheet" href="../assets/style.css">
@@ -41,7 +41,7 @@
 
       <div class="journal-tools">
         <div class="filters" aria-label="文章分類">
-          <button class="filter active" type="button" data-filter="全部" aria-pressed="true">全部 (7)</button>
+          <button class="filter active" type="button" data-filter="全部" aria-pressed="true">全部 (9)</button>
           <button class="filter" type="button" data-filter="開源雷達" aria-pressed="false">開源雷達</button>
           <button class="filter" type="button" data-filter="AI 工作流" aria-pressed="false">AI 工作流</button>
           <button class="filter" type="button" data-filter="驗證與實測" aria-pressed="false">驗證與實測</button>
@@ -50,6 +50,20 @@
       </div>
 
       <div class="journal-list">
+        <a class="journal-row" data-post data-category="驗證與實測" href="crm-studio-business-logic.html">
+          <span class="smallcaps">驗證與實測 · 2026-12</span>
+          <h3>為什麼通用 CRM Demo 沒人用？打造 CRM Studio 的 6 條 B2B 業務邏輯</h3>
+          <p>拆解階段推進閘門、停滯警示、獨立項目型錄 CRUD、銷售流速、1 支總控 GAS 自動擴充表頭，以及升級 Odoo／傳統 ERP 的誠實邊界。</p>
+          <div class="bottom"><span>CRM Studio &amp; B2B Logic</span><span>閱讀 ↗</span></div>
+        </a>
+
+        <a class="journal-row" data-post data-category="AI 工作流" href="pstack-multi-agent-codex-review.html">
+          <span class="smallcaps">AI 工作流 · 2026-12</span>
+          <h3>借鏡 pstack 建立多代理開發與 Codex 跨模型審查：開發 CRM Studio 抓出的真實 P0/P1 漏洞</h3>
+          <p>實戰記錄契約先導分工、自動呼叫 Codex CLI 唯讀審查與瀏覽器 E2E 驗證如何攔下 5 個真實漏洞，並抽離出 Python 留檔 Skill。</p>
+          <div class="bottom"><span>pstack &amp; Codex CI/CD</span><span>閱讀 ↗</span></div>
+        </a>
+
         <a class="journal-row" data-post data-category="驗證與實測" href="gsc-not-indexed-triage.html">
           <span class="smallcaps">驗證與實測 · 2026-11</span>
           <h3>GSC「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分假警報與真問題</h3>

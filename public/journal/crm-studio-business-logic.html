@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <meta name="description" content="從空殼 CRUD 轉向真正的 B2B 業務邏輯：整理打造 CRM Studio 的 6 條商機規則、Google Sheet 1 總控 GAS 架構，以及何時該升級至 Odoo 或傳統 ERP 的誠實邊界。">
+  <title>為什麼通用 CRM Demo 沒人用？打造 CRM Studio 的 6 條 B2B 業務邏輯 · Nio Chen</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/crm-studio-business-logic.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container head-inner">
+      <a class="logo" href="../index.html" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+      <nav class="site-nav" id="main-nav" aria-label="主選單">
+        <a href="../index.html">首頁</a>
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html" aria-current="page">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a class="nav-contact" href="../about.html#contact">聯絡 ↗</a>
+      </nav>
+      <div class="head-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+          <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+          <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="reading">
+        <header class="article-head">
+          <a class="back-link" href="index.html">← 返回技術文章</a>
+          <p class="smallcaps" style="margin:22px 0 0">驗證與實測 // B2B CRM ARCHITECTURE</p>
+          <h1>為什麼通用 CRM Demo 沒人用？打造 CRM Studio 的 6 條 B2B 業務邏輯</h1>
+          <p class="lead">用 AI 生成一個能新增卡片、換主題的看板只需要五分鐘，但那種工具在真實業務團隊裡撐不過一週。這篇記錄我把 CRM Studio 從「空殼 CRUD」重構成「帶業務閘門與零月費 Google Sheets 後台的輕量工作台」的六個關鍵決策。</p>
+          <div class="article-info">
+            <span>Nio Chen</span>
+            <span>2026-12</span>
+            <span>對應工具：<a href="../tools/puzzle-crm-studio/" style="color:var(--accent)">CRM Studio ↗</a></span>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <p>市場上已經有 Pipedrive、HubSpot、FluentCRM、Odoo 與傳統 ERP，如果再做一個只能改顏色、拖卡片的通用展示品，訪客點完就關掉。真正好用的輕量工具（像社群裡長紅的轉會追蹤表或角色養成計算器），共通點是<strong>技術門檻極低，但精準踩中真實痛點</strong>。</p>
+
+          <p>在 B2B 團隊中，卡在「Excel 已經變成報價與交接黑洞，但還不想花數十萬導入 ERP」的中間地帶，最常失控的不是介面不夠炫，而是<strong>缺少六條底層業務邏輯</strong>：</p>
+
+          <h2>1. 階段推進閘門（Stage Exit Criteria）</h2>
+          <p>許多團隊的業績預測失真（Happy Ears Forecasting），是因為業務可以隨手把零金額、沒日期的商機拖進「提案報價」。CRM Studio 在前端拖拉與後端 Apps Script 同步執行推進檢查：進「提案報價／談判」必須具備有效金額或關聯型錄項目加上預計結案日；標記「已流失（Closed-Lost）」則強制填寫流失原因，否則直接攔截並開啟抽屜補齊。</p>
+
+          <h2>2. 停滯警示（Deal Rotting）與結案分支</h2>
+          <p>長週期商機最怕死在半路沒人清理，導致平均成交天數被拉長。系統依階段設定停滯門檻（例如新進線超過 5 天、報價超過 14 天無活動），自動在卡片與甘特圖標出 <code>ROTTING</code> 紅燈，並把「已成交」與「已流失」拆成獨立結案分支，避免單向操作把成交案誤推成流失。</p>
+
+          <h2>3. 獨立項目型錄 CRUD 與引用保護</h2>
+          <p>把產品型錄當自由文字打在備註裡，永遠做不出準確的品類分析。系統將 <code>Items_Catalog</code> 獨立成可 CRUD 的資料表：案件直接勾選關聯項目自動帶出參考金額；若某項目已被歷史案件引用，刪除時會觸發引用保護，建議改用「停用」以保留歷史追溯。</p>
+
+          <h2>4. 銷售流速（Sales Velocity）與誠實甘特圖</h2>
+          <p>單看漏斗總額很難指導行動，因此首頁直接計算每日預期產值：<code>有效商機數 × 平均客單價 × 成交率 ÷ 平均成交週期</code>。甘特圖則遵守「不編造假工期」原則：同時有開始與到期日才畫進度條，只有單一日期畫里程碑菱形點，缺日期一律歸類為「未排定」。</p>
+
+          <h2>5. 1 支總控 GAS → N 張獨立 Google Sheet（免重寫 Code.gs）</h2>
+          <p>為了達成零月費、零 OAuth 審核摩擦，後端採用單支總控 Google Apps Script（<code>MasterCode.gs</code>），搭配前端 <code>?ws=</code> 工作區路由。使用者在介面新增任何自訂類別或欄位時，後端會自動檢查 <code>Records</code> 分頁第一列表頭並往右擴充欄位（Column L, M, N…），完全不必重寫或重新部署程式碼；同時以 <code>WORKSPACE_FOLDER_ID</code> 釘選、<code>LockService</code>＋<code>SpreadsheetApp.flush()</code>、公式注入跳脫與 <code>submit_lead</code> 權限分離保護資料夾安全。</p>
+
+          <h2>6. 誠實邊界：什麼時候該升級到 Odoo 或傳統 ERP？</h2>
+          <p>輕量 Google Sheet 架構最適合 10–30 人以內的業務前端追蹤，以及下游接 <strong>Excel Power Query</strong> 清洗、<strong>n8n</strong> 到期告警與 <strong>Looker Studio</strong> 儀表板。但一旦出現<strong>多層 BOM 展開、工廠生管排程（MRP）、正式庫存進出帳或營業稅傳票</strong>需求，就應該果斷交棒給 Odoo 或傳統 ERP，不硬撐在試算表上。</p>
+
+          <hr class="soft-rule" style="margin:36px 0 22px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <a class="tiny-link" href="index.html">← 返回技術文章列表</a>
+            <a class="tiny-link" href="../tools/puzzle-crm-studio/">親自體驗 CRM Studio ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../index.html"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+        <p>© 2026 Nio Chen · Built with static HTML &amp; Cloudflare Pages</p>
+      </div>
+      <div class="footer-links">
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a href="https://github.com/minxinchen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../assets/site.js"></script>
+</body>
+</html>
