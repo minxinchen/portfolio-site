@@ -38,7 +38,7 @@ const PUZZLE_ZONES = [
   {
     id: "visual", title: "03 · 視覺拼圖 VISUAL",
     blocks: [
-      { id: "kanbanView",  label: "Pipedrive 看板" },
+      { id: "kanbanView",  label: "儀表板" },
       { id: "ganttChart",  label: "甘特圖" },
       { id: "multiCharts", label: "環形/氣泡/流速" }
     ]
