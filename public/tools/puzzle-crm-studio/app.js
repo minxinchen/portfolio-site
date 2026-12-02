@@ -665,7 +665,7 @@ function renderDealCardHtml(r) {
     : "";
 
   return `
-    <article class="deal-card ${rot.rotting ? "is-rotting" : ""}" data-open-record="${escapeHtml(r.id)}">
+    <article class="deal-card ${rot.rotting ? "is-rotting" : ""}" draggable="true" data-drag-id="${escapeHtml(r.id)}" data-open-record="${escapeHtml(r.id)}">
       <div class="deal-card-top">
         <div class="deal-card-title">${escapeHtml(r.name)}</div>
         ${rot.rotting ? `<span class="badge rotting">停滯 ${rot.idleDays}天</span>` : ""}
@@ -711,7 +711,7 @@ function renderView() {
       const colRecs = recs.filter(r => r.stage === st.id);
       const colSum = colRecs.reduce((s, r) => s + (Number(r.value) || 0), 0);
       return `
-        <section class="kanban-col">
+        <section class="kanban-col" data-stage-drop="${escapeHtml(st.id)}">
           <div class="chevron-head" style="--stage-color:${escapeHtml(st.color)}">
             <div class="chevron-top">
               <strong><span class="col-dot" style="background:${escapeHtml(st.color)}"></span>${escapeHtml(st.label)}</strong>
@@ -994,6 +994,59 @@ function renderView() {
 
   root.querySelectorAll("[data-open-record]").forEach(el => {
     el.addEventListener("click", () => openRecordDrawer(el.dataset.openRecord));
+  });
+
+  // Native HTML5 Drag-and-Drop for Kanban cards (enforces Stage Exit Criteria)
+  let draggedRecordId = null;
+  root.querySelectorAll("[data-drag-id]").forEach(card => {
+    card.addEventListener("dragstart", e => {
+      draggedRecordId = card.dataset.dragId;
+      card.classList.add("dragging");
+      if (e.dataTransfer) {
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", draggedRecordId);
+      }
+    });
+    card.addEventListener("dragend", () => {
+      card.classList.remove("dragging");
+      draggedRecordId = null;
+      root.querySelectorAll(".kanban-col.drag-over").forEach(c => c.classList.remove("drag-over"));
+    });
+  });
+
+  root.querySelectorAll("[data-stage-drop]").forEach(col => {
+    col.addEventListener("dragover", e => {
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "move";
+      col.classList.add("drag-over");
+    });
+    col.addEventListener("dragleave", e => {
+      if (!col.contains(e.relatedTarget)) col.classList.remove("drag-over");
+    });
+    col.addEventListener("drop", e => {
+      e.preventDefault();
+      col.classList.remove("drag-over");
+      const recId = draggedRecordId || (e.dataTransfer ? e.dataTransfer.getData("text/plain") : "");
+      const targetStageId = col.dataset.stageDrop;
+      const rec = state.ws.records.find(r => r.id === recId);
+      if (!rec || !targetStageId || rec.stage === targetStageId) return;
+
+      const gate = checkStageExitCriteria(rec, targetStageId);
+      if (!gate.ok) {
+        showToast("STAGE EXIT CRITERIA 攔截", gate.reasons.join("；"));
+        openRecordDrawer(rec.id, targetStageId);
+        return;
+      }
+      const targetStage = state.ws.stages.find(s => s.id === targetStageId);
+      const now = new Date().toISOString();
+      rec.stage = targetStageId;
+      rec.stageEnteredAt = now;
+      rec.lastActivityAt = now;
+      rec.updatedAt = now;
+      renderAll();
+      syncRecordUpsert(rec);
+      if (targetStage) showToast("階段已更新", `「${rec.name}」已拖拉至「${targetStage.label}」`, true);
+    });
   });
 }
 
