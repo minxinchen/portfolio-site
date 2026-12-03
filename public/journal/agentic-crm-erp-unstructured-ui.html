@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <meta name="description" content="從 B2B 現場關聯表淪為純紀錄的觀察出發，拆解 Agent 時代 CRM 與 ERP 的三大真需求（非結構化模糊搜尋、即時生成 UI、直接產文件），附上可落地的開源實作架構與風險分級。">
+  <title>Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面 · Nio Chen</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container head-inner">
+      <a class="logo" href="../index.html" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+      <nav class="site-nav" id="main-nav" aria-label="主選單">
+        <a href="../index.html">首頁</a>
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html" aria-current="page">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a class="nav-contact" href="../about.html#contact">聯絡 ↗</a>
+      </nav>
+      <div class="head-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+          <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+          <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="reading">
+        <header class="article-head">
+          <a class="back-link" href="index.html">← 返回技術文章</a>
+          <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // AGENTIC CRM &amp; ERP</p>
+          <h1>Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面</h1>
+          <p class="lead">精心設計的多表關聯與主管批示流程，為什麼到了現場常退化成「事後補填的紀錄表」？在 AI Agent 能力迅速演進的當下，CRM 與 ERP 真正該補齊的不是更多死板欄位，而是對非結構化資料的模糊搜尋、即時生成當下需要的 UI，以及直接產出交付文件。</p>
+          <div class="article-info">
+            <span>Nio Chen</span>
+            <span>2026-12</span>
+            <span>對應雛形：<a href="../tools/puzzle-crm-studio/" style="color:var(--accent)">CRM Studio ↗</a></span>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <h2>一、現場的真實落差：為什麼關聯式表單常推不動？</h2>
+          <p>在實際參與 B2B 場域的數位化規劃時，我遇過一個非常典型的落差：前期把心智圖、客戶與案件的多表關聯、主管批示與活動歷程都設計得很完整，也用 Airtable 之類的現代工具搭了起來；但真正上線運作後，主管有急事依然直接打電話溝通，系統最後還是退化成「有空才補登的純紀錄表」，原本花心力設計的關聯與批示流程反而閒置了。</p>
+          <p>這件事讓我意識到：<strong>傳統 CRM／ERP 推不動，多半不是欄位開得不夠細，而是把「將口頭與零散溝通轉成結構化欄位」的成本，全部壓在最忙的業務與主管身上。</strong></p>
+
+          <h2>二、那為什麼我還是先做了 CRM Studio 這個輕量雛形？</h2>
+          <p>先誠實交代邊界：現在這類互動介面用 vibe coding 並不難做出來，而且 CRM Studio 目前<strong>還沒有真實業務團隊長期導入使用</strong>；專案裡的業務邏輯與取捨也是由人反覆判斷、甚至在 AI 問錯方向時手動糾偏才收斂出來的。</p>
+          <p>但它仍有一個很務實的定位：台灣有大量需要數位化、卻缺乏自製能力與 AI 導入人才的中小企業。在花大錢客製或硬吞整套重型系統之前，一個<strong>類 WordPress 積木式、免登入可試玩的輕量雛形</strong>，能讓團隊先看見「案件、型錄、閘門、甘特圖」長在一起的具體形狀，降低溝通與試錯成本。</p>
+
+          <h2>三、核心轉向與落地方法（附開源架構選型）</h2>
+          <p>往前看一步，當 Agent 的理解與工具調用能力快速成熟，CRM 與 ERP 真正的需求正在從「人去伺候表單」轉向「<strong>系統直接吸收非結構化資料，並在需要時動態長出介面與文件</strong>」。以下四組手風琴整理了目前真正可落地的關鍵做法與開源元件：</p>
+
+          <details open>
+            <summary>落地方法 1｜非結構化資料收斂與混合模糊搜尋（Fuzzy + Semantic Search）</summary>
+            <p><strong>解決痛點：</strong>讓業務不必背精準單號或把每通電話拆填進 20 個欄位，用自然語言就能問「上個月那筆問特殊交期、預算卡住的歐洲案是哪一家？」。</p>
+            <ul>
+              <li><strong>資料收斂管線：</strong>用自架開源工作流引擎 <strong>n8n</strong> 接住 Email、表單、會議紀錄與語音轉逐字稿，統一以不可變 <code>case_id</code> 歸檔，保留原始文字不硬砍脈絡。</li>
+              <li><strong>混合檢索（關鍵字容錯＋語意）：</strong>不要只靠純向量 RAG（查精準型號、公司簡稱常漏抓）。建議採 <strong>Meilisearch</strong> 或 <strong>Typesense</strong>（原生支援拼字容錯全文檢索＋向量混合搜尋）；若涉及大量長篇 PDF 規格書與歷史合約，可搭配 <strong>Qdrant</strong> 做語意召回與條件過濾。</li>
+              <li><strong>落地守則：</strong>檢索結果一定要帶回「原始出處連結與時間戳」，讓業務一眼核對，而不是只看 AI 摘要。</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>落地方法 2｜即時生成當下需要的 UI（Just-in-Time / Generative UI）</summary>
+            <p><strong>解決痛點：</strong>傳統系統常預先寫死 30 張沒人點的報表頁，但主管開會時臨時想看「本季逾期超過 14 天且金額前五大的比較表」，還是得叫助理匯出 Excel 重拉。</p>
+            <ul>
+              <li><strong>開源渲染架構：</strong>
+                <ul>
+                  <li><strong>Vercel AI SDK：</strong>輕量 TypeScript 工具組，適合依對話串流呼叫工具並渲染預先封裝好的安全前端元件（表格、甘特圖、篩選卡）。</li>
+                  <li><strong>CopilotKit（AG-UI 協定）：</strong>適合需要 Agent 與現有網頁狀態雙向連動，並內建 <em>Human-in-the-Loop</em> 人工確認閘門的互動應用。</li>
+                  <li><strong>MCP Apps（<code>ui://</code> 沙盒資源）：</strong>透過開放標準讓外部工具直接回傳沙盒化的互動 UI 元件，不必把所有前端寫死在主站裡。</li>
+                </ul>
+              </li>
+              <li><strong>關鍵安全邊界（讀寫分離）：</strong>即時生成 UI 非常適合<strong>「唯讀分析、臨時篩選、多案比對」</strong>；但只要牽涉報價鎖定、訂單寫入、庫存與帳務異動，一律必須走固定的驗證 Schema 與人工核准，絕不讓臨時生成的介面直接亂改底層資料。</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>落地方法 3｜從非結構化溝通直接產出交付文件（Document Generation）</summary>
+            <p><strong>解決痛點：</strong>業務最痛的不是看報表，而是把電話裡談好的規格、折扣與交期，重複複製貼上成報價單 PDF、內部交接摘要與會後紀要。</p>
+            <ul>
+              <li><strong>確定性排版（不要叫 LLM 直接畫版面）：</strong>讓 Agent 只負責從非結構化對話中抽出嚴格的 <strong>JSON 資料結構</strong>（含客戶、品項、數量、單價、條款與缺漏欄位標記），再交給開源排版引擎套版輸出。</li>
+              <li><strong>開源文件引擎選型：</strong>需要高精度商業 PDF 報價單可選 <strong>Typst</strong> 或 <strong>WeasyPrint</strong>（HTML/CSS 轉 PDF）；若客戶端要求交付 Word/Excel 讓法務或採購修改，則用 <strong>Docxtemplater</strong> 或 <strong>Carbone</strong> 套入既有公司範本。</li>
+              <li><strong>人工防呆：</strong>系統產出的一律標為「草稿（Draft）」，高亮標出與上一版報價的價格／交期差異，由人核對後才鎖定寄出。</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>落地方法 4｜維護成本與資料風險評估（依需求深度分級，不猜單一數字）</summary>
+            <p><strong>為什麼很難直接回答「導入維護成本是多少」？</strong>因為風險與維護成本幾乎完全取決於企業的需求落在哪一層：</p>
+            <ul>
+              <li><strong>L1｜唯讀模糊搜尋＋草稿文件生成：</strong>幾乎零破壞性風險，資料只讀不改帳；維護重點只在同步索引與權限隔離，是中小企業最快看見 ROI 的切入點。</li>
+              <li><strong>L2｜輕量工作台＋外部表單（如 CRM Studio ＋ Google Sheet）：</strong>零月費起步，但需守住欄位一致、防公式注入與版本衝突，適合 10–30 人前端案件追蹤。</li>
+              <li><strong>L3｜寫入正式財務、庫存與 ERP：</strong>一旦進入多層 BOM、排程（MRP）與會計傳票，幻覺防呆、稽核日誌與權限控管的維護成本會指數上升——這個層級就該交給 <strong>Odoo</strong> 或既有 ERP 當核心帳本，Agent 只做前端輔助與介面層。</li>
+            </ul>
+          </details>
+
+          <h2>四、小結</h2>
+          <p>下一代 CRM 與 ERP 的競爭，不會是誰的設定頁多了十個按鈕，而是<strong>誰能把「打完一通電話」到「查得到脈絡、看得到決策視圖、生得出報價草稿」之間的摩擦力降到最低</strong>。結構化資料庫依然重要，但它應該退居幕後守住正確性，把第一線的輸入負擔交給 Agent 來吸收。</p>
+
+          <hr class="soft-rule" style="margin:36px 0 22px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <a class="tiny-link" href="index.html">← 返回技術文章列表</a>
+            <a class="tiny-link" href="../tools/puzzle-crm-studio/">開啟輕量雛形：CRM Studio ↗</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../index.html"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+        <p>© 2026 Nio Chen · Built with static HTML &amp; Cloudflare Pages</p>
+      </div>
+      <div class="footer-links">
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a href="https://github.com/minxinchen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../assets/site.js"></script>
+</body>
+</html>
