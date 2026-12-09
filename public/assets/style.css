@@ -8,7 +8,7 @@
   --surface-code-dark: #1a2430;
   --ink-dark: #eaf0f6;
   --ink-2-dark: #a9b7c6;
-  --mute-dark: #748596;
+  --mute-dark: #91a2b3;
   --line-dark: #1f2b38;
   --line-strong-dark: #2c3d4f;
   --accent-dark: #34d399;
@@ -32,15 +32,15 @@
   --surface-code-light: #e5ecf1;
   --ink-light: #0f1720;
   --ink-2-light: #3b4b5c;
-  --mute-light: #627487;
+  --mute-light: #526477;
   --line-light: #d5dfe8;
   --line-strong-light: #b8c7d4;
-  --accent-light: #059669;
-  --accent-hover-light: #047857;
-  --accent-soft-light: rgba(5, 150, 105, 0.1);
+  --accent-light: #047857;
+  --accent-hover-light: #065f46;
+  --accent-soft-light: rgba(4, 120, 87, 0.04);
   --accent-border-light: rgba(5, 150, 105, 0.3);
   --accent-ink-light: #ffffff;
-  --earth-light: #0284c7;
+  --earth-light: #036b9f;
   --earth-soft-light: rgba(2, 132, 199, 0.1);
   --danger-light: #dc2626;
   --inv-bg-light: #0f1720;
@@ -542,7 +542,10 @@ main { overflow-x: clip; }
   overflow: hidden;
   margin-bottom: 18px;
 }
+.preview-caption { margin: -8px 0 18px; color: var(--mute); font-size: 12px; }
 .tool-preview-bar {
+  flex-wrap: wrap;
+  gap: 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
