@@ -1,0 +1,9 @@
+# 虛構練習站台 robots.txt（改善前）
+User-agent: *
+Disallow: /wp-admin/
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /

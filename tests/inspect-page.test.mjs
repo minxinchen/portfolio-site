@@ -23,6 +23,34 @@ test('validate each redirect and final URL',async()=>{
  await assert.rejects(retrievePage('https://example.com',mocked(()=>new Response('',{status:302,headers:{Location:'http://example.com'}}))),/未加密/);
  await assert.rejects(retrievePage('https://example.com',mocked(()=>new Response('',{status:302,headers:{Location:'/again'}}))),/轉址過多/);
 });
+test('retrieve both root files from final origin after an ordinary website redirect',async()=>{
+ const requested=[];
+ const page=await retrievePage('https://example.com/guide',mocked((url,options)=>{
+  const target=String(url);requested.push(target);
+  assert.equal(options.redirect,'manual');assert.equal(options.credentials,'omit');
+  if(target==='https://example.com/guide')return new Response('',{status:301,headers:{Location:'https://www.example.com/guide'}});
+  if(target.endsWith('/robots.txt'))return new Response('User-agent: *\nAllow: /',{headers:{'Content-Type':'text/plain'}});
+  if(target.endsWith('/llms.txt'))return new Response('# Demo\n> Example guide\n- [Guide](https://www.example.com/guide)',{headers:{'Content-Type':'text/markdown'}});
+  return html();
+ }));
+ assert.equal(page.url,'https://www.example.com/guide');
+ assert.equal(page.robotsUrl,'https://www.example.com/robots.txt');
+ assert.equal(page.llmsUrl,'https://www.example.com/llms.txt');
+ assert.match(page.robotsTxt,/User-agent/);assert.match(page.llmsTxt,/# Demo/);
+ assert.ok(!requested.includes('https://example.com/llms.txt'));
+});
+test('unavailable, redirected or HTML root files remain unavailable without losing the page',async()=>{
+ for(const kind of ['missing','redirect','html','offline']){
+  const page=await retrievePage('https://example.com/guide',mocked(url=>{
+   if(!/\/(robots|llms)\.txt$/.test(String(url)))return html();
+   if(kind==='offline')throw new Error('Unavailable');
+   if(kind==='missing')return new Response('',{status:404});
+   if(kind==='redirect')return new Response('',{status:302,headers:{Location:'/file.txt'}});
+   return html('<html><title>File not found</title></html>');
+  }));
+  assert.match(page.html,/<title>測試/);assert.equal(page.robotsTxt,null);assert.equal(page.llmsTxt,null);
+ }
+});
 test('reject non-HTML, HTTP failure, empty and challenge pages',async()=>{
  for(const response of [new Response('pdf',{headers:{'Content-Type':'application/pdf'}}),new Response('blocked',{status:403}),html(''),html('<title>Just a moment...</title>')])await assert.rejects(retrievePage('https://example.com',mocked(()=>response)));
 });
