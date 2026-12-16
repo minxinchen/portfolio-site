@@ -1,7 +1,11 @@
 import { Readability } from '@mozilla/readability';
-import { RULE_VERSION, RULES, LIMITS, STATUS_LABELS, CATEGORY_LABELS, escapeHtml, normalizeUrl, createSnapshot, auditPages, analyzeSite, initialPlan, compilePrompt, compileSinglePrompt, compareAudits, reportHtml, triageGscUrls } from './core.js';
+import { RULE_VERSION, RULES, LIMITS, STATUS_LABELS, CATEGORY_LABELS, DIMENSIONS, escapeHtml, normalizeUrl, normalizeOrigin, createSnapshot, auditPages, analyzeSite, initialPlan, compilePrompt, compileSinglePrompt, compareAudits, reportHtml, triageGscUrls } from './core.js';
 import sampleBefore from '../tests/fixtures/product-before.html';
 import sampleAfter from '../tests/fixtures/product-after.html';
+import sampleRobotsBefore from '../tests/fixtures/robots-before.txt';
+import sampleRobotsAfter from '../tests/fixtures/robots-after.txt';
+import sampleLlmsBefore from '../tests/fixtures/llms-before.txt';
+import sampleLlmsAfter from '../tests/fixtures/llms-after.txt';
 import parse5License from '../licenses/parse5.txt';
 import entitiesLicense from '../licenses/entities.txt';
 import robotsParserLicense from '../licenses/robots-parser.txt';
@@ -10,7 +14,7 @@ import readabilityLicense from '../licenses/readability.txt';
 const e = escapeHtml;
 const main = document.querySelector('#main');
 const STORAGE_KEY = 'wp-search-lab:session:v1';
-const emptyState = () => ({ view: 'start', target: 'before', previewTab: 'serp', previewIndex: 0, pagespeed: {}, drafts: { before: [], after: [] }, before: [], after: [], plan: [], history: [], filter: 'issues', tool: 'ChatGPT', scope: '只產出修改建議與草稿；未經我確認，不發佈正式網站。', notes: '', gscInput: '', gscResult: null, busy: false });
+const emptyState = () => ({ view: 'start', target: 'before', previewTab: 'serp', previewIndex: 0, pagespeed: {}, drafts: { before: [], after: [] }, siteFiles: { before: { origin: '', robotsTxt: '', llmsTxt: '' }, after: { origin: '', robotsTxt: '', llmsTxt: '' } }, before: [], after: [], plan: [], history: [], filter: 'issues', tool: 'ChatGPT', scope: '只產出修改建議與草稿；未經我確認，不發佈正式網站。', notes: '', gscInput: '', gscResult: null, busy: false });
 let state = emptyState();
 const sampleUrl = 'https://example.test/products/p-100';
 const label = status => `<span class="status ${status}">${e(STATUS_LABELS[status] || status)}</span>`;
@@ -91,34 +95,38 @@ function render() {
   main.innerHTML = (views[state.view] || renderStart)();
 }
 
+function siteFilesPanel(target) {
+  const sf = state.siteFiles[target];
+  return `<details class="advanced-import" id="site-files-panel"><summary>選填：提供同一網站的 robots.txt／llms.txt</summary><p class="panel-subtitle">線上讀取會自動嘗試取得這兩份檔案；離線檢測可貼上或上傳。只套用到下方指定的網站（通訊協定、網域與連接埠相同）。未提供或不相符的資料維持 UNKNOWN。</p>
+  <label class="field" for="site-origin">這兩份設定檔所屬的網站（單一網站可留白；多個網站時必填）<input id="site-origin" type="url" data-site-origin data-target="${target}" value="${e(sf.origin)}" placeholder="https://your-site.com"></label>
+  <div class="site-file-grid">${[['robotsTxt', 'robots.txt'], ['llmsTxt', 'llms.txt']].map(([field, name]) => `<div><label class="field" for="${field}-file">上傳 ${name}<input id="${field}-file" type="file" accept=".txt,.md,text/plain,text/markdown" data-site-file="${field}" data-target="${target}"></label><label class="field" for="${field}-text">或貼上 ${name}（上限 512 KB）<textarea id="${field}-text" rows="5" data-site-text="${field}" data-target="${target}" spellcheck="false">${e(sf[field])}</textarea></label></div>`).join('')}</div></details>`;
+}
+
 function importPanel(target) {
   const drafts = state.drafts[target], after = target === 'after';
-  return `<section class="panel" id="import-panel"><h2>${after ? '重新檢查線上的同一個頁面' : '貼上網址，馬上檢查'}</h2><p class="panel-subtitle">不需登入 WordPress，也不用看原始碼。讀取公開網頁與 robots.txt 後，整理出最優先的 3 個改善項目。</p>
-  <div class="url-check"><label class="field" for="fetch-url">要檢查的網頁網址<input id="fetch-url" type="url" placeholder="https://你的網站.com/文章或頁面/" value="${after && state.before[0] ? e(state.before[0].page.url) : ''}" autocomplete="url"></label><div class="check-row"><label><input id="fetch-product" type="checkbox" ${after && state.before[0]?.page.context.product ? 'checked' : ''}>這是產品／商品頁（加測規格表與詢價入口）</label><label><input id="fetch-multilingual" type="checkbox" ${after && state.before[0]?.page.context.multilingual ? 'checked' : ''}>多語系頁面</label></div><div class="url-buttons"><button id="fetch-page" data-target="${target}" class="primary" ${!after && state.before.length ? 'disabled' : ''}>${after ? '重新讀取並比較' : '開始檢查這個網頁 →'}</button>${!after ? `<button id="fetch-sitemap" data-target="${target}" class="quiet" ${state.before.length ? 'disabled' : ''}>從 Sitemap 抽樣體檢全站（最多 10 頁）</button>` : ''}</div><p class="fetch-note">僅讀取公開網頁、robots.txt 與 Sitemap，不需帳號密碼、不會修改你的網站。單頁或全站抽樣皆可自動檢查。</p></div>
+  return `<section class="panel" id="import-panel"><h2>${after ? '重新檢查線上的同一個頁面' : '貼上網址，馬上檢查'}</h2><p class="panel-subtitle">不需登入 WordPress，也不用看原始碼。讀取公開網頁、robots.txt 與 llms.txt 後，整理出最優先的 3 個改善項目。</p>
+  <div class="url-check"><label class="field" for="fetch-url">要檢查的網頁網址<input id="fetch-url" type="url" placeholder="https://你的網站.com/文章或頁面/" value="${after && state.before[0] ? e(state.before[0].page.url) : ''}" autocomplete="url"></label><div class="check-row"><label><input id="fetch-product" type="checkbox" ${after && state.before[0]?.page.context.product ? 'checked' : ''}>這是產品／商品頁（加測規格表與詢價入口）</label><label><input id="fetch-multilingual" type="checkbox" ${after && state.before[0]?.page.context.multilingual ? 'checked' : ''}>多語系頁面</label></div><div class="url-buttons"><button id="fetch-page" data-target="${target}" class="primary" ${!after && state.before.length ? 'disabled' : ''}>${after ? '重新讀取並比較' : '開始檢查這個網頁 →'}</button>${!after ? `<button id="fetch-sitemap" data-target="${target}" class="quiet" ${state.before.length ? 'disabled' : ''}>從 Sitemap 抽樣體檢全站（最多 10 頁）</button>` : ''}</div><p class="fetch-note">僅讀取公開網頁、robots.txt、llms.txt 與 Sitemap，不需帳號密碼、不會修改你的網站。單頁或全站抽樣皆可自動檢查。</p></div>
   <details class="advanced-import"><summary>其他方式：上傳 HTML、貼原始碼、或匯入上次進度檔（JSON）</summary><div class="upload-zone"><p>離線使用或一次檢查多頁（最多 20 頁、每頁 2 MB）。</p><label class="field" for="files">選取網頁檔案（.html / .htm）<input id="files" type="file" accept=".html,.htm,text/html" multiple data-target="${target}"></label>${!after ? '<hr class="divider"><label class="field" for="session-file">跨裝置恢復：匯入先前的進度檔（wp-search-lab-evidence.json）<input id="session-file" type="file" accept=".json,application/json"></label>' : ''}<hr class="divider"><label class="field" for="page-url">或直接貼上原始碼（請先填入該頁網址）<input id="page-url" type="url" placeholder="https://your-site.com/page/" autocomplete="off"></label><label class="field" for="source-html">HTML 原始碼<textarea id="source-html" rows="5" placeholder="貼上網頁原始碼（其中的 Script 不會執行）。" spellcheck="false"></textarea></label><button id="add-source" data-target="${target}" class="quiet">加入待檢測清單</button></div></details>
-  ${after ? '<div class="soft">請使用與改善前相同的網址與頁面類型，才能準確比對前後差異。</div>' : ''}
+  ${siteFilesPanel(target)}
+  ${after ? '<div class="soft">請使用與改善前相同的網址、來源方式與頁面類型。若之前有提供 robots.txt／llms.txt，請另行提供新版；缺少的證據維持 UNKNOWN，不算已修正。</div>' : ''}
   <div id="draft-list">${drafts.map((d, i) => `<div class="draft-row"><div><small>${e(d.name || d.sourceKind)} · ${(new TextEncoder().encode(d.html).byteLength / 1024).toFixed(1)} KB</small><label class="field" for="draft-url-${i}">確認這份網頁的原始網址<input id="draft-url-${i}" data-draft-url="${i}" data-target="${target}" type="url" value="${e(d.url)}" placeholder="https://your-site.com/page/" required></label><div class="check-row"><label><input type="checkbox" data-draft-context="product" data-index="${i}" data-target="${target}" ${d.context.product ? 'checked' : ''}>產品頁</label><label><input type="checkbox" data-draft-context="multilingual" data-index="${i}" data-target="${target}" ${d.context.multilingual ? 'checked' : ''}>多語系頁面</label></div></div><button class="quiet" data-remove-draft="${i}" data-target="${target}" aria-label="移除 ${e(d.name || '頁面')}">移除</button></div>`).join('')}</div>
   <div class="actions" ${drafts.length ? '' : 'hidden'}><button class="primary" id="${after ? 'run-after' : 'run-audit'}" ${!drafts.length || (!after && state.before.length) ? 'disabled' : ''}>${after ? '重新檢測並比較' : '開始檢測'}${drafts.length ? `（${drafts.length} 頁）` : ''}</button><span class="muted">${!after && state.before.length ? '要換網站請先按右上角「開始新檢測」。' : '確認網址後即可檢測。'}</span></div></section>`;
 }
 
 function renderStart() {
   return intro('01 / 開始檢測', '輸入網址，馬上知道網頁該從哪裡改。', '不需登入後台或翻原始碼。貼上 WordPress 網址，30 秒整理出 Google／LINE 預覽、優先調整的 3 個重點與對應操作步驟。') +
-  `<div class="steps"><div class="step"><span class="step-num">STEP 1</span><b>貼上網址</b><small>不用登入後台或寫程式</small></div><div class="step"><span class="step-num">STEP 2</span><b>先改最重要的 3 件事</b><small>看 Google／LINE 預覽與具體步驟</small></div><div class="step"><span class="step-num">STEP 3</span><b>改完再測一次</b><small>確認修正前後的實際變化</small></div></div><div class="two-col"><div>${importPanel('before')}</div><div><section class="panel sample-panel"><span class="sample-tag">免網址試玩 · 示範資料</span><h2>還沒準備網址？先看示範。</h2><p>用一頁有常見問題的範例頁面，直接體驗「Google／LINE 預覽 → 優先修正清單 → 一鍵給 AI 改寫 → 前後比對」。</p><div class="actions" style="margin-top:12px"><button id="sample-before" class="primary" ${state.before.length ? 'disabled' : ''}>載入示範頁面</button><button class="quiet" data-nav="faq">常見問題（SEO / AIO / GEO）</button></div></section><section class="panel"><h2>會幫你檢查哪些重點？</h2><ul class="help-list"><li><b>Google 搜尋與爬蟲（SEO）：</b>標題、簡介、robots.txt、X-Robots-Tag、以及有沒有誤裝兩套衝突的 SEO 外掛。</li><li><b>AI 摘要與引用結構（AIO / GEO）：</b>主標題 H1、H2／H3 大綱層級、Schema 類型、作者與更新日期。</li><li><b>內外鏈與社群分享：</b>抓出「點這裡」空泛連結、無效假連結、以及 LINE／FB 分享卡片。</li><li><b>手機可閱讀性：</b>過濾側邊欄雜訊，揪出超過 200 字的文字牆與缺說明圖片。</li></ul><div class="actions" style="margin-top:10px"><button class="text-button" data-nav="gsc">GSC 顯示上百頁未索引？用分流器 1 秒拆解 →</button></div></section></div></div>`;
+  `<div class="steps"><div class="step"><span class="step-num">STEP 1</span><b>貼上網址</b><small>不用登入後台或寫程式</small></div><div class="step"><span class="step-num">STEP 2</span><b>先改最重要的 3 件事</b><small>看 Google／LINE 預覽與具體步驟</small></div><div class="step"><span class="step-num">STEP 3</span><b>改完再測一次</b><small>確認修正前後的實際變化</small></div></div><div class="two-col"><div>${importPanel('before')}</div><div><section class="panel sample-panel"><span class="sample-tag">免網址試玩 · 示範資料</span><h2>還沒準備網址？先看示範。</h2><p>用一頁有常見問題的範例頁面，直接體驗「Google／LINE 預覽 → SEO／GEO 優先修正清單 → 一鍵給 AI 改寫 → 前後比對」。</p><div class="actions" style="margin-top:12px"><button id="sample-before" class="primary" ${state.before.length ? 'disabled' : ''}>載入示範頁面</button><button class="quiet" data-nav="faq">常見問題（SEO / AIO / GEO）</button></div></section><section class="panel"><h2>會幫你檢查哪些重點？</h2><ul class="help-list"><li><b>Google 搜尋與爬蟲（SEO）：</b>標題、簡介、robots.txt、X-Robots-Tag、以及有沒有誤裝兩套衝突的 SEO 外掛。</li><li><b>AI 摘要與引用結構（AIO / GEO）：</b>AI 爬蟲規則、llms.txt 導覽檔、主標題 H1、H2／H3 大綱層級、Schema 類型、作者與更新日期。</li><li><b>內外鏈與社群分享：</b>抓出「點這裡」空泛連結、無效假連結、以及 LINE／FB 分享卡片。</li><li><b>手機可閱讀性：</b>過濾側邊欄雜訊，揪出超過 200 字的文字牆與缺說明圖片。</li></ul><div class="actions" style="margin-top:10px"><button class="text-button" data-nav="gsc">GSC 顯示上百頁未索引？用分流器 1 秒拆解 →</button></div></section></div></div>`;
 }
 
 function renderDimensionSummary(audits) {
-  const all = audits.flatMap(a => a.results).filter(r => r.category !== 'boundary' && r.status !== 'NOT_APPLICABLE' && r.status !== 'UNKNOWN');
-  const groups = [
-    { key: 'seo', title: 'Google SEO 與社群', cats: ['seo'] },
-    { key: 'aio', title: 'AIO 與內容結構', cats: ['aio', 'product'] },
-    { key: 'read', title: '閱讀體驗與內外鏈', cats: ['readability', 'links'] },
-  ];
-  return `<div class="dim-grid">${groups.map(g => {
-    const items = all.filter(r => g.cats.includes(r.category));
+  const all = audits.flatMap(a => a.results);
+  return `<div class="dim-grid">${Object.entries(DIMENSIONS).filter(([key]) => key !== 'boundary').map(([key, title]) => {
+    const items = all.filter(r => r.dimension === key && r.status !== 'NOT_APPLICABLE');
     const issues = items.filter(r => r.status === 'FAIL' || r.status === 'WARNING').length;
     const passed = items.filter(r => r.status === 'PASS').length;
-    const tone = issues === 0 ? 'good' : items.some(r => r.status === 'FAIL') ? 'bad' : 'warn';
-    return `<div class="dim-card ${tone}"><span class="dim-label">${g.title}</span><strong>${issues === 0 ? '狀態良好' : `${issues} 項待改善`}</strong><small>${passed} / ${items.length} 項符合建議</small></div>`;
+    const unknown = items.filter(r => r.status === 'UNKNOWN').length;
+    const tone = items.some(r => r.status === 'FAIL') ? 'bad' : issues || unknown || !items.length ? 'warn' : 'good';
+    return `<div class="dim-card ${tone}"><span class="dim-label">${e(title)}</span><strong>${issues ? `${issues} 項待改善` : unknown ? `${unknown} 項待確認` : items.length ? '符合靜態建議' : '無適用項目'}</strong><small>${passed} / ${items.length} 項符合建議 · ${unknown} 項 UNKNOWN</small></div>`;
   }).join('')}</div>`;
 }
 
@@ -146,7 +154,7 @@ function findingCard(r, expanded = false) {
   const task = state.plan.find(t => t.findingKey === r.key);
   const isIssue = r.status === 'FAIL' || r.status === 'WARNING';
   const guideBlock = `<div class="plain-guide"><p><strong>為什麼要改：</strong>${e(r.advice.why)}</p><p><strong>在 WordPress 哪裡做：</strong>${e(r.advice.where)}</p><ol class="step-list">${r.advice.steps.map(s => `<li>${e(s)}</li>`).join('')}</ol></div>`;
-  return `<article class="finding ${expanded ? 'priority-card' : ''}"><div class="finding-header"><div><span class="cat-tag">${e(CATEGORY_LABELS[r.category] || '')}</span><h3>${e(r.name)}</h3>${state.before.length > 1 ? `<div class="page-url">${e(r.pageUrl)}</div>` : ''}</div>${label(r.status)}</div><p class="detail">${e(r.detail)}</p>${expanded ? guideBlock : `<details><summary>怎麼改？（WordPress 操作步驟）</summary>${guideBlock}</details>`}<details class="tech-details"><summary>查看原始 HTML 證據${r.evidence.line ? ' · 第 ' + r.evidence.line + ' 行' : ''} · ${e(r.standard)}</summary><div><pre class="evidence">${e(r.evidence.excerpt)}</pre><p class="method"><a href="${e(r.source)}" target="_blank" rel="noopener noreferrer">查看官方參考說明 ↗</a></p></div></details>${isIssue ? `<div class="finding-actions"><button data-copy-single="${e(r.key)}" class="primary-soft">複製這題給 AI 幫我改寫</button>${task ? `<button data-toggle-task="${e(r.key)}" class="quiet">${task.included ? '✓ 已列入計畫（點此暫緩）' : '加入改善計畫'}</button>` : ''}</div>` : ''}</article>`;
+  return `<article class="finding ${expanded ? 'priority-card' : ''}"><div class="finding-header"><div><span class="cat-tag">${e(DIMENSIONS[r.dimension] || CATEGORY_LABELS[r.category] || '')}</span><h3>${e(r.name)}</h3>${state.before.length > 1 ? `<div class="page-url">${e(r.pageUrl)}</div>` : ''}</div>${label(r.status)}</div><p class="detail">${e(r.detail)}</p>${expanded ? guideBlock : `<details><summary>怎麼改？（WordPress 操作步驟）</summary>${guideBlock}</details>`}<details class="tech-details"><summary>查看原始檔案證據${r.evidence.line ? ' · 第 ' + r.evidence.line + ' 行' : ''} · ${e(r.standard)}</summary><div><pre class="evidence">${e(r.evidence.excerpt)}</pre><p class="method"><a href="${e(r.source)}" target="_blank" rel="noopener noreferrer">查看官方參考說明 ↗</a></p></div></details>${isIssue ? `<div class="finding-actions"><button data-copy-single="${e(r.key)}" class="primary-soft">複製這題給 AI 幫我改寫</button>${task ? `<button data-toggle-task="${e(r.key)}" class="quiet">${task.included ? '✓ 已列入計畫（點此暫緩）' : '加入改善計畫'}</button>` : ''}</div>` : ''}</article>`;
 }
 
 function renderSiteInsights(audits) {
@@ -179,7 +187,7 @@ function renderPageSpeedBox(audit) {
 function renderResults() {
   if (!state.before.length) return empty('先輸入一個網址開始檢測', '完成檢測後，這裡會顯示 Google／LINE 預覽、文章大綱與最優先修改清單。');
   const activeAudit = state.before[state.previewIndex] || state.before[0];
-  const allResults = state.before.flatMap(a => a.results).filter(r => r.category !== 'boundary');
+  const allResults = state.before.flatMap(a => a.results);
   const priority = { '高': 0, '中': 1, '資訊': 2 };
   const statusWeight = { FAIL: 0, WARNING: 1, UNKNOWN: 2, PASS: 3, NOT_APPLICABLE: 4 };
   const sortedIssues = allResults.filter(r => ['FAIL', 'WARNING'].includes(r.status)).sort((a, b) => (statusWeight[a.status] - statusWeight[b.status]) || (priority[a.severity] - priority[b.severity]));
@@ -193,15 +201,15 @@ function renderResults() {
 
   const summaryText = sortedIssues.length
     ? `找到 ${sortedIssues.length} 個可以改善的地方。先從下面「最優先的 ${top3.length} 件事」下手，改完再重新驗證即可。`
-    : '這頁的基礎 SEO、結構與閱讀項目都符合建議！可到頁尾用 Google 官方工具做進階確認。';
+    : '目前未發現可直接修正的問題；UNKNOWN 仍待確認，不代表所有檢查通過。可切換全部項目查看能力邊界。';
 
-  return intro('02 / 檢測結果與下手處', sortedIssues.length ? `先改這 ${top3.length} 件事，效果最明顯。` : '這頁的結構與基礎體質很不錯！', summaryText) +
+  return intro('02 / 檢測結果與下手處', sortedIssues.length ? `先改這 ${top3.length} 件事，效果最明顯。` : '目前未發現可直接修正的問題。', summaryText) +
   renderDimensionSummary(state.before) +
   renderSiteInsights(state.before) +
   renderVisualOverview(activeAudit) +
   renderPageSpeedBox(activeAudit) +
   (top3.length && state.filter === 'issues' ? `<section class="top-section"><div class="section-head"><h2>優先處理（建議先從這裡下手）</h2><div class="actions" style="margin:0"><button class="quiet" id="export-report">匯出報告</button><button class="primary" data-nav="plan">整理成改善清單 →</button></div></div><div class="findings">${top3.map(r => findingCard(r, true)).join('')}</div></section>` : '') +
-  `<div class="filterbar"><label class="field" for="result-filter" style="margin:0">查看其他項目<select id="result-filter">${[['issues', `其餘待改善項目（${Math.max(0, sortedIssues.length - top3.length)}）`], ['PASS', `已符合建議（${allResults.filter(r => r.status === 'PASS').length}）`], ['all', `全部項目（${allResults.length}）`], ['FAIL', '僅看需要修正'], ['WARNING', '僅看建議優化']].map(([value, text]) => `<option value="${value}" ${state.filter === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>${(!top3.length || state.filter !== 'issues') ? `<div class="actions" style="margin:0"><button class="quiet" id="export-report">匯出報告</button><button class="primary" data-nav="plan">整理成改善清單 →</button></div>` : ''}</div>` +
+  `<div class="filterbar"><label class="field" for="result-filter" style="margin:0">查看其他項目<select id="result-filter">${[['issues', `其餘待改善項目（${Math.max(0, sortedIssues.length - top3.length)}）`], ['PASS', `已符合建議（${allResults.filter(r => r.status === 'PASS').length}）`], ['all', `全部項目（${allResults.length}）`], ['UNKNOWN', '需外部確認（UNKNOWN）'], ['FAIL', '僅看需要修正'], ['WARNING', '僅看建議優化']].map(([value, text]) => `<option value="${value}" ${state.filter === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>${(!top3.length || state.filter !== 'issues') ? `<div class="actions" style="margin:0"><button class="quiet" id="export-report">匯出報告</button><button class="primary" data-nav="plan">整理成改善清單 →</button></div>` : ''}</div>` +
   `<div class="findings" id="results">${filtered.length ? filtered.map(r => findingCard(r, false)).join('') : '<div class="empty"><h2>這個分類沒有其他項目</h2><p>你可以切換上方篩選查看「已符合建議」，或直接前往下一步整理改善計畫。</p></div>'}</div>` +
   `<section class="panel external-box"><h2>修改前提醒 & 進一步外部檢查</h2><p class="panel-subtitle">修改 WordPress 前建議先保留原文字或用「修訂版本」備份。若需確認 Google 實際收錄索引與複合式搜尋資格，可搭配以下官方免費工具：</p><div class="actions"><a class="quiet-link" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Google Search Console ↗</a><a class="quiet-link" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">複合式搜尋結果測試 ↗</a><a class="quiet-link" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed 官方頁面 ↗</a></div></section>`;
 }
@@ -223,10 +231,10 @@ function renderPrompt() {
 
 function renderVerify() {
   if (!state.before.length) return empty('先保留修改前的檢測結果', '先檢測一次修改前的網頁，改完網站後就能在這裡看到前後對比。');
-  const comparison = state.after.length ? compareAudits(state.before, state.after, state.history[1]?.audits || []).filter(r => r.before?.category !== 'boundary') : [];
+  const comparison = state.after.length ? compareAudits(state.before, state.after, state.history[1]?.audits || []) : [];
   const counts = ['已修正','尚未修正','新增問題','回歸問題','待確認'].map(k => `<span class="compare-pill">${k} <b>${comparison.filter(r => r.change === k).length}</b></span>`).join('');
   return intro('05 / 重新驗證', '改完網站後，再測一次確認成果。', '修改前的結果會保留。重新讀取同一個線上網址，馬上看出哪些問題已修正、有沒有不小心改壞其他項目。') +
-  (state.before.every(a => a.page.sourceKind === '虛構練習範例') ? `<section class="panel sample-panel"><span class="sample-tag">示範比對</span><h2>看看修正後的示範頁面</h2><p class="panel-subtitle">載入修好標題、摘要、圖片說明與規格表的範例，體驗前後比對。</p><button class="primary" id="sample-after">載入修正後示範並比較</button></section>` : '') +
+  (state.before.every(a => a.page.sourceKind === '虛構練習範例') ? `<section class="panel sample-panel"><span class="sample-tag">示範比對</span><h2>看看修正後的示範頁面</h2><p class="panel-subtitle">載入修好標題、摘要、圖片說明、規格表及 robots.txt／llms.txt 的虛構範例，體驗 SEO／GEO 前後比對；AI 實際引用率仍待外部實測。</p><button class="primary" id="sample-after">載入修正後示範並比較</button></section>` : '') +
   (comparison.length ? `<section class="panel" id="comparison"><div class="filterbar"><h2>修改前 vs 修改後</h2><div class="actions"><button class="quiet" id="export-report">匯出報告</button><button class="quiet" id="export-data">下載原始 JSON</button></div></div><div class="compare-summary">${counts}</div><div class="table-wrap"><table class="comparison-table"><thead><tr><th>檢查項目</th><th>修改前</th><th>修改後</th><th>結果</th></tr></thead><tbody>${comparison.map(r => `<tr><td><b>${e(r.name)}</b>${state.before.length > 1 ? `<br><small>${e(r.pageUrl)}</small>` : ''}</td><td>${label(r.before?.status || 'UNKNOWN')}<details><summary>原本內容</summary><pre class="evidence">${e(r.before?.evidence.excerpt || '未提供')}</pre></details></td><td>${label(r.after?.status || 'UNKNOWN')}<details><summary>最新內容</summary><pre class="evidence">${e(r.after?.evidence.excerpt || '未提供')}</pre></details></td><td><b>${e(r.change)}</b><br><small>${e(r.reason)}</small></td></tr>`).join('')}</tbody></table></div></section>` : '') +
   importPanel('after') +
   `<section class="panel"><h2>驗證紀錄</h2>${state.history.length ? state.history.map(h => `<div class="history-item">${e(new Date(h.at).toLocaleString('zh-TW'))} · ${h.pages} 頁 · 已修正 ${h.fixed} · 回歸 ${h.regressed}</div>`).join('') : '<p class="panel-subtitle">尚未執行修改後檢測。</p>'}</section>`;
@@ -288,8 +296,8 @@ function renderFaq() {
 
 function renderHelp() {
   return intro('使用說明', '這個工具能幫你做到什麼？', '專為沒有程式背景的 WordPress 經營者設計，依 Google 搜尋與實用內容指南，把網頁結構問題翻譯成具體修改步驟。') +
-  `<div class="two-col"><section class="panel"><h2>三步驟上手</h2><ol class="help-list"><li>在「開始檢測」貼上你的公開網頁網址。</li><li>看「Google／LINE 預覽」與「優先處理 Top 3」，照步驟到 WordPress 修改，或一鍵複製給 AI 幫忙改寫。</li><li>發佈更新後，到「重新驗證」再測一次，確認問題已解決。</li></ol></section><section class="panel"><h2>能力邊界（透明說明）</h2><ul class="help-list"><li>只讀取公開網頁的伺服器 HTML 與同網域 robots.txt，不登入後台、不修改網站、也不執行頁面上的 JavaScript。</li><li>需要登入、驗證碼或阻擋機器人的網站可能無法直接讀取，可改用「上傳 HTML 檔案」。</li><li>結構檢查通過有助於搜尋與 AI 理解，但不保證特定排名；實際索引與速度建議搭配 Google Search Console 與 PageSpeed Insights。</li></ul></section></div>
-  <section class="panel"><h2>檢查規則與官方參考（規則版本 ${RULE_VERSION}）</h2><ul class="help-list">${RULES.filter(r => r.category !== 'boundary').map(r => `<li><a href="${e(r.source)}" target="_blank" rel="noopener noreferrer">${e(r.name)}</a> · ${e(r.standard)}</li>`).join('')}</ul></section>
+  `<div class="two-col"><section class="panel"><h2>三步驟上手</h2><ol class="help-list"><li>在「開始檢測」貼上你的公開網頁網址。</li><li>看「Google／LINE 預覽」與「優先處理 Top 3」，照步驟到 WordPress 修改，或一鍵複製給 AI 幫忙改寫。</li><li>發佈更新後，到「重新驗證」再測一次，確認問題已解決。</li></ol></section><section class="panel"><h2>能力邊界（透明說明）</h2><ul class="help-list"><li>只讀取公開網頁的伺服器 HTML 與同網域 robots.txt／llms.txt，不登入後台、不修改網站、也不執行頁面上的 JavaScript。</li><li>需要登入、驗證碼或阻擋機器人的網站可能無法直接讀取，可改用「上傳 HTML 檔案」。</li><li>結構檢查通過有助於搜尋與 AI 理解，但不保證特定排名；實際索引與速度建議搭配 Google Search Console 與 PageSpeed Insights。</li></ul></section></div>
+  <section class="panel"><h2>檢查規則與官方參考（規則版本 ${RULE_VERSION}）</h2><ul class="help-list">${RULES.map(r => `<li><a href="${e(r.source)}" target="_blank" rel="noopener noreferrer">${e(r.name)}</a> · ${e(r.standard)}</li>`).join('')}</ul></section>
   <section class="panel"><h2>開源元件與參考資料</h2><p class="panel-subtitle">WP Search Lab 原創部分採 MIT 授權；以下為本工具正式引用之第三方開源技術與規範參考：</p><ul class="help-list"><li><a href="https://github.com/inikulin/parse5" target="_blank" rel="noopener noreferrer">inikulin/parse5</a>（MIT）與 entities（BSD-2-Clause）：HTML5 AST 解析與原始碼行號定位。</li><li><a href="https://github.com/mozilla/readability" target="_blank" rel="noopener noreferrer">mozilla/readability</a>（Apache-2.0）：Firefox 閱讀模式核心演算法，用於過濾 WordPress 側邊欄雜訊並擷取主要正文。</li><li><a href="https://github.com/samclarke/robots-parser" target="_blank" rel="noopener noreferrer">samclarke/robots-parser</a>（MIT）：零依賴 robots.txt 規則與 Sitemap 解析器。</li><li><a href="https://github.com/GoogleChrome/lighthouse" target="_blank" rel="noopener noreferrer">GoogleChrome/lighthouse</a>（Apache-2.0）與 <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener noreferrer">Google Search Central</a>：SEO 稽核規則與 AI Features 政策參考。</li></ul><details><summary>parse5 授權全文</summary><pre class="legal">${e(parse5License)}</pre></details><details><summary>entities 授權全文</summary><pre class="legal">${e(entitiesLicense)}</pre></details><details><summary>robots-parser 授權全文</summary><pre class="legal">${e(robotsParserLicense)}</pre></details><details><summary>@mozilla/readability 授權全文</summary><pre class="legal">${e(readabilityLicense)}</pre></details></section>`;
 }
 
@@ -321,7 +329,7 @@ async function fetchPage(target) {
   const url = normalizeUrl(/^https?:\/\//i.test(input) ? input : 'https://' + input);
   const context = { product: document.querySelector('#fetch-product').checked, multilingual: document.querySelector('#fetch-multilingual').checked };
   const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 20000);
-  notify('正在讀取線上頁面與 robots.txt，請稍候…');
+  notify('正在讀取線上頁面、robots.txt 與 llms.txt，請稍候…');
   const button = document.querySelector('#fetch-page'); button.disabled = true; button.textContent = '讀取與分析中…';
   try {
     const response = await fetch('/api/inspect-page', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url }), credentials: 'omit', signal: controller.signal });
@@ -330,7 +338,7 @@ async function fetchPage(target) {
     if (!response.ok || page.error) throw new Error(page.error || '無法取得這個網頁。');
     const snapshot = createSnapshot({
       url: page.url, html: page.html, sourceKind: '線上網頁讀取', capturedAt: page.capturedAt, context,
-      httpMeta: { status: page.status, xRobotsTag: page.xRobotsTag || '', robotsTxt: page.robotsTxt ?? null, robotsUrl: page.robotsUrl || '' },
+      httpMeta: { status: page.status, xRobotsTag: page.xRobotsTag || '', robotsTxt: page.robotsTxt ?? null, robotsUrl: page.robotsUrl || '', llmsTxt: page.llmsTxt ?? null, llmsUrl: page.llmsUrl || '' },
       extracted: extractWithReadability(page.html),
     });
     state.drafts[target] = [snapshot];
@@ -369,7 +377,7 @@ async function fetchSitemapAudit(target) {
       seen.add(page.url);
       snapshots.push(createSnapshot({
         url: page.url, html: page.html, sourceKind: '全站 Sitemap 抽樣', capturedAt: page.capturedAt, context,
-        httpMeta: { status: page.status, xRobotsTag: page.xRobotsTag || '', robotsTxt: page.robotsTxt ?? null, robotsUrl: page.robotsUrl || '' },
+        httpMeta: { status: page.status, xRobotsTag: page.xRobotsTag || '', robotsTxt: page.robotsTxt ?? null, robotsUrl: page.robotsUrl || '', llmsTxt: page.llmsTxt ?? null, llmsUrl: page.llmsUrl || '' },
         extracted: extractWithReadability(page.html),
       }));
     } catch {}
@@ -394,7 +402,11 @@ async function runPageSpeedCheck(url) {
 
 function runAudit(target) {
   if (target === 'before' && state.before.length) throw new Error('已保留修改前的檢測結果。要檢查新網站請先按右上角「開始新檢測」。');
-  const audits = auditPages(state.drafts[target]);
+  const sf = state.siteFiles[target];
+  const hasSiteInput = Boolean(sf.robotsTxt.trim() || sf.llmsTxt.trim());
+  const origins = [...new Set(state.drafts[target].map(d => normalizeOrigin(d.url)))];
+  if (hasSiteInput && origins.length > 1 && !sf.origin.trim()) throw new Error('同批包含多個網站，請先指定 robots.txt／llms.txt 所屬網站。');
+  const audits = auditPages(state.drafts[target], hasSiteInput ? { siteFiles: { ...sf, origin: sf.origin.trim() ? normalizeOrigin(sf.origin) : origins[0] } } : {});
   if (target === 'before') {
     state.before = audits; state.plan = initialPlan(audits); state.filter = 'issues'; state.previewTab = 'serp'; state.previewIndex = 0; state.view = 'results';
   } else {
@@ -429,9 +441,11 @@ document.addEventListener('click', async event => {
     if (button.id === 'cancel-reset') { document.querySelector('#reset-dialog').close(); return; }
     if (button.id === 'confirm-reset') { state = emptyState(); clearSession(); document.querySelector('#reset-dialog').close(); document.querySelector('#notice').hidden = true; render(); return; }
     if (button.id === 'sample-before') {
+      state.siteFiles.before = { origin: normalizeOrigin(sampleUrl), robotsTxt: sampleRobotsBefore, llmsTxt: sampleLlmsBefore };
       state.drafts.before = [{ url: sampleUrl, html: sampleBefore, name: 'product-before.html', sourceKind: '虛構練習範例', capturedAt: new Date().toISOString(), context: { product: true, multilingual: false }, extracted: extractWithReadability(sampleBefore) }]; runAudit('before'); return;
     }
     if (button.id === 'sample-after') {
+      state.siteFiles.after = { origin: normalizeOrigin(sampleUrl), robotsTxt: sampleRobotsAfter, llmsTxt: sampleLlmsAfter };
       state.drafts.after = [{ url: sampleUrl, html: sampleAfter, name: 'product-after.html', sourceKind: '虛構練習範例', capturedAt: new Date().toISOString(), context: { product: true, multilingual: false }, extracted: extractWithReadability(sampleAfter) }]; runAudit('after'); return;
     }
     if (button.id === 'add-source') {
@@ -480,6 +494,17 @@ document.addEventListener('change', async event => {
   const input = event.target;
   try {
     if (input.id === 'files') { setBusy(true); await readFiles(input); return; }
+    if (input.dataset.siteFile) {
+      const file = input.files?.[0];
+      if (!file) return;
+      if (file.size > LIMITS.siteFileBytes) throw new Error('站台設定檔上限為 512 KB。');
+      state.siteFiles[input.dataset.target][input.dataset.siteFile] = await file.text();
+      render();
+      document.querySelector('#site-files-panel').open = true;
+      notify(`已載入 ${file.name}，請確認所屬網站後開始檢測。`);
+      return;
+    }
+    if (input.dataset.siteOrigin !== undefined) { state.siteFiles[input.dataset.target].origin = input.value; return; }
     if (input.id === 'session-file') {
       const file = input.files?.[0];
       if (!file) return;
@@ -498,6 +523,8 @@ document.addEventListener('change', async event => {
 });
 document.addEventListener('input', event => {
   const input = event.target;
+  if (input.dataset.siteText) state.siteFiles[input.dataset.target][input.dataset.siteText] = input.value;
+  if (input.dataset.siteOrigin !== undefined) state.siteFiles[input.dataset.target].origin = input.value;
   if (input.dataset.taskNote !== undefined) { state.plan[Number(input.dataset.taskNote)].note = input.value; saveSession(); }
   if (input.id === 'scope') { state.scope = input.value; saveSession(); syncPrompt(); }
   if (input.id === 'prompt-notes') { state.notes = input.value; saveSession(); syncPrompt(); }

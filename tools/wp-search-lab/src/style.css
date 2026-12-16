@@ -13,6 +13,8 @@ body{background:#fcfaf6}.portfolio-header{height:82px;position:sticky;top:0;z-in
 .status.UNKNOWN{background:#efeae4;color:#6b625b}
 .status.NOT_APPLICABLE{background:#f3efea;color:#8d837a}
 .dim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.site-file-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:700px){.site-file-grid{grid-template-columns:1fr}}
 .dim-card{background:#fffdf9;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:16px 18px}
 .dim-card.good{border-left-color:#2e7d52}
 .dim-card.warn{border-left-color:#d4901e}
@@ -148,3 +150,12 @@ input[type=file]{background:var(--soft-bg);border-color:var(--line-strong);color
 .comparison-table td{border-bottom:1px solid var(--line);color:var(--ink-2)}
 dialog{background:var(--surface);border:1px solid var(--line-strong);color:var(--ink)}
 summary{color:var(--brand)}
+@media(max-width:700px){
+  .sidebar{height:auto;top:auto}
+  .portfolio-header{padding:0 12px;gap:8px}
+  .portfolio-header nav{gap:3px}
+  .portfolio-header nav a{font-size:11px;padding:4px;white-space:nowrap}
+  .portfolio-header nav .current-tool{padding:5px 7px}
+  .portfolio-logo strong{font-size:16px}
+  .theme-toggle{padding:5px 8px;white-space:nowrap}
+}

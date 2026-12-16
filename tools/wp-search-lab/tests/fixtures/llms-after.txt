@@ -1,0 +1,7 @@
+# Example Industrial（虛構練習站台）
+
+> 示範用工業泵浦網站導覽檔，僅供 WP Search Lab 驗證 llms.txt 結構，非真實公司或產品。
+
+## 核心產品
+- [P-100 工業泵浦（示範）](https://example.test/products/p-100)
+- [聯絡我們與詢價入口](https://example.test/contact)

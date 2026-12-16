@@ -11,7 +11,7 @@ export async function retrievePage(value, fetcher = fetch, timeoutMs = TIMEOUT) 
       await checkDns(url.hostname, fetcher, controller.signal);
       const response = await fetcher(url.href, {
         method: 'GET', redirect: 'manual', signal: controller.signal, credentials: 'omit', cache: 'no-store',
-        headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'WP-Search-Lab/0.4 (+https://portfolio-site-1b8.pages.dev/projects/wp-search-lab.html)' },
+        headers: { Accept: 'text/html,application/xhtml+xml', 'User-Agent': 'WP-Search-Lab/0.5 (+https://portfolio-site-1b8.pages.dev/projects/wp-search-lab.html)' },
       });
       if (redirects.has(response.status)) {
         const location = response.headers.get('location'); await response.body?.cancel();
@@ -32,23 +32,29 @@ export async function retrievePage(value, fetcher = fetch, timeoutMs = TIMEOUT) 
       if (/cf-chl-|challenge-platform|<title>\s*(Just a moment|Attention Required)/i.test(html)) throw new Error('網站要求瀏覽器驗證，無法取得實際頁面；本次沒有產生檢測結果。');
       const xRobotsTag = response.headers.get('x-robots-tag') || '';
       const robotsUrl = new URL('/robots.txt', url.origin).href;
-      let robotsTxt = null;
-      try {
-        const robotsRes = await fetcher(robotsUrl, {
-          method: 'GET', redirect: 'manual', signal: controller.signal, credentials: 'omit', cache: 'no-store',
-          headers: { Accept: 'text/plain,*/*;q=0.1', 'User-Agent': 'WP-Search-Lab/0.4 (+https://portfolio-site-1b8.pages.dev/projects/wp-search-lab.html)' },
-        });
-        const rMime = robotsRes.headers.get('content-type') || '';
-        if (robotsRes.ok && !/text\/html/i.test(rMime)) {
-          const rBytes = await limitedBytes(robotsRes, 64 * 1024);
-          robotsTxt = new TextDecoder('utf-8').decode(rBytes);
-        } else {
-          await robotsRes.body?.cancel();
+      const llmsUrl = new URL('/llms.txt', url.origin).href;
+      const fetchRootText = async (targetUrl, accept) => {
+        try {
+          const res = await fetcher(targetUrl, {
+            method: 'GET', redirect: 'manual', signal: controller.signal, credentials: 'omit', cache: 'no-store',
+            headers: { Accept: accept, 'User-Agent': 'WP-Search-Lab/0.5 (+https://portfolio-site-1b8.pages.dev/projects/wp-search-lab.html)' },
+          });
+          const rMime = res.headers.get('content-type') || '';
+          if (res.ok && !/text\/html/i.test(rMime)) {
+            const rBytes = await limitedBytes(res, 64 * 1024);
+            return new TextDecoder('utf-8').decode(rBytes);
+          }
+          await res.body?.cancel();
+          return null;
+        } catch {
+          return null;
         }
-      } catch {
-        robotsTxt = null;
-      }
-      return { requestedUrl, url: url.href, html, bytes: bytes.length, status: response.status, xRobotsTag, robotsTxt, robotsUrl, capturedAt: new Date().toISOString(), sourceKind: '線上網頁讀取' };
+      };
+      const [robotsTxt, llmsTxt] = await Promise.all([
+        fetchRootText(robotsUrl, 'text/plain,*/*;q=0.1'),
+        fetchRootText(llmsUrl, 'text/markdown,text/plain,*/*;q=0.1'),
+      ]);
+      return { requestedUrl, url: url.href, html, bytes: bytes.length, status: response.status, xRobotsTag, robotsTxt, robotsUrl, llmsTxt, llmsUrl, capturedAt: new Date().toISOString(), sourceKind: '線上網頁讀取' };
     }
   } catch (error) {
     if (controller.signal.aborted) throw new Error('網站讀取超過 15 秒，請稍後重試。');
