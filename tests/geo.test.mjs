@@ -1,4 +1,4 @@
-// Ported semantics from wp-search-lab PR #2, cacfd77afcc7a1efc4d77820c178a91dc8af4419.
+// Ported semantics from wp-search-lab Plan B, 29141766831542243b9a2b14ca7578ec674ace68.
 // These integration checks use ordinary documents and built-in demonstration files.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,13 +13,13 @@ const page = (extra = {}) => ({ url: 'https://example.test/products/p-100', html
 const run = extra => auditPage(page(extra));
 const finding = (a, id) => a.results.find(r => r.ruleId === id);
 
-test('all 20 reviewed upstream rules coexist with the portfolio extensions', () => {
-  const upstream = ['geo-robots-txt', 'geo-llms-txt', 'jsonld', 'geo-schema', 'geo-citability', 'title', 'description', 'h1', 'canonical', 'hreflang', 'robots-meta', 'image-alt', 'viewport', 'internal-links', 'spec-table', 'rfq', 'geo-ai-citation', 'http', 'site-resources', 'semantic'];
+test('all 21 reviewed upstream rules coexist with the portfolio extensions', () => {
+  const upstream = ['js-render-gap', 'geo-robots-txt', 'geo-llms-txt', 'jsonld', 'geo-schema', 'geo-citability', 'title', 'description', 'h1', 'canonical', 'hreflang', 'robots-meta', 'image-alt', 'viewport', 'internal-links', 'spec-table', 'rfq', 'geo-ai-citation', 'http', 'site-resources', 'semantic'];
   const ids = RULES.map(r => r.id);
   for (const id of upstream) assert.ok(ids.includes(id), id);
   for (const id of ['robots-txt', 'wp-stack', 'open-graph', 'heading-structure', 'readability', 'links-quality', 'eeat-signals', 'html-lang']) assert.ok(ids.includes(id), id);
   const a = run();
-  assert.equal(a.results.length, 28);
+  assert.equal(a.results.length, 29);
   assert.equal(new Set(a.results.map(r => r.ruleId)).size, RULES.length);
   assert.ok(a.results.every(r => DIMENSIONS[r.dimension]));
 });
@@ -27,6 +27,8 @@ test('all 20 reviewed upstream rules coexist with the portfolio extensions', () 
 test('ordinary AI crawler groups use specific-agent precedence and retain policy choices', () => {
   const parsed = parseRobotsTxt('User-agent: *\nDisallow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n');
   assert.equal(parsed.bots.find(b => b.id === 'OAI-SearchBot').state, 'allowed');
+  assert.equal(parsed.bots.length, 6);
+  assert.equal(parsed.bots.find(b => b.id === 'Claude-SearchBot').state, 'blocked');
   assert.equal(parsed.bots.find(b => b.id === 'GPTBot').state, 'blocked');
   const a = run({ siteFiles: { robotsTxt, llmsTxt } });
   for (const id of ['geo-robots-txt', 'geo-llms-txt', 'robots-txt']) assert.equal(finding(a, id).status, 'PASS', id);
@@ -115,6 +117,6 @@ test('demonstration compares real findings and removing either site file never r
 test('20 ordinary pages retain every reviewed rule plus portfolio extensions', () => {
   const audits = auditPages(Array.from({ length: 20 }, (_, i) => page({ url: `https://example.test/guide-${i}` })), { siteFiles: { robotsTxt, llmsTxt } });
   assert.equal(audits.length, 20);
-  assert.equal(audits.flatMap(a => a.results).length, 560);
-  assert.ok(audits.every(a => a.results.length === 28 && finding(a, 'geo-ai-citation').status === 'UNKNOWN'));
+  assert.equal(audits.flatMap(a => a.results).length, 20 * 29);
+  assert.ok(audits.every(a => a.results.length === 29 && finding(a, 'geo-ai-citation').status === 'UNKNOWN'));
 });
