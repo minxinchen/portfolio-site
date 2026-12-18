@@ -1,7 +1,7 @@
 import { parse } from 'parse5';
 import robotsParser from 'robots-parser';
 
-export const RULE_VERSION = '2026-12-16.1';
+export const RULE_VERSION = '2026-12-18.1';
 export const LIMITS = Object.freeze({ pages: 20, pageBytes: 2 * 1024 * 1024, totalBytes: 20 * 1024 * 1024, siteFileBytes: 512 * 1024 });
 export const STATUS_LABELS = Object.freeze({ PASS: '符合建議', FAIL: '需要修正', WARNING: '建議優化', UNKNOWN: '需外部確認', NOT_APPLICABLE: '不適用' });
 export const CATEGORY_LABELS = Object.freeze({
@@ -25,6 +25,7 @@ export const AI_CRAWLERS = Object.freeze([
   { id: 'OAI-SearchBot', role: 'OpenAI 搜尋索引（ChatGPT 搜尋）' },
   { id: 'GPTBot', role: 'OpenAI 模型訓練／擷取' },
   { id: 'ClaudeBot', role: 'Anthropic Claude 擷取' },
+  { id: 'Claude-SearchBot', role: 'Anthropic Claude 搜尋索引' },
   { id: 'PerplexityBot', role: 'Perplexity AI 搜尋' },
   { id: 'Google-Extended', role: 'Google Gemini / AI 資料控制' },
 ]);
@@ -60,6 +61,13 @@ function advice(why, where, steps, acceptance, conditions = general, caution = r
 }
 
 export const RULES = [
+  { id: 'js-render-gap', category: 'seo', dimension: 'technical-seo', name: '靜態 HTML 與 JS 渲染落差風險', severity: '中',
+    source: google + 'crawling-indexing/javascript/javascript-seo-basics', standard: '本工具靜態啟發式＋能力邊界',
+    advice: advice('空白 SPA 外殼可能依賴 JS 載入正文。腳本也可能覆寫 <main> 或 FAQ，讓 Googlebot 轉譯後的內容與 FAQPage JSON-LD 不符。',
+      '瀏覽器 DevTools 的 Elements 或 Google Search Console URL Inspection。',
+      ['在 Elements 檢查載入後的 DOM，或開啟「查看已檢索的網頁 → HTML（已轉譯 HTML）」。',
+       '逐項核對可見文字、FAQ 問答與 JSON-LD 是否 1:1 一致。請開發者確認 SSR/SSG 輸出由 hydration 接續，避免清空重建。'],
+      '以 DevTools 或 Google URL Inspection 的已轉譯 HTML 確認內容一致。靜態解析無法驗證 JS 執行結果。') },
   { id: 'internal-links', category: 'links', dimension: 'technical-seo', name: '內部連結與標題層級', severity: '中', source: sources.headings, standard: '官方建議＋本工具啟發式', advice: advice('合理的標題層級（H1→H2→H3 不跳階）與清晰的同網域內部連結，能幫助爬蟲與生成式引擎理解文章大綱與站內關聯。', edit + '區塊編輯器中的「大綱檢視」調整標題層級，並在正文中加入指向相關產品、分類或聯絡頁的內部連結。', ['確認頁面從 H1 開始，章節依序使用 H2、H3，避免因字體大小直接跳階。', '在正文補上指向相關產品、說明頁或聯絡頁的同網域連結，並使用有意義的連結文字。', '發佈後重新儲存網頁，並另行確認連結目標非 404。'], '至少有一個同網域內部連結且標題層級未跳階；不檢查目標頁 HTTP 狀態或全站連結架構。') },
   {
     id: 'geo-robots-txt', category: 'geo', dimension: 'ai-crawler', name: 'AI 爬蟲規則（robots.txt）', severity: '高', source: sources.robotsRfc, standard: 'RFC 9309＋GEO 檢核',
@@ -839,6 +847,14 @@ const GENERIC_ANCHOR = /^(?:點這裡|點此|這裡|按此|點擊這裡|點擊�
 const GENERIC_TITLE = /^(?:首頁|主頁|未命名|新文章|無標題|home|homepage|untitled|index|welcome)$/i;
 const FILENAME_ALT = /(?:^(?:img|dsc|dscn|pxl|screenshot|screen\s*shot|image|photo|pic|banner|slide|whatsapp\s*image)[_\-\s]?\d*|\.(?:jpe?g|png|gif|webp|svg|bmp|heic)$)/i;
 
+const scriptType = n => attr(n, 'type').trim().toLowerCase();
+function isExplicitTakeover(n) {
+  if (attr(n, 'src').trim()) return false;
+  const js = nodeText(n);
+  return /\b(?:createRoot|hydrateRoot|ReactDOM\.render|createApp|mount)\b/.test(js)
+    || (/\b(?:innerHTML|outerHTML|replaceChildren)\b/.test(js) && /\b(?:querySelector(?:All)?|getElementById|main|root|app|container)\b/i.test(js));
+}
+
 export function auditPage(input) {
   const page = createSnapshot(input);
   const tree = parse(page.html, { sourceCodeLocationInfo: true });
@@ -902,12 +918,13 @@ export function auditPage(input) {
   }
 
   // GEO 1. AI Crawler Accessibility: robots.txt (RFC 9309 + P0-1/P1)
+  let blockedBots = [];
   runRule('geo-robots-txt', () => {
     const robotsRaw = page.siteFiles.robotsTxt;
     if (!robotsRaw.trim()) {
       const mismatchMsg = page.siteFiles.originMismatch
         ? `提供的站台設定檔屬於 ${page.siteFiles.origin}，與本頁網域 ${pageOrigin} 不同，不跨站套用；本頁 AI 爬蟲規則維持無法確認（UNKNOWN）。`
-        : '未取得或未提供站台 robots.txt 內容；單頁 HTML 無法推斷 OAI-SearchBot、GPTBot、ClaudeBot、PerplexityBot、Google-Extended 是否受阻。';
+        : '未取得或未提供站台 robots.txt 內容；單頁 HTML 無法推斷 OAI-SearchBot、GPTBot、ClaudeBot、Claude-SearchBot、PerplexityBot、Google-Extended 是否受阻。';
       add('geo-robots-txt', 'UNKNOWN', mismatchMsg, [], {
         excerpt: page.siteFiles.originMismatch ? `設定檔網域（${page.siteFiles.origin}）與本頁網域（${pageOrigin}）不同，未套用` : '未取得 robots.txt 檔案內容（線上模式會自動嘗試讀取，離線模式可於「開始檢測」貼上或匯入）',
         line: null,
@@ -927,6 +944,7 @@ export function auditPage(input) {
       return;
     }
     const blocked = parsedRobots.bots.filter(b => b.state === 'blocked');
+    blockedBots = blocked.map(b => b.id);
     const open = parsedRobots.bots.filter(b => b.state !== 'blocked');
     const summaryLines = parsedRobots.bots.map(b => `${b.id}（${b.state === 'blocked' ? '阻擋' : b.state === 'unknown' ? '無法可靠判定' : '未封鎖'}｜${b.scope}${b.line ? ' 第 ' + b.line + ' 行' : ''}）`);
     const reliabilityNotes = [];
@@ -967,7 +985,7 @@ export function auditPage(input) {
         });
     } else {
       add('geo-robots-txt', 'PASS',
-        `已檢查 5 個主流 AI 爬蟲（${AI_CRAWLERS.map(b => b.id).join('、')}），於有效 User-agent 群組中均未見根路徑或本頁 Disallow 封鎖。注意：CDN／WAF 層級封鎖無法由靜態 robots.txt 驗證。`,
+        `已檢查 ${AI_CRAWLERS.length} 個主流 AI 爬蟲（${AI_CRAWLERS.map(b => b.id).join('、')}），於有效 User-agent 群組中均未見根路徑或本頁 Disallow 封鎖。注意：CDN／WAF 層級封鎖無法由靜態 robots.txt 驗證。`,
         [], {
           excerpt: summaryLines.join('\n') + '\n---\n' + robotsRaw.slice(0, 1200),
           line: 1,
@@ -1269,20 +1287,61 @@ export function auditPage(input) {
   const parsedSchemas = [];
   const invalidJson = [];
   for (const n of jsonld) {
-    try { parsedSchemas.push(JSON.parse(nodeText(n))); }
+    try { parsedSchemas.push({ data: JSON.parse(nodeText(n)), script: n }); }
     catch { invalidJson.push(n); }
   }
   const flatEntities = [];
   let schemaTruncated = false;
-  for (const data of parsedSchemas) {
+  for (const { data, script } of parsedSchemas) {
     try {
       const res = flattenJsonLd(data);
-      flatEntities.push(...res.entities);
+      for (const entity of res.entities) flatEntities.push({ ...entity, script });
       if (res.truncated) schemaTruncated = true;
     } catch {
       schemaTruncated = true;
     }
   }
+
+  runRule('js-render-gap', () => {
+    const scripts = tags('script').filter(n => ['', 'text/javascript', 'application/javascript', 'module', 'application/ecmascript'].includes(scriptType(n)));
+    const mounts = all.filter(n => /^(app|root|__next|__nuxt|svelte|gatsby-focus-wrapper)$/i.test(attr(n, 'id'))
+      || n.attrs?.some(a => ['data-reactroot', 'data-v-app', 'ng-version', 'data-nuxt-root'].includes(a.name)));
+    const front = scripts.find(n => scriptType(n) === 'module' || attr(n, 'src').trim() || nodeText(n).length >= 120);
+    const thin = (front || scripts.length >= 2) && mounts.find(n => {
+      const text = readableText(n).replace(/\s/g, '');
+      return text.length < 60 || /^(loading|載入中)[.…]*$/i.test(text);
+    });
+    const container = [...tags('main'), ...mounts].find(n => readableText(n));
+    const details = tags('details')[0];
+    const faq = flatEntities.find(x => x.resolvedTypes.includes('FAQPage'))?.script;
+    const fallback = tags('noscript').some(n => nodeText(n).replace(/<[^<>]*>/g, '').trim());
+    function isExternalTakeover(n) {
+      const src = attr(n, 'src').trim();
+      if (!src || /\/wp-includes\/|\/wp-content\/(?:themes|plugins)\//i.test(src)) return false;
+      if (/\/(?:_next|_nuxt|static\/js)\//i.test(src)
+        || /(?:^|\/)(?:assets\/index|bundle|client|hydration|spa)[\w.-]*\.m?js(?:$|\?)/i.test(src)) return true;
+      return (mounts.length > 0 || faq || details)
+        && (scriptType(n) === 'module' || /(?:^|\/)(?:app|main)[\w.-]*\.m?js(?:$|\?)/i.test(src));
+    }
+    const staticContent = container || details || faq;
+    const explicitTakeover = staticContent && scripts.find(isExplicitTakeover);
+    const takeover = explicitTakeover || (staticContent && !fallback && scripts.find(isExternalTakeover));
+    if (!thin && !takeover) {
+      add('js-render-gap', 'UNKNOWN', '未偵測到常見 SPA 掛載容器或明顯前端 JS 接管訊號；但本工具僅檢測靜態 HTML、不執行 JavaScript，無法驗證動態渲染結果，若頁面載入互動腳本仍建議以瀏覽器 DevTools 或 Google URL Inspection 確認『已轉譯 HTML』。');
+      return;
+    }
+    const signals = [];
+    if (thin) signals.push('SPA 掛載容器空白或文字稀少，且有前端腳本。');
+    if (explicitTakeover) {
+      signals.push('靜態內容或 FAQ 與含有明確 DOM 接管或覆寫指令的行內腳本並存。');
+      signals.push(fallback ? 'noscript 文字備援無法防止 JS 執行時覆寫內容。' : '未見 noscript 文字備援。');
+    } else if (takeover) signals.push('靜態內容或 FAQ 與可能接管 DOM 的腳本並存，未見 noscript 文字備援。');
+    if (takeover && faq && (details || container)) signals.push('FAQPage JSON-LD 可能與轉譯後可見的 FAQ 不一致。');
+    const nodes = [...new Set([thin, thin && (front || scripts[0]), thin && !front && scripts[1], takeover, container, details, faq].filter(Boolean))];
+    const excerpt = nodes.map(({ sourceCodeLocation: loc }) =>
+      `第 ${loc.startLine} 行：${page.html.slice(loc.startOffset, Math.min(loc.endOffset, loc.startOffset + 300))}`).join('\n');
+    add('js-render-gap', 'WARNING', signals.join('') + '本工具僅檢測靜態 HTML；此頁偵測到前端 JS 接管訊號，建議用瀏覽器 DevTools 或 Google URL Inspection 的『已轉譯 HTML』確認 JS 執行後可見文字與 JSON-LD 是否仍 1:1 一致。', nodes, { excerpt });
+  });
 
   const schemaTypes = [...new Set(flatEntities.flatMap(entity => entity.resolvedTypes))];
   runRule('jsonld', () => {
@@ -1482,7 +1541,9 @@ export function auditPage(input) {
     stats: { words: mainWordCount, usedReadability, paragraphs: paragraphs.length, longParagraphs: longParagraphs.length, internalLinks: internalCount, externalLinks: externalCount, images: images.length, schemaTypes },
   };
 
-  return { ruleVersion: RULE_VERSION, page, results, preview, auditedAt: new Date().toISOString() };
+  const metadata = extractMetadata({ tags, metas, links, documentBase, flatEntities, page });
+  metadata.blockedBots = blockedBots;
+  return { ruleVersion: RULE_VERSION, page, results, preview, metadata, auditedAt: new Date().toISOString() };
 }
 
 export function auditPages(pages, options = {}) {
@@ -1743,4 +1804,164 @@ export function triageGscUrls(rawText) {
   }
   const buckets = GSC_TRIAGE_BUCKETS.map(b => ({ ...b, urls: grouped[b.id], count: grouped[b.id].length }));
   return { total: seen.size, buckets };
+}
+
+const clean = value => typeof value === 'string' ? value.replace(/[\p{Cc}\p{Cf}\s]+/gu, ' ').trim() : '';
+const linkLabel = text => clean(text).replace(/[\[\]]/g, c => '&#' + c.charCodeAt(0) + ';');
+const missing = '[待填入真實資訊]';
+const domain = '[請填入正式網域]';
+
+function calendarDate(value) {
+  const date = clean(value);
+  if (!/^\d{4}-\d\d-\d\d(?:T\d\d:\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)?)?$/.test(date)) return '';
+  const day = date.slice(0, 10);
+  return Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day)
+    && Number.isFinite(Date.parse(date)) ? date : '';
+}
+
+function extractMetadata({ tags, metas, links, documentBase, flatEntities, page }) {
+  const first = (nodes, read) => {
+    for (const n of nodes) {
+      const value = clean(read(n));
+      if (value) return value;
+    }
+    return '';
+  };
+  const content = n => attr(n, 'content');
+  const entities = flatEntities.filter(x => x.hasSchemaCtx);
+  const hasType = type => entities.some(x => x.resolvedTypes.includes(type));
+  const date = (field, keys) => first(tags('meta'), n =>
+    ['property', 'name', 'itemprop'].some(k => keys.includes(attr(n, k).toLowerCase())) && calendarDate(content(n)))
+    || first(entities, x => calendarDate(x.node[field]))
+    || first(tags('time'), n => tokens(attr(n, 'itemprop') + ' ' + attr(n, 'class')).some(t => keys.includes(t))
+      && calendarDate(attr(n, 'datetime') || readableText(n)));
+  const article = tags('article').length || /\b(blog|single-post)\b/i.test(attr(tags('body')[0], 'class')) || ['Article','BlogPosting','NewsArticle'].some(hasType)
+    || tags('meta').some(n => attr(n, 'property') === 'og:type' && content(n) === 'article');
+  const hasMain = tags('main').length > 0;
+  const inContent = node => {
+    for (let parent = node.parentNode; parent; parent = parent.parentNode) {
+      if (parent.tagName === 'main') return true;
+      if (!hasMain && ['header', 'nav'].includes(parent.tagName)) return false;
+    }
+    return !hasMain;
+  };
+  const controls = ['input','textarea','select','button'].some(tag => tags(tag).some(n =>
+    attr(n, 'type').toLowerCase() !== 'hidden' && inContent(n) && !isHiddenOrInert(n)));
+  const app = hasType('WebApplication') || (!article && controls);
+  return {
+    title: first(tags('title').filter(n => n.parentNode?.tagName === 'head'), nodeText),
+    h1: first(tags('h1'), n => !isHiddenOrInert(n) && readableText(n)),
+    description: first(metas('description'), content),
+    lang: clean(attr(tags('html')[0], 'lang')),
+    canonical: first(links('canonical'), n => attr(n, 'href').trim() && resolved(attr(n, 'href'), documentBase)),
+    author: first(metas('author'), content) || first(entities, ({ node }) => {
+      const author = Array.isArray(node.author) ? node.author[0] : node.author;
+      return typeof author === 'string' ? author : author?.name;
+    }),
+    datePublished: date('datePublished', ['article:published_time','datepublished','published','pubdate','date']),
+    dateModified: date('dateModified', ['article:modified_time','og:updated_time','datemodified','updated','last-modified','dcterms.modified']),
+    pageType: page.context.product ? 'Product' : app ? 'WebApplication' : 'Article',
+  };
+}
+
+function jsonPatch(m, page, schemaType) {
+  const url = m.canonical || page?.href || domain;
+  const name = m.title || m.h1 || missing;
+  const description = m.description || missing;
+  const graph = [{ '@type': 'WebPage', '@id': url + '#webpage', url, name: m.title || missing,
+    description, inLanguage: m.lang || missing }];
+  const primary = { '@type': schemaType, url, description };
+  if (schemaType === 'Article') graph.push({ ...primary, headline: name,
+    author: { '@type': 'Person', name: m.author || missing },
+    datePublished: m.datePublished || missing, dateModified: m.dateModified || missing });
+  if (schemaType === 'WebApplication') graph.push({ ...primary, name, applicationCategory: missing, operatingSystem: missing });
+  if (schemaType === 'Product') graph.push({ ...primary, name, brand: { '@type': 'Organization', name: missing } });
+  const items = [{ '@type': 'ListItem', position: 1, name: '[待填入真實資訊：首頁名稱]', item: page ? page.origin + '/' : domain }];
+  const segments = [...(page?.pathname || '').matchAll(/[^/]+/g)];
+  segments.forEach((match, i) => {
+    const last = i === segments.length - 1;
+    items.push({ '@type': 'ListItem', position: i + 2, name: last ? name : '[待填入真實資訊：層級名稱]',
+      item: last ? page.href : page.origin + page.pathname.slice(0, match.index + match[0].length + 1) });
+  });
+  graph.push({ '@type': 'BreadcrumbList', itemListElement: items });
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
+}
+
+function llmsOutline(rows, m, page) {
+  const siteRows = page?.origin ? rows.filter(row => row.page?.origin === page.origin) : rows;
+  const lines = siteRows.map(({ metadata, page }) => {
+    const label = linkLabel(metadata.title || metadata.h1) || '待填入真實資訊：頁面標題';
+    const href = page?.href.replace(/[()]/g, c => c === '(' ? '%28' : '%29') || domain;
+    const summary = clean(metadata.description?.slice(0, 120));
+    return `- [${label}](${href})${summary ? '：' + summary : ''}`;
+  });
+  return `# ${clean(m.title || m.h1) || '[待填入真實資訊：品牌或網站名稱]'}
+
+> ${clean(m.description) || '[待填入真實資訊：一句話說明核心服務與對象]'}
+
+## 本次已掃描頁面
+
+${lines.join('\n')}
+
+## 其他核心頁面
+
+- [待補其他核心頁面]([請填入其他核心頁面完整網址])
+
+未掃描的頁面不會自動建立，請人工確認後補上。
+`;
+}
+
+function robotsOutline(origin, gap) {
+  const group = bot => `User-agent: ${bot}\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php\nAllow: /`;
+  return `# 依本次檢測確定性生成的骨架。${gap}
+${group('*')}
+
+# AI 搜尋索引
+${['OAI-SearchBot','PerplexityBot','Claude-SearchBot'].map(group).join('\n\n')}
+
+# 訓練／一般擷取。依 RFC 9309，將下方任一組的 Allow: / 改為 Disallow: /，即可禁止該爬蟲擷取全站。
+${['ClaudeBot','GPTBot','Google-Extended'].map(bot => 'User-agent: ' + bot + '\nAllow: /').join('\n\n')}
+
+# 請確認 WordPress 使用 /sitemap_index.xml 或 /wp-sitemap.xml
+Sitemap: ${origin ? origin + '/sitemap_index.xml' : domain + '/sitemap.xml'}
+`;
+}
+
+export function buildSolutionBlueprints(audits, options = {}) {
+  const rows = (Array.isArray(audits) ? audits : []).map(audit => {
+    let page;
+    try { page = new URL(normalizeUrl(audit.page?.url)); } catch { /* 保留網址待填標記 */ }
+    return { page, metadata: audit.metadata || {}, results: audit.results || [] };
+  });
+  const { page, metadata: m, results } = rows[Number.isInteger(options.pageIndex) ? options.pageIndex : 0] || rows[0] || { metadata: {}, results: [] };
+  const schemaType = ['Article','WebApplication','Product','WebPage'].includes(options.schemaType)
+    ? options.schemaType : m.pageType || 'Article';
+  const status = id => results.find(r => r.ruleId === id)?.status || 'UNKNOWN';
+  const robots = status('geo-robots-txt');
+  const blocked = AI_CRAWLERS.filter(b => m.blockedBots?.includes(b.id)).map(b => b.id);
+  const robotsNote = blocked.length ? '本頁受阻的爬蟲為 ' + blocked.join('、')
+    : robots === 'PASS' ? '未見本頁封鎖，請比對既有規則' : '缺少可靠規則，請確認原檔';
+  const gap = `robots.txt（${robots}）${robotsNote}。`;
+  const llms = status('geo-llms-txt');
+  const blueprints = [
+    { id: 'robots-txt', title: 'robots.txt', filename: 'robots.txt', gapSummary: gap,
+      readyToApply: ['WordPress 後台限制與 AJAX 例外', '搜尋與訓練爬蟲分組'],
+      humanVerifyItems: ['逐組確認授權，保留原站必要限制。', '核對正式網域與 Sitemap 路徑。'],
+      content: robotsOutline(page?.origin, gap) },
+    { id: 'llms-txt', title: 'llms.txt', filename: 'llms.txt',
+      gapSummary: `llms.txt（${llms}）${llms === 'PASS' ? '結構齊全，請比對現有導覽' : llms === 'UNKNOWN' ? '缺少本站檔案' : '請修補導覽格式或缺漏'}。`,
+      readyToApply: ['Markdown 標題、簡介與分區', '本批掃描頁面的連結清單'],
+      humanVerifyItems: ['確認品牌、服務對象及摘要。', '核對每個網址是否適合公開，補上其他核心頁面。'],
+      content: llmsOutline(rows, m, page) },
+    { id: 'json-ld', title: 'JSON-LD 補丁', filename: 'jsonld-patch.json',
+      gapSummary: `語法 ${status('jsonld')}、結構 ${status('geo-schema')}、JS 渲染風險 ${status('js-render-gap')}。請比對既有標記與轉譯後內容。`,
+      readyToApply: [schemaType + ' 的 JSON-LD 圖譜結構', '依實際網址建立的麵包屑層級'],
+      humanVerifyItems: ['核對頁面類型、代表網址、語言、標題與層級名稱。', '逐欄查核作者、日期或產品與應用資訊，填妥或移除待填欄位，避免重複標記。'],
+      content: jsonPatch(m, page, schemaType) },
+  ];
+  for (const b of blueprints) {
+    b.mimeType = (b.id === 'json-ld' ? 'application/ld+json' : 'text/plain') + ';charset=utf-8';
+    b.placeholders = [...new Set(b.content.match(/\[(?:待填入真實資訊|請填入|待補)[^\[\]\n]*\]/g) || [])];
+  }
+  return { pageUrl: page?.href || domain, schemaType, blueprints };
 }

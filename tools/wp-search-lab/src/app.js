@@ -1,5 +1,5 @@
 import { Readability } from '@mozilla/readability';
-import { RULE_VERSION, RULES, LIMITS, STATUS_LABELS, CATEGORY_LABELS, DIMENSIONS, escapeHtml, normalizeUrl, normalizeOrigin, createSnapshot, auditPages, analyzeSite, initialPlan, compilePrompt, compileSinglePrompt, compareAudits, reportHtml, triageGscUrls } from './core.js';
+import { buildSolutionBlueprints, RULE_VERSION, RULES, LIMITS, STATUS_LABELS, CATEGORY_LABELS, DIMENSIONS, escapeHtml, normalizeUrl, normalizeOrigin, createSnapshot, auditPages, analyzeSite, initialPlan, compilePrompt, compileSinglePrompt, compareAudits, reportHtml, triageGscUrls } from './core.js';
 import sampleBefore from '../tests/fixtures/product-before.html';
 import sampleAfter from '../tests/fixtures/product-after.html';
 import sampleRobotsBefore from '../tests/fixtures/robots-before.txt';
@@ -14,7 +14,8 @@ import readabilityLicense from '../licenses/readability.txt';
 const e = escapeHtml;
 const main = document.querySelector('#main');
 const STORAGE_KEY = 'wp-search-lab:session:v1';
-const emptyState = () => ({ view: 'start', target: 'before', previewTab: 'serp', previewIndex: 0, pagespeed: {}, drafts: { before: [], after: [] }, siteFiles: { before: { origin: '', robotsTxt: '', llmsTxt: '' }, after: { origin: '', robotsTxt: '', llmsTxt: '' } }, before: [], after: [], plan: [], history: [], filter: 'issues', tool: 'ChatGPT', scope: '只產出修改建議與草稿；未經我確認，不發佈正式網站。', notes: '', gscInput: '', gscResult: null, busy: false });
+const blueprintDefaults = { blueprintTab: 'robots-txt', blueprintPageIndex: 0, blueprintSchemaType: 'auto' };
+const emptyState = () => ({ ...blueprintDefaults, view: 'start', target: 'before', previewTab: 'serp', previewIndex: 0, pagespeed: {}, drafts: { before: [], after: [] }, siteFiles: { before: { origin: '', robotsTxt: '', llmsTxt: '' }, after: { origin: '', robotsTxt: '', llmsTxt: '' } }, before: [], after: [], plan: [], history: [], filter: 'issues', tool: 'ChatGPT', scope: '只產出修改建議與草稿；未經我確認，不發佈正式網站。', notes: '', gscInput: '', gscResult: null, busy: false });
 let state = emptyState();
 const sampleUrl = 'https://example.test/products/p-100';
 const label = status => `<span class="status ${status}">${e(STATUS_LABELS[status] || status)}</span>`;
@@ -45,6 +46,16 @@ function saveSession() {
 function clearSession() {
   try { localStorage.removeItem(STORAGE_KEY); } catch {}
 }
+function restoreAudit(audit) {
+  const restored = compactAudit(audit);
+  const metadata = restored.metadata;
+  if (metadata) {
+    // Older sessions have no metadata. Ignore malformed fields in imported progress files.
+    restored.metadata = Object.fromEntries(Object.entries(metadata).filter(([, value]) => typeof value === 'string'));
+    restored.metadata.blockedBots = Array.isArray(metadata.blockedBots) ? metadata.blockedBots.filter(id => typeof id === 'string') : [];
+  }
+  return restored;
+}
 function restoreSessionData(data, sourceLabel) {
   if (!data || !Array.isArray(data.before) || !data.before.length || !data.before[0]?.page?.url || !Array.isArray(data.before[0]?.results)) {
     throw new Error('這不是有效的 WP Search Lab 進度檔（需包含改善前檢測資料）。');
@@ -52,8 +63,8 @@ function restoreSessionData(data, sourceLabel) {
   state = {
     ...emptyState(),
     view: 'results',
-    before: data.before.map(compactAudit),
-    after: Array.isArray(data.after) ? data.after.map(compactAudit) : [],
+    before: data.before.map(restoreAudit),
+    after: Array.isArray(data.after) ? data.after.map(restoreAudit) : [],
     plan: Array.isArray(data.plan) && data.plan.length ? data.plan : initialPlan(data.before),
     history: Array.isArray(data.history) ? data.history : [],
     pagespeed: data.pagespeed && typeof data.pagespeed === 'object' ? data.pagespeed : {},
@@ -184,6 +195,44 @@ function renderPageSpeedBox(audit) {
   return `<section class="panel psi-panel"><div class="preview-head"><h2>Google Lighthouse 手機速度與 SEO 分數</h2><button id="run-pagespeed" data-psi-url="${e(url)}" class="quiet" ${isPublic ? '' : 'disabled'}>${psi ? '重新檢測 Lighthouse' : '一鍵測手機速度與 SEO'}</button></div>${metricsHtml}</section>`;
 }
 
+function currentBlueprints() {
+  return buildSolutionBlueprints(state.before, { pageIndex: state.blueprintPageIndex, schemaType: state.blueprintSchemaType });
+}
+function renderBlueprints() {
+  const { blueprints, schemaType } = currentBlueprints();
+  const active = blueprints.find(b => b.id === state.blueprintTab);
+  const types = [['auto', '自動判斷'], ['Article', 'Article（文章）'], ['WebApplication', 'WebApplication（工具／應用）'],
+    ['Product', 'Product（產品頁）'], ['WebPage', 'WebPage（一般頁面）']];
+  const list = items => `<ul>${items.map(text => `<li>${e(text)}</li>`).join('')}</ul>`;
+  return `<h2>免 AI 可落地解法骨架</h2>
+    <p class="panel-subtitle">純本機確定性生成，零付費 AI API。可直接套用標準結構，請人工確認待填事實後再合併到原檔。</p>
+    ${state.before.length > 1 ? `<label class="field">檢測頁面<select id="blueprint-page">${state.before.map((a,i) =>
+      `<option value="${i}" ${i === state.blueprintPageIndex ? 'selected' : ''}>${e(a.page.url)}</option>`).join('')}</select></label>` : ''}
+    <div class="actions" role="tablist" aria-label="解法骨架">${blueprints.map(b =>
+      `<button role="tab" id="tab-${b.id}" aria-controls="blueprint-panel" aria-selected="${b === active}" tabindex="${b === active ? 0 : -1}" data-blueprint-tab="${b.id}">${e(b.title)}</button>`).join('')}</div>
+    <div role="tabpanel" id="blueprint-panel" aria-labelledby="tab-${active.id}">
+    ${active.id === 'json-ld' ? `<label class="field">頁面性質（目前採用 ${e(schemaType)}）<select id="blueprint-schema-type">${types.map(([value,label]) =>
+      `<option value="${value}" ${value === state.blueprintSchemaType ? 'selected' : ''}>${label}</option>`).join('')}</select></label>` : ''}
+    <p class="soft">${e(active.gapSummary)}</p>
+    <div class="blueprint-split boundary-strip">
+      <div class="boundary-col can"><strong>可直接套用的標準骨架</strong>${list(active.readyToApply)}</div>
+      <div class="boundary-col cannot"><strong>必須由人工確認填入的事實</strong>${list(active.humanVerifyItems)}</div>
+    </div>
+    <textarea id="blueprint-output" aria-label="${e(active.title)} 骨架" class="blueprint-code" readonly>${e(active.content)}</textarea>
+    <div class="actions"><button class="primary" id="copy-blueprint">複製骨架</button><button class="quiet" id="download-blueprint">下載檔案</button></div></div>`;
+}
+function refreshBlueprints(focusId) {
+  document.querySelector('#solution-blueprints').innerHTML = renderBlueprints();
+  document.getElementById(focusId).focus({ preventScroll: true });
+}
+document.addEventListener('keydown', event => {
+  if (!event.target.dataset.blueprintTab) return;
+  const tabs = [...document.querySelectorAll('[data-blueprint-tab]')];
+  const i = tabs.indexOf(event.target);
+  const next = { ArrowRight: (i+1)%tabs.length, ArrowLeft: (i+tabs.length-1)%tabs.length, Home: 0, End: tabs.length-1 }[event.key];
+  if (Number.isInteger(next)) { event.preventDefault(); tabs[next].click(); }
+});
+
 function renderResults() {
   if (!state.before.length) return empty('先輸入一個網址開始檢測', '完成檢測後，這裡會顯示 Google／LINE 預覽、文章大綱與最優先修改清單。');
   const activeAudit = state.before[state.previewIndex] || state.before[0];
@@ -204,6 +253,7 @@ function renderResults() {
     : '目前未發現可直接修正的問題；UNKNOWN 仍待確認，不代表所有檢查通過。可切換全部項目查看能力邊界。';
 
   return intro('02 / 檢測結果與下手處', sortedIssues.length ? `先改這 ${top3.length} 件事，效果最明顯。` : '目前未發現可直接修正的問題。', summaryText) +
+  `<a href="#solution-blueprints">查看免 AI 解法骨架</a>` +
   renderDimensionSummary(state.before) +
   renderSiteInsights(state.before) +
   renderVisualOverview(activeAudit) +
@@ -211,6 +261,7 @@ function renderResults() {
   (top3.length && state.filter === 'issues' ? `<section class="top-section"><div class="section-head"><h2>優先處理（建議先從這裡下手）</h2><div class="actions" style="margin:0"><button class="quiet" id="export-report">匯出報告</button><button class="primary" data-nav="plan">整理成改善清單 →</button></div></div><div class="findings">${top3.map(r => findingCard(r, true)).join('')}</div></section>` : '') +
   `<div class="filterbar"><label class="field" for="result-filter" style="margin:0">查看其他項目<select id="result-filter">${[['issues', `其餘待改善項目（${Math.max(0, sortedIssues.length - top3.length)}）`], ['PASS', `已符合建議（${allResults.filter(r => r.status === 'PASS').length}）`], ['all', `全部項目（${allResults.length}）`], ['UNKNOWN', '需外部確認（UNKNOWN）'], ['FAIL', '僅看需要修正'], ['WARNING', '僅看建議優化']].map(([value, text]) => `<option value="${value}" ${state.filter === value ? 'selected' : ''}>${text}</option>`).join('')}</select></label>${(!top3.length || state.filter !== 'issues') ? `<div class="actions" style="margin:0"><button class="quiet" id="export-report">匯出報告</button><button class="primary" data-nav="plan">整理成改善清單 →</button></div>` : ''}</div>` +
   `<div class="findings" id="results">${filtered.length ? filtered.map(r => findingCard(r, false)).join('') : '<div class="empty"><h2>這個分類沒有其他項目</h2><p>你可以切換上方篩選查看「已符合建議」，或直接前往下一步整理改善計畫。</p></div>'}</div>` +
+  `<section class="panel" id="solution-blueprints" tabindex="-1">${renderBlueprints()}</section>` +
   `<section class="panel external-box"><h2>修改前提醒 & 進一步外部檢查</h2><p class="panel-subtitle">修改 WordPress 前建議先保留原文字或用「修訂版本」備份。若需確認 Google 實際收錄索引與複合式搜尋資格，可搭配以下官方免費工具：</p><div class="actions"><a class="quiet-link" href="https://search.google.com/search-console" target="_blank" rel="noopener noreferrer">Google Search Console ↗</a><a class="quiet-link" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">複合式搜尋結果測試 ↗</a><a class="quiet-link" href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed 官方頁面 ↗</a></div></section>`;
 }
 
@@ -408,6 +459,7 @@ function runAudit(target) {
   if (hasSiteInput && origins.length > 1 && !sf.origin.trim()) throw new Error('同批包含多個網站，請先指定 robots.txt／llms.txt 所屬網站。');
   const audits = auditPages(state.drafts[target], hasSiteInput ? { siteFiles: { ...sf, origin: sf.origin.trim() ? normalizeOrigin(sf.origin) : origins[0] } } : {});
   if (target === 'before') {
+    Object.assign(state, blueprintDefaults);
     state.before = audits; state.plan = initialPlan(audits); state.filter = 'issues'; state.previewTab = 'serp'; state.previewIndex = 0; state.view = 'results';
   } else {
     if (!state.before.length) throw new Error('請先完成修改前檢測。');
@@ -432,6 +484,22 @@ document.addEventListener('click', async event => {
   if (event.target.closest('.brand')) { event.preventDefault(); if (!state.busy) go('start'); return; }
   const button = event.target.closest('button'); if (!button || state.busy) return;
   try {
+    if (button.dataset.blueprintTab) {
+      state.blueprintTab = button.dataset.blueprintTab;
+      refreshBlueprints(button.id);
+      return;
+    }
+    if (button.id === 'download-blueprint') {
+      const b = currentBlueprints().blueprints.find(b => b.id === state.blueprintTab);
+      download(b.content, b.filename, b.mimeType);
+      return;
+    }
+    if (button.id === 'copy-blueprint') {
+      const area = document.querySelector('#blueprint-output');
+      try { await navigator.clipboard.writeText(area.value); notify('骨架已複製。請確認待填事實。'); }
+      catch { area.focus(); area.select(); notify('已選取骨架。請按 ⌘C（Mac）或 Ctrl+C 複製。'); }
+      return;
+    }
     if (button.dataset.nav) { go(button.dataset.nav); return; }
     if (button.dataset.previewTab) { state.previewTab = button.dataset.previewTab; render(); return; }
     if (button.dataset.selectPage !== undefined) { state.previewIndex = Number(button.dataset.selectPage); render(); return; }
@@ -493,6 +561,14 @@ document.addEventListener('click', async event => {
 document.addEventListener('change', async event => {
   const input = event.target;
   try {
+    if (input.id === 'blueprint-page' || input.id === 'blueprint-schema-type') {
+      if (input.id === 'blueprint-page') {
+        state.blueprintPageIndex = Number(input.value);
+        state.blueprintSchemaType = 'auto';
+      } else state.blueprintSchemaType = input.value;
+      refreshBlueprints(input.id);
+      return;
+    }
     if (input.id === 'files') { setBusy(true); await readFiles(input); return; }
     if (input.dataset.siteFile) {
       const file = input.files?.[0];
