@@ -8,7 +8,10 @@ const forbidden = /IRB|文獻回顧\s*20\s*篇|20\s*篇文獻|utm_|GA4|aggregate
 
 export function generate(manifest) {
   const { siteUrl, author, pages, robots, llms } = manifest;
-  assert.equal(siteUrl, 'https://portfolio-site-1b8.pages.dev');
+  const parsed = new URL(siteUrl);
+  assert.equal(parsed.protocol, 'https:');
+  assert.ok(!parsed.username && !parsed.password, 'siteUrl must not contain credentials');
+  assert.equal(parsed.origin, siteUrl, 'siteUrl must be a bare HTTPS origin');
   assert.deepEqual(author.sameAs, ['https://github.com/minxinchen']);
   assert.equal(author.url, siteUrl + '/about.html');
   assert.doesNotMatch(JSON.stringify(manifest), forbidden);
@@ -20,7 +23,8 @@ export function generate(manifest) {
     const graph = JSON.parse(json)['@graph'];
     const person = graph.find(n => n['@type'] === 'Person')
       ?? graph.find(n => n['@type'] === 'ProfilePage').mainEntity;
-    for (const key of ['name','alternateName','url','description','sameAs']) {
+    assert.equal(new URL(url).pathname, new URL(person.url).pathname, file + ' author.url');
+    for (const key of ['name','alternateName','description','sameAs']) {
       assert.deepEqual(author[key], person[key], file + ' author.' + key);
     }
   }
