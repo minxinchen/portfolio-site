@@ -6,9 +6,101 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="description" content="Google Search Console 出現大量「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分 /feed/ 假警報、舊轉址內鏈與真正未收錄的文章，附免費一鍵分流工具。">
-  <title>GSC「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分假警報與真問題 · Nio Chen</title>
+  <title>GSC 已檢索但未建立索引？3 步驟分流 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"GSC 顯示上百頁「未建立索引」，代表網站被 Google 懲罰了嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。WordPress 網站常見大量 /feed/ 訂閱檔、佈景主題 CSS/JS、站內搜尋頁或歷史 301 轉址出現在未索引報表中，這些本來就不該出現在 Google 搜尋結果，必須先分類再判斷。"}},{"@type":"Question","name":"需要把每一頁「已檢索－目前尚未建立索引」都按「要求建立索引」嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。只針對真正有價值的內容頁或產品頁檢查內容厚度與內部連結；對 /feed/、靜態檔或舊轉址反覆送審不但無效，還可能浪費處理時間。"}},{"@type":"Question","name":"舊網址已經設好 301 轉址，為什麼 Google 還是反覆去爬它？","acceptedAnswer":{"@type":"Answer","text":"最常見原因是站內舊文章、頁尾小工具或選單裡還留著指向舊網址的連結。把站內連結直接改成最終 HTTP 200 網址，就能減少爬蟲重複耗損。"}}]}</script>
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="GSC 已檢索但未建立索引？3 步驟分流 · Nio">
+  <meta property="og:description" content="Google Search Console 出現大量「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分 /feed/ 假警報、舊轉址內鏈與真正未收錄的文章，附免費一鍵分流工具。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:modified_time" content="2026-12-18">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "GSC「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分假警報與真問題",
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "datePublished": "2026-11-27",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html",
+      "about": {
+        "@type": "Thing",
+        "name": "GSC 已檢索但未建立索引？3 步驟分流"
+      },
+      "description": "Google Search Console 出現大量「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分 /feed/ 假警報、舊轉址內鏈與真正未收錄的文章，附免費一鍵分流工具。",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GSC「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分假警報與真問題",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "GSC 顯示上百頁「未建立索引」，代表網站被懲罰了嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。大多數 WordPress 網站都會在這個報表看到 /feed/、靜態檔與歷史轉址，這些本來就不需要出現在搜尋結果裡。先分類、只看「真正的文章與產品頁」有多少沒收錄，才不會自己嚇自己。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "應該對每一頁未索引網址都按「要求建立索引」嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不要。只有「確定要曝光、而且已經修好內容或內鏈」的正式頁面才需要檢查索引狀態；對 /feed/ 或轉址網址重複送審沒有任何幫助。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "修完站內舊連結與未收錄文章後，多久會看到結果？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "修改完成並通過匿名公開檢查只算「網站交付」，不等於 Google 立刻重爬或排名上升。通常建議第 7 天先看重爬時間是否前進，完整搜尋表現至少等固定 28 天觀察窗再比較。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -41,8 +133,9 @@
           <h1>GSC「已檢索－目前尚未建立索引」怎麼辦？3 步驟區分假警報與真問題</h1>
           <p class="lead"><strong>先講結論：</strong>看到 Google Search Console（GSC）跳出上百頁「未建立索引」，先別急著重寫文章或狂按「要求建立索引」。在 WordPress 網站裡，未索引總數往往有超過 8 成是 <code>/feed/</code>、樣式檔與舊轉址等正常雜訊；先把清單拆成 5 桶，你通常只需要修極少數真正該收錄的頁面。</p>
           <div class="article-info">
+            <span>本站刊登 <time datetime="2026-11-27">2026-11-27</time> · 更新 <time datetime="2026-12-18">2026-12-18</time></span>
             <span>Nio Chen</span>
-            <span>2026-11</span>
+            <span>筆記月份：2026-11</span>
             <span>搭配工具：<a href="../tools/wp-search-lab/" style="color:var(--accent)">WP Search Lab 未索引分流器 ↗</a></span>
           </div>
         </header>

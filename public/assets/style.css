@@ -850,7 +850,7 @@ main { overflow-x: clip; }
   transition: border-color 0.16s, transform 0.16s;
 }
 .project-list-row:hover { border-color: var(--accent); transform: translateY(-2px); }
-.project-list-row h3 { font-size: 20px; margin: 6px 0 8px; }
+.project-list-row h2 { font-size: 20px; margin: 6px 0 8px; }
 .project-list-row p { font-size: 14.5px; color: var(--ink-2); margin: 0; }
 .project-list-row .visual-mark {
   font-family: var(--mono);
@@ -922,7 +922,7 @@ main { overflow-x: clip; }
   transition: border-color 0.16s, transform 0.16s, box-shadow 0.16s;
 }
 .journal-row:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
-.journal-row h3 { font-size: 20px; margin: 10px 0 10px; line-height: 1.45; }
+.journal-row h2 { font-size: 20px; margin: 10px 0 10px; line-height: 1.45; }
 .journal-row p { color: var(--ink-2); font-size: 14.5px; line-height: 1.75; margin: 0 0 16px; }
 .journal-row .bottom {
   margin-top: auto;

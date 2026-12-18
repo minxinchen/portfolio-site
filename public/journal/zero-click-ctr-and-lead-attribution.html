@@ -6,9 +6,93 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="description" content="網站有排名有曝光，CTR 卻不到 1%？解析 AI 摘要時代的零點擊現象，分享標題選型化、知識文導流產品頁，以及不裝 GA4 也能追蹤表單來源的輕量解法。">
-  <title>網站曝光下滑、CTR 不到 1%？面對 AI 摘要零點擊的止跌與免 GA4 表單來源追蹤 · Nio Chen</title>
+  <title>AI 摘要與零點擊：改善 CTR、追蹤表單來源 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"平均排名變好，為什麼點擊反而變少？","acceptedAnswer":{"@type":"Answer","text":"當大量排在後段的長尾曝光流失時，剩下的少數高排名詞會把全站平均排名拉高，這是一種組成偏差，不代表整體進步；同時，純定義型的查詢也常被 Google AI 摘要直接回答，造成曝光還在但 CTR 掉到 1% 以下。"}},{"@type":"Question","name":"沒有安裝 GA4 或 GTM，也能知道客戶是從哪篇文章進來填表單的嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。在 WordPress 表單外掛加上三個隱藏欄位（首次著陸頁、來源網址、送單頁），搭配約 15 行前端 sessionStorage 腳本，送出表單時就會把來源一起寫進後台名單，完全不需要額外開通外部帳號。"}},{"@type":"Question","name":"B2B 網站把流量拉高就一定會有詢價嗎？","acceptedAnswer":{"@type":"Answer","text":"不一定。如果全站點擊都停在純科普文章、沒有清楚的產品選型橋接與低摩擦聯絡表單，流量再多也很難轉成商機。"}}]}</script>
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="AI 摘要與零點擊：改善 CTR、追蹤表單來源 · Nio">
+  <meta property="og:description" content="網站有排名有曝光，CTR 卻不到 1%？解析 AI 摘要時代的零點擊現象，分享標題選型化、知識文導流產品頁，以及不裝 GA4 也能追蹤表單來源的輕量解法。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <meta property="article:published_time" content="2026-11-27">
+  <meta property="article:modified_time" content="2026-12-18">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "網站曝光下滑、CTR 不到 1%？面對 AI 摘要零點擊的止跌與免 GA4 表單來源追蹤",
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "datePublished": "2026-11-27",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html",
+      "about": {
+        "@type": "Thing",
+        "name": "AI 摘要與零點擊：改善 CTR、追蹤表單來源"
+      },
+      "description": "網站有排名有曝光，CTR 卻不到 1%？解析 AI 摘要時代的零點擊現象，分享標題選型化、知識文導流產品頁，以及不裝 GA4 也能追蹤表單來源的輕量解法。",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "網站曝光下滑、CTR 不到 1%？面對 AI 摘要零點擊的止跌與免 GA4 表單來源追蹤",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "一定要裝 GA4 才能做 SEO 嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不一定。如果有 Google Search Console 看搜尋曝光與點擊，再搭配表單隱藏欄位紀錄真實詢價來源，對中小型 B2B 網站就已經足夠做決策；等流量放大、需要分析跨頁行為漏斗時再導入 GA4 也不遲。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "英文聯絡表單常被忽略的小細節有哪些？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最常見的是表單標題殘留中文、欄位大小寫不統一，以及把「性別」「地址」設成必填增加填單阻力。清掉殘留中文並把非必要欄位改為選填，是成本最低的轉換改善之一。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -41,8 +125,9 @@
           <h1>網站曝光下滑、CTR 不到 1%？面對 AI 摘要零點擊的止跌與免 GA4 表單來源追蹤</h1>
           <p class="lead"><strong>先講結論：</strong>如果你的文章明明排在 Google 第 4–8 名，點擊率（CTR）卻只有 0.3%–0.8%，通常不是網站壞了，而是「純百科定義」已被搜尋頁上的 AI 摘要直接講完。止跌與拉高轉換的關鍵有三步：<strong>先把主力轉換語系的標題改為實務選型切角、在文章中段植入產品橋接卡片，並用表單隱藏欄位直接記錄詢價來源</strong>。</p>
           <div class="article-info">
+            <span>本站刊登 <time datetime="2026-11-27">2026-11-27</time> · 更新 <time datetime="2026-12-18">2026-12-18</time></span>
             <span>Nio Chen</span>
-            <span>2026-11</span>
+            <span>筆記月份：2026-11</span>
             <span>搭配工具：<a href="../tools/wp-search-lab/" style="color:var(--accent)">WP Search Lab 網站體檢台 ↗</a></span>
           </div>
         </header>

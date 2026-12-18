@@ -6,8 +6,93 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="description" content="從 B2B 現場關聯表淪為純紀錄的觀察出發，拆解 Agent 時代 CRM 與 ERP 的三大真需求（非結構化模糊搜尋、即時生成 UI、直接產文件），附上可落地的開源實作架構與風險分級。">
-  <title>Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面 · Nio Chen</title>
+  <title>Agent 時代的 CRM 與 ERP：模糊搜尋與即時介面 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html">
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="Agent 時代的 CRM 與 ERP：模糊搜尋與即時介面 · Nio">
+  <meta property="og:description" content="從 B2B 現場關聯表淪為純紀錄的觀察出發，拆解 Agent 時代 CRM 與 ERP 的三大真需求（非結構化模糊搜尋、即時生成 UI、直接產文件），附上可落地的開源實作架構與風險分級。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta property="article:modified_time" content="2026-12-18">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面",
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "datePublished": "2026-12-03",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html",
+      "about": {
+        "@type": "Thing",
+        "name": "Agent 時代的 CRM 與 ERP：模糊搜尋與即時介面"
+      },
+      "description": "從 B2B 現場關聯表淪為純紀錄的觀察出發，拆解 Agent 時代 CRM 與 ERP 的三大真需求（非結構化模糊搜尋、即時生成 UI、直接產文件），附上可落地的開源實作架構與風險分級。",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "怎麼從客戶對話找到舊案件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先用關鍵字與語意搜尋找出候選紀錄，再核對原始對話。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "即時介面要顯示哪些欄位？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "依當下任務決定。例如準備報價時，優先列出品項、數量與待確認條件。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -40,8 +125,9 @@
           <h1>Agent 時代的 CRM 與 ERP 真正缺什麼？非結構化資料、模糊搜尋與即時生成介面</h1>
           <p class="lead">精心設計的多表關聯與主管批示流程，為什麼到了現場常退化成「事後補填的紀錄表」？在 AI Agent 能力迅速演進的當下，CRM 與 ERP 真正該補齊的不是更多死板欄位，而是對非結構化資料的模糊搜尋、即時生成當下需要的 UI，以及直接產出交付文件。</p>
           <div class="article-info">
+            <span>本站刊登 <time datetime="2026-12-03">2026-12-03</time> · 更新 <time datetime="2026-12-18">2026-12-18</time></span>
             <span>Nio Chen</span>
-            <span>2026-12</span>
+            <span>筆記月份：2026-12</span>
             <span>對應雛形：<a href="../tools/puzzle-crm-studio/" style="color:var(--accent)">CRM Studio ↗</a></span>
           </div>
         </header>
@@ -111,6 +197,9 @@
             <a class="tiny-link" href="index.html">← 返回技術文章列表</a>
             <a class="tiny-link" href="../tools/puzzle-crm-studio/">開啟輕量雛形：CRM Studio ↗</a>
           </div>
+          <h2>常見問題</h2>
+          <details><summary>怎麼從客戶對話找到舊案件？</summary><p>先用關鍵字與語意搜尋找出候選紀錄，再核對原始對話。</p></details>
+          <details><summary>即時介面要顯示哪些欄位？</summary><p>依當下任務決定。例如準備報價時，優先列出品項、數量與待確認條件。</p></details>
         </article>
       </div>
     </div>

@@ -8,11 +8,91 @@
   <meta name="description" content="NERA／九衡停損覆盤：當初為什麼用九宮格做跨領域 PRD 與盲區檢查、後來為何主動停掉，以及最後留下來的 TCGA-KIRC 存活敏感度實驗室。">
   <title>NERA／九衡 停損覆盤 · Nio Chen</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/projects/nera.html">
+  <meta name="author" content="Nio Chen">
   <meta property="og:title" content="NERA／九衡 停損覆盤 · Nio Chen">
-  <meta property="og:description" content="為什麼主動停掉九宮格 PRD 框架，只留下經得起檢驗的 TCGA-KIRC（N=524）互動實驗室。">
-  <meta property="og:type" content="website">
+  <meta property="og:description" content="NERA／九衡停損覆盤：當初為什麼用九宮格做跨領域 PRD 與盲區檢查、後來為何主動停掉，以及最後留下來的 TCGA-KIRC 存活敏感度實驗室。">
+  <meta property="og:type" content="article">
   <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/projects/nera.html">
   <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <meta property="article:published_time" content="2026-11-19">
+  <meta property="article:modified_time" content="2026-12-18">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "NERA／九衡（停損覆盤）",
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "datePublished": "2026-11-19",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/projects/nera.html",
+      "about": {
+        "@type": "Thing",
+        "name": "NERA／九衡 停損覆盤"
+      },
+      "description": "NERA／九衡停損覆盤：當初為什麼用九宮格做跨領域 PRD 與盲區檢查、後來為何主動停掉，以及最後留下來的 TCGA-KIRC 存活敏感度實驗室。",
+      "url": "https://portfolio-site-1b8.pages.dev/projects/nera.html",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "作品與實驗室",
+          "item": "https://portfolio-site-1b8.pages.dev/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "NERA／九衡（停損覆盤）",
+          "item": "https://portfolio-site-1b8.pages.dev/projects/nera.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "為什麼停下九宮格框架？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "繼續細分需求已難以找出新的盲區，因此停止擴充框架。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "哪些成果還能操作？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "TCGA-KIRC 實驗室保留了切點與分期比較，可用來觀察分析條件如何影響結果。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -44,7 +124,7 @@
           <p style="margin-top:16px" class="smallcaps">POST-MORTEM // STOP-LOSS RECORD</p>
           <h1>NERA／九衡（停損覆盤）</h1>
           <p>原本想用「九宮格」結構把跨領域需求拆成可審查的 PRD，讓 AI 幫忙抓出不熟領域的知識盲區。做到後來確認框架本身已無邊際效益，決定停掉，只把實際驗證過的生醫資料實驗獨立抽出來保留。</p>
-          <div class="case-meta">
+          <div class="case-meta"><small class="pill">更新 <time datetime="2026-12-18">2026-12-18</time></small>
             <span class="pill">已停損封存</span>
             <span class="pill">TCGA-KIRC 實驗室已獨立上線</span>
           </div>
@@ -62,6 +142,7 @@
         <div class="case-stat"><div class="stat-label">停損原因</div><strong>被新一代模型與 Superpowers 取代</strong></div>
       </div>
 
+      <dl class="case-stat"><dt class="stat-label">先看結論</dt><dd style="margin:0">九宮格需求框架已封存。保留下來的存活分析工具可以直接比較不同切點下的分組結果。</dd></dl>
       <div class="case-layout">
         <nav class="case-sidebar" aria-label="案例章節">
           <a href="#1">01 · 當初想解什麼</a>
@@ -97,6 +178,11 @@
             <p>停掉 NERA 之後，我把重心從「做抽象框架」轉回「做具體人群打開就能用的小工具」。像面試發現自己漏掉站內重複標題與內外鏈盲區後，就沒有再寫一份治理文件，而是直接把 Sitemap 10 頁抽樣、重複標題偵測與跨頁內鏈建議做進了 <a href="../tools/wp-search-lab/" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">WP Search Lab</a>。</p>
           </section>
 
+          <section class="article-prose">
+            <h2>常見問題</h2>
+            <details><summary>為什麼停下九宮格框架？</summary><p>繼續細分需求已難以找出新的盲區，因此停止擴充框架。</p></details>
+          <details><summary>哪些成果還能操作？</summary><p>TCGA-KIRC 實驗室保留了切點與分期比較，可用來觀察分析條件如何影響結果。</p></details>
+          </section>
           <div class="cta" style="margin:24px 0 48px">
             <div>
               <h2>直接操作留下來的生醫資料實驗室</h2>

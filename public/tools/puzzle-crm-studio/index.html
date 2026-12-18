@@ -6,15 +6,96 @@
   <meta name="description" content="拼圖式輕量 B2B CRM 與業務工作台：SVG 互動拼圖流程、項目型錄 CRUD、階段閘門、停滯警示、銷售流速、甘特圖與 Google Sheets 後台。">
   <title>CRM Studio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/">
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="CRM Studio">
+  <meta property="og:description" content="拼圖式輕量 B2B CRM 與業務工作台：SVG 互動拼圖流程、項目型錄 CRUD、階段閘門、停滯警示、銷售流速、甘特圖與 Google Sheets 後台。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "CRM Studio",
+      "description": "拼圖式輕量 B2B CRM 與業務工作台：SVG 互動拼圖流程、項目型錄 CRUD、階段閘門、停滯警示、銷售流速、甘特圖與 Google Sheets 後台。",
+      "url": "https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "作品與實驗室",
+          "item": "https://portfolio-site-1b8.pages.dev/projects/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "CRM Studio",
+          "item": "https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "CRM Studio",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "applicationCategory": "BusinessApplication",
+      "description": "拼圖式輕量 B2B CRM 與業務工作台：SVG 互動拼圖流程、項目型錄 CRUD、階段閘門、停滯警示、銷售流速、甘特圖與 Google Sheets 後台。",
+      "url": "https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "商機拖不進報價階段怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "檢查預計結案日，再確認金額或關聯的型錄項目是否已填妥。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
+  <main>
   <header class="topbar">
     <div class="brand">
       <a class="btn ghost sm" href="/projects/index.html" style="padding:4px 8px">← 作品</a>
       <div class="brand-mark">C.</div>
       <div class="brand-title">
-        <strong id="ws-title-display">CRM Studio</strong>
+        <h1 id="ws-title-display">CRM Studio</h1>
         <small id="ws-id-display">ws: local-default · 零月費高響應</small>
       </div>
     </div>
@@ -29,7 +110,7 @@
     </div>
   </header>
 
-  <main class="main-wrap">
+  <div class="main-wrap">
     <!-- Signature Interactive SVG + Vibe Motion Puzzle Flow Canvas -->
     <section class="puzzle-canvas" id="puzzle-canvas" aria-label="拼圖式模組流程區">
       <div class="puzzle-head">
@@ -72,6 +153,11 @@
     </section>
 
     <section id="view-root" aria-live="polite"></section>
+    <footer class="tool-info">
+      <details><summary>商機拖不進報價階段怎麼辦？</summary><p>檢查預計結案日，再確認金額或關聯的型錄項目是否已填妥。</p></details>
+      <a href="/projects/index.html">作品索引</a> · <a href="/journal/crm-studio-business-logic.html">CRM 業務規則</a> · 更新 <time datetime="2026-12-18">2026-12-18</time>
+    </footer>
+  </div>
   </main>
 
   <div class="toast hidden" id="toast" role="alert">

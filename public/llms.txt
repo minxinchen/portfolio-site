@@ -1,0 +1,35 @@
+# Nio Chen — Portfolio, Live Tools & Field Notes
+
+> 生醫資訊與醫學工程碩士 × 醫材臨床支援 × B2B 數位行銷／SEO／GEO × AI 工作流實作。本站提供公開可操作的靜態工具與實測筆記。
+
+## Core Pages
+
+- [關於 Nio](https://portfolio-site-1b8.pages.dev/about.html): 生醫資訊背景、醫材臨床支援與數位行銷經歷。
+- [Nio Chen](https://portfolio-site-1b8.pages.dev/): 從首頁進入互動工具、案例與技術筆記。
+- [技術文章](https://portfolio-site-1b8.pages.dev/journal/): 依主題或關鍵字查找九篇實測與工作流筆記。
+- [作品與實驗室](https://portfolio-site-1b8.pages.dev/projects/): 比較工具、案例、已封存實驗與工作流藍圖。
+
+## Live Interactive Tools
+
+- [CRM Studio](https://portfolio-site-1b8.pages.dev/tools/puzzle-crm-studio/): 拖曳商機，試用階段檢查、型錄與停滯警示。
+- [TCGA-KIRC 存活敏感度實驗室](https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/): 調整年齡切點，比較分組曲線與離線交叉驗證結果。
+- [WP Search Lab](https://portfolio-site-1b8.pages.dev/tools/wp-search-lab/): 輸入公開網址，檢查搜尋結構、整理改善清單並複測。
+
+## Case Studies & Blueprints
+
+- [B2B 工業多語系統優化](https://portfolio-site-1b8.pages.dev/projects/b2b-multilingual-seo.html): 首屏效能測試、索引分流與詢價來源追蹤。
+- [NERA／九衡停損覆盤](https://portfolio-site-1b8.pages.dev/projects/nera.html): 九宮格框架停用的原因與保留下來的生醫實驗。
+- [AI Research Workflow](https://portfolio-site-1b8.pages.dev/projects/workflow.html): 從六期技術日報整理出的研究管線設計，尚未全自動部署。
+- [WP Search Lab 設計案例](https://portfolio-site-1b8.pages.dev/projects/wp-search-lab.html): 檢測流程、開源元件分工與誤判修正。
+
+## Technical Field Notes
+
+- [Agent 時代的 CRM 與 ERP](https://portfolio-site-1b8.pages.dev/journal/agentic-crm-erp-unstructured-ui.html): 用模糊搜尋、即時介面與文件生成處理非結構化資料。
+- [GitHub 技術雷達管線](https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html): 用三道關卡檢查快照、案例與寄送紀錄。
+- [Mobile LCP 首屏隔離測試](https://portfolio-site-1b8.pages.dev/journal/b2b-lcp-isolation-test.html): 只換首屏降至 3.16 秒，後續調整達到 2.72 秒。
+- [論文壓縮實驗](https://portfolio-site-1b8.pages.dev/journal/compression-validation.html): 拆解十篇樣本全數通過仍不足以下結論的原因。
+- [CRM Studio 的六條業務邏輯](https://portfolio-site-1b8.pages.dev/journal/crm-studio-business-logic.html): 從報價條件、流失原因到升級 ERP 的判斷。
+- [GitHub AI 工具選型](https://portfolio-site-1b8.pages.dev/journal/github-radar.html): 追蹤六期開源專案後，如何判斷是否值得安裝。
+- [GSC 未索引分流](https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html): 區分訂閱網址、舊轉址與應收錄的正式頁面。
+- [Claude 與 Codex 交接](https://portfolio-site-1b8.pages.dev/journal/session-continuity.html): 避免把模型互相引用的假設當成已確認需求。
+- [零點擊、CTR 與表單歸因](https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html): 調整內容導流，另行記錄詢價來源。

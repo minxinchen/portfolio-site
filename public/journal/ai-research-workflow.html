@@ -6,8 +6,101 @@
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
   <meta name="description" content="收完六期 GitHub AI 實作雷達日報後停掉原排程，改畫成階段式研究管線、3 道 Quality Gate 與最小持久化檔案結構。">
-  <title>單一 Prompt 排程壞掉之後：我怎麼重構 GitHub 技術雷達管線 · Nio Chen</title>
+  <title>單一 Prompt 失效後，重構 GitHub 技術雷達 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html">
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="單一 Prompt 失效後，重構 GitHub 技術雷達 · Nio">
+  <meta property="og:description" content="收完六期 GitHub AI 實作雷達日報後停掉原排程，改畫成階段式研究管線、3 道 Quality Gate 與最小持久化檔案結構。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <meta property="article:published_time" content="2026-11-26">
+  <meta property="article:modified_time" content="2026-12-18">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "單一 Prompt 排程壞掉之後：我怎麼重構 GitHub 技術雷達管線",
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "datePublished": "2026-11-26",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html",
+      "about": {
+        "@type": "Thing",
+        "name": "單一 Prompt 失效後，重構 GitHub 技術雷達"
+      },
+      "description": "收完六期 GitHub AI 實作雷達日報後停掉原排程，改畫成階段式研究管線、3 道 Quality Gate 與最小持久化檔案結構。",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "單一 Prompt 排程壞掉之後：我怎麼重構 GitHub 技術雷達管線",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/ai-research-workflow.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Gate 1｜Star 資料是否可比較？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "必須有同起訖日期的逐日快照才算 Δ7d 與日均增速。 沒有相鄰同長度窗口就標「無法計算」，不拿總 Stars 替代。 缺資料的專案只作質性介紹，不進數值排名。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gate 2｜Case Study 是否寫清驗收條件？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "列出問題、基準組、實驗組、資料、指標與失敗條件。 尚未實作的內容一律標為「設計構想」，優先選本機可跑的小型 MVP。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Gate 3｜寄送失敗怎麼處理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "寄出前先查當日 Run Log，防止重複發信。 HTML 生成失敗保留草稿並標記失敗；只有收到郵件服務回傳的 Message ID，才更新為已寄送。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-18"
+    }
+  ]
+}
+  </script>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -40,8 +133,9 @@
           <h1>單一 Prompt 排程壞掉之後：我怎麼重構 GitHub 技術雷達管線</h1>
           <p class="lead">收完六期自己排程的 GitHub 技術日報後，我直接把它暫停了——沒抓到 7 日快照的專案被混進排行、未實作的點子寫得像跑過實測，寄信失敗也沒有去重紀錄。這篇記錄拆成階段式管線後的 Blueprint。</p>
           <div class="article-info">
+            <span>本站刊登 <time datetime="2026-11-26">2026-11-26</time> · 更新 <time datetime="2026-12-18">2026-12-18</time></span>
             <span>Nio Chen</span>
-            <span>2026-11</span>
+            <span>筆記月份：2026-11</span>
             <span>狀態：設計藍圖（尚未全自動部署）</span>
           </div>
         </header>
