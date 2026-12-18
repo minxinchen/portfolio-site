@@ -287,6 +287,11 @@ summary{color:var(--brand)}
   .portfolio-logo strong{font-size:16px}
   .theme-toggle{padding:5px 8px;white-space:nowrap}
 }
+
+.footer h2{font-size:14px;margin:0 0 8px}
+.footer details,.footer p{max-width:72ch;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.footer summary{color:var(--ink-2)}
+.footer a,.footer summary:hover{color:var(--brand-dark)}
 </style>
 </head>
 <body>
@@ -312,14 +317,17 @@ summary{color:var(--brand)}
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 <main id="main" tabindex="-1">
   <h1>WP Search Lab</h1>
-  <p>輸入公開網址，檢查 WordPress 頁面的搜尋與引用結構，再依改善清單逐項複測。</p>
-  <p><a href="/projects/wp-search-lab.html">檢測方式與限制</a> · <a href="/journal/gsc-not-indexed-triage.html">GSC 未索引分流</a></p>
+  <p>輸入公開網址或匯入 HTML，檢查 WordPress 頁面的標題、摘要、內部連結、結構化資料與爬蟲存取規則，再依優先順序逐項改善，重新檢測並比對修改前後的結果。</p>
+  <p><a href="/projects/wp-search-lab.html">檢測方式與限制</a> · <a href="/journal/gsc-not-indexed-triage.html">GSC 未索引分流</a> · <a href="/projects/">作品索引</a></p>
+</main>
+<footer class="footer">
   <h2>常見問題</h2>
   <details><summary>沒有技術背景或沒學過 SEO，也能操作這個工具嗎？</summary><p>可以。輸入公開網址即可開始，不需要寫程式，也不用先背技術術語。工具會把檢測結果整理成優先順序，直接對應到 WordPress 後台的調整位置與修改建議。</p></details>
-          <details><summary>SEO、AIO、GEO 各自是什麼？差在哪裡？</summary><p>三者對應三種被找到的管道：SEO 著重 Google 等傳統搜尋結果的排名與點擊；AIO 針對搜尋結果頂端的 AI 摘要框（AI Overviews），讓重點能被準確摘錄；GEO 則是面向 ChatGPT、Perplexity、Gemini、Claude 等對話式 AI，讓可驗證的優質內容在回答中被引用。良好的網頁結構與內容清楚度，是同時兼顧三者的共同基礎。</p></details>
-          <details><summary>使用這個工具會修改我的網站，或需要提供後台帳密嗎？</summary><p>不會。本工具只讀取公開網頁、robots.txt 與 llms.txt，不需登入 WordPress，所有分析都在瀏覽器本機完成，絕不會更動你的網站內容。</p></details>
-</main>
-<footer class="footer">更新 <time datetime="2026-12-18">2026-12-18</time> · 依據可追溯的證據改善網站。技術檢測不代表排名、流量或 AI 引用率提升。 <button class="text-button" data-nav="help">版本、來源與授權</button></footer>
+  <details><summary>SEO、AIO、GEO 各自是什麼？差在哪裡？</summary><p>三者對應三種被找到的管道：SEO 著重 Google 等傳統搜尋結果的排名與點擊；AIO 針對搜尋結果頂端的 AI 摘要框（AI Overviews），讓重點能被準確摘錄；GEO 則是面向 ChatGPT、Perplexity、Gemini、Claude 等對話式 AI，讓可驗證的優質內容在回答中被引用。良好的網頁結構與內容清楚度，是同時兼顧三者的共同基礎。</p></details>
+  <details><summary>使用這個工具會修改我的網站，或需要提供後台帳密嗎？</summary><p>不會。本工具只讀取公開網頁、robots.txt 與 llms.txt，不需登入 WordPress，所有分析都在瀏覽器本機完成，絕不會更動你的網站內容。</p></details>
+  <p><a href="/projects/wp-search-lab.html">檢測方式與限制</a> · <a href="/journal/gsc-not-indexed-triage.html">GSC 未索引分流</a> · <a href="/projects/">作品索引</a></p>
+  更新 <time datetime="2026-12-18">2026-12-18</time> · 依據可追溯的證據改善網站。技術檢測不代表排名、流量或 AI 引用率提升。 <button class="text-button" data-nav="help">版本、來源與授權</button>
+</footer>
 </div>
 </div>
 <dialog id="reset-dialog"><h2>開始新的檢測？</h2><p>這會清除本次記憶體中的網頁、改善計畫與比較結果。請先匯出需要的報告。</p><div class="actions"><button id="cancel-reset" class="quiet">保留本次工作</button><button id="confirm-reset" class="primary">清除並開始</button></div></dialog>

@@ -159,3 +159,8 @@ summary{color:var(--brand)}
   .portfolio-logo strong{font-size:16px}
   .theme-toggle{padding:5px 8px;white-space:nowrap}
 }
+
+.footer h2{font-size:14px;margin:0 0 8px}
+.footer details,.footer p{max-width:72ch;margin:8px 0;font-size:13px;overflow-wrap:anywhere}
+.footer summary{color:var(--ink-2)}
+.footer a,.footer summary:hover{color:var(--brand-dark)}

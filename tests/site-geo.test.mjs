@@ -14,6 +14,9 @@ const paths = readdirSync(new URL('../public/', import.meta.url), { recursive: t
   .filter(path => path.endsWith('.html')).sort();
 const canonical = path => origin + '/' + path.replace(/index\.html$/, '');
 const urls = paths.map(canonical).sort();
+const xml = read('public/sitemap.xml').trim();
+const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
+const lastmodByUrl = new Map(entries.map(([, url, modified]) => [url, modified]));
 const allowed = new Set([
   'minxinchen', 'minxinchen/portfolio-site/actions', 'minxinchen/document-compression-lab',
   'minxinchen/context-recall-lab', 'minxinchen/wiki-change-impact', 'minxinchen/ai-workstation-handoff',
@@ -50,13 +53,7 @@ test('crawler rules and Markdown directory cover the public site', () => {
 });
 
 test('sitemap uses the canonical URL and modification date of each page', () => {
-  const xml = read('public/sitemap.xml').trim();
-  const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
   assert.deepEqual(entries.map(m => m[1]).sort(), urls);
-  for (const [, url, modified] of entries) {
-    date(modified);
-    assert.equal(modified, '2026-12-18', url);
-  }
   const envelope = entries.reduce((s, [entry]) => s.replace(entry, ''), xml);
   assert.equal(envelope.replace(/>\s+</g, '><'),
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>');
@@ -70,13 +67,25 @@ test('built WP Search Lab retains the source shell and fallback', () => {
     assert.ok(start >= offset);
     offset = start + part.length;
   }
-  const main = shell.match(/<main id="main"[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert.match(main, /<h1>WP Search Lab<\/h1>/);
-  assert.equal(main.match(/<details>/g).length, 3);
-  for (const path of ['/projects/wp-search-lab.html','/journal/gsc-not-indexed-triage.html']) assert.ok(main.includes(path));
+  const nodes = walk(parse(shell));
+  const main = nodes.find(n => n.tagName === 'main' && attr(n, 'id') === 'main');
+  const footer = nodes.find(n => n.tagName === 'footer');
+  const siblings = main.parentNode.childNodes;
+  assert.ok(siblings.indexOf(footer) > siblings.indexOf(main));
+  assert.equal(visible(walk(main).find(n => n.tagName === 'h1')), 'WP Search Lab');
+  const details = root => walk(root).filter(n => n.tagName === 'details');
+  assert.equal(details(main).length, 0);
+  assert.equal(details(footer).length, 3);
+  assert.equal(nodes.filter(n => n.tagName === 'details').length, 3);
+  for (const root of [main, footer]) {
+    for (const href of ['/projects/wp-search-lab.html','/journal/gsc-not-indexed-triage.html','/projects/']) {
+      assert.ok(walk(root).some(n => n.tagName === 'a' && attr(n, 'href') === href), href);
+    }
+  }
+  assert.ok(walk(footer).some(n => n.tagName === 'time' && attr(n, 'datetime') === lastmodByUrl.get(canonical(wp))));
 });
 
-function checkGraph(nodes, path, meta) {
+function checkGraph(nodes, path, meta, modified) {
   const url = canonical(path);
   const scripts = nodes.filter(n => n.tagName === 'script' && attr(n, 'type') === 'application/ld+json');
   assert.equal(scripts.length, 1);
@@ -97,13 +106,16 @@ function checkGraph(nodes, path, meta) {
   const tool = path.startsWith('tools/');
   const article = !(home || about || index || tool);
   assert.equal(meta('og:type'), article ? 'article' : 'website');
-  const page = get(article ? 'TechArticle' : about ? 'ProfilePage' : 'WebPage');
+  const page = get(article ? 'TechArticle' : about ? 'ProfilePage' : index ? 'CollectionPage' : 'WebPage');
   assert.equal(page.url, url);
   assert.equal(get('BreadcrumbList').itemListElement.at(-1).item, url);
   for (const n of graph) {
-    if (['Person','BreadcrumbList','ItemList'].includes(n['@type'])) continue;
-    date(n.dateModified);
-    assert.equal(n.dateModified, '2026-12-18');
+    const auxiliary = ['Person','BreadcrumbList','ItemList'].includes(n['@type']);
+    if (!auxiliary || 'dateModified' in n) {
+      date(n.dateModified);
+      assert.equal(n.dateModified, modified);
+    }
+    if (auxiliary) continue;
     assert.equal(n.inLanguage, 'zh-Hant');
     if (n['@type'] === 'FAQPage') continue;
     assert.ok(n.description && n.url && (n.name || n.headline));
@@ -117,8 +129,11 @@ function checkGraph(nodes, path, meta) {
     assert.deepEqual(person.sameAs, ['https://github.com/minxinchen']);
   }
   if (index) {
-    assert.equal(get('CollectionPage').url, url);
-    const items = get('ItemList').itemListElement;
+    assert.ok(!graph.some(n => n['@type'] === 'WebPage'));
+    const list = get('ItemList');
+    assert.equal(list['@id'], url + '#items');
+    assert.equal(page.mainEntity['@id'], list['@id']);
+    const items = list.itemListElement;
     assert.equal(items.length, path.startsWith('journal') ? 9 : 7);
     items.forEach((item, i) => assert.ok(item.position === i + 1 && item.name && urls.includes(item.url)));
   }
@@ -180,12 +195,20 @@ for (const path of paths) test('GEO metadata, links and self-audit — ' + path,
   assert.equal(meta('author'), 'Nio Chen');
   assert.equal(meta('og:url'), url);
   assert.equal(meta('og:image'), origin + '/assets/og-card.png');
-  assert.ok(tags('time').some(n => attr(n, 'datetime') === '2026-12-18'));
+  const modified = lastmodByUrl.get(url);
+  date(modified);
+  assert.ok(tags('time').some(n => attr(n, 'datetime') === modified));
+  if (path.startsWith('tools/')) {
+    const footer = (path === wp ? walk(parse(shell)) : nodes).find(n => n.tagName === 'footer');
+    const links = walk(footer).filter(n => n.tagName === 'a').map(n => attr(n, 'href'));
+    assert.ok(links.includes('/projects/'));
+    assert.ok(!links.includes('/projects/index.html'));
+  }
   for (const n of path === wp ? walk(parse(shell)) : nodes) {
     const href = attr(n, 'href');
     if (href && /^https?:/i.test(href) && new URL(href).origin !== origin) assert.ok(allowed.has(href), href);
   }
-  checkGraph(nodes, path, meta);
+  checkGraph(nodes, path, meta, modified);
   const { results } = auditPage({ url, html, sourceKind: 'file', siteFiles: { origin, robotsTxt, llmsTxt } });
   const status = id => results.find(r => r.ruleId === id)?.status;
   assert.deepEqual(results.filter(r => r.status === 'FAIL').map(r => r.ruleId), []);
