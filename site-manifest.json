@@ -1,0 +1,177 @@
+{
+  "siteUrl": "https://portfolio-site-1b8.pages.dev",
+  "author": {
+    "name": "Nio Chen",
+    "alternateName": "Minxin Chen",
+    "url": "https://portfolio-site-1b8.pages.dev/about.html",
+    "description": "生醫資訊與醫學工程碩士，具醫材臨床支援、B2B 數位行銷、SEO／GEO 與 AI 工作流實作經驗。",
+    "sameAs": [
+      "https://github.com/minxinchen"
+    ]
+  },
+  "robots": {
+    "agents": [
+      "*",
+      "OAI-SearchBot",
+      "PerplexityBot",
+      "Claude-SearchBot",
+      "ClaudeBot",
+      "GPTBot",
+      "Google-Extended"
+    ],
+    "allow": "/",
+    "disallow": "/api/"
+  },
+  "llms": {
+    "title": "Nio Chen — Portfolio, Live Tools & Field Notes",
+    "summary": "生醫資訊與醫學工程碩士 × 醫材臨床支援 × B2B 數位行銷／SEO／GEO × AI 工作流實作。本站提供公開可操作的靜態工具與實測筆記。",
+    "sections": [
+      "Core Pages",
+      "Live Interactive Tools",
+      "Case Studies & Blueprints",
+      "Technical Field Notes"
+    ]
+  },
+  "pages": [
+    {
+      "path": "/about.html",
+      "title": "關於 Nio",
+      "section": "Core Pages",
+      "summary": "生醫資訊背景、醫材臨床支援與數位行銷經歷。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/",
+      "title": "Nio Chen",
+      "section": "Core Pages",
+      "summary": "從首頁進入互動工具、案例與技術筆記。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/",
+      "title": "技術文章",
+      "section": "Core Pages",
+      "summary": "依主題或關鍵字查找九篇實測與工作流筆記。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/projects/",
+      "title": "作品與實驗室",
+      "section": "Core Pages",
+      "summary": "比較工具、案例、已封存實驗與工作流藍圖。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/tools/puzzle-crm-studio/",
+      "title": "CRM Studio",
+      "section": "Live Interactive Tools",
+      "summary": "拖曳商機，試用階段檢查、型錄與停滯警示。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/tools/survival-evidence-lab/",
+      "title": "TCGA-KIRC 存活敏感度實驗室",
+      "section": "Live Interactive Tools",
+      "summary": "調整年齡切點，比較分組曲線與離線交叉驗證結果。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/tools/wp-search-lab/",
+      "title": "WP Search Lab",
+      "section": "Live Interactive Tools",
+      "summary": "輸入公開網址，檢查搜尋結構、整理改善清單並複測。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/projects/b2b-multilingual-seo.html",
+      "title": "B2B 工業多語系統優化",
+      "section": "Case Studies & Blueprints",
+      "summary": "首屏效能測試、索引分流與詢價來源追蹤。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/projects/nera.html",
+      "title": "NERA／九衡停損覆盤",
+      "section": "Case Studies & Blueprints",
+      "summary": "九宮格框架停用的原因與保留下來的生醫實驗。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/projects/workflow.html",
+      "title": "AI Research Workflow",
+      "section": "Case Studies & Blueprints",
+      "summary": "從六期技術日報整理出的研究管線設計，尚未全自動部署。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/projects/wp-search-lab.html",
+      "title": "WP Search Lab 設計案例",
+      "section": "Case Studies & Blueprints",
+      "summary": "檢測流程、開源元件分工與誤判修正。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/agentic-crm-erp-unstructured-ui.html",
+      "title": "Agent 時代的 CRM 與 ERP",
+      "section": "Technical Field Notes",
+      "summary": "用模糊搜尋、即時介面與文件生成處理非結構化資料。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/ai-research-workflow.html",
+      "title": "GitHub 技術雷達管線",
+      "section": "Technical Field Notes",
+      "summary": "用三道關卡檢查快照、案例與寄送紀錄。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/b2b-lcp-isolation-test.html",
+      "title": "Mobile LCP 首屏隔離測試",
+      "section": "Technical Field Notes",
+      "summary": "只換首屏降至 3.16 秒，後續調整達到 2.72 秒。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/compression-validation.html",
+      "title": "論文壓縮實驗",
+      "section": "Technical Field Notes",
+      "summary": "拆解十篇樣本全數通過仍不足以下結論的原因。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/crm-studio-business-logic.html",
+      "title": "CRM Studio 的六條業務邏輯",
+      "section": "Technical Field Notes",
+      "summary": "從報價條件、流失原因到升級 ERP 的判斷。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/github-radar.html",
+      "title": "GitHub AI 工具選型",
+      "section": "Technical Field Notes",
+      "summary": "追蹤六期開源專案後，如何判斷是否值得安裝。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/gsc-not-indexed-triage.html",
+      "title": "GSC 未索引分流",
+      "section": "Technical Field Notes",
+      "summary": "區分訂閱網址、舊轉址與應收錄的正式頁面。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/session-continuity.html",
+      "title": "Claude 與 Codex 交接",
+      "section": "Technical Field Notes",
+      "summary": "避免把模型互相引用的假設當成已確認需求。",
+      "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/zero-click-ctr-and-lead-attribution.html",
+      "title": "零點擊、CTR 與表單歸因",
+      "section": "Technical Field Notes",
+      "summary": "調整內容導流，另行記錄詢價來源。",
+      "lastmod": "2026-12-18"
+    }
+  ]
+}
