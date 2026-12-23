@@ -333,8 +333,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
 
       <article class="plain-card">
         <span class="plain-tag">02 · 分期干擾</span>
-        <h2>單看分級差 14.9 個百分點，鎖定第一期後差距縮小</h2>
-        <p>單看細胞分級時，低分級與中分級的 5 年存活率差了 14.9 個百分點；但中分級裡晚期病患比例原本就高出逾一倍，未固定分期時容易把分期差異混算進分級。</p>
+        <h2>單看分級差 15.0 個百分點，鎖定第一期後差距縮小</h2>
+        <p>單看細胞分級時，低分級與中分級的 5 年存活率差了 15.0 個百分點；但中分級裡晚期病患比例原本就高出逾一倍，未固定分期時容易把分期差異混算進分級。</p>
         <div class="mini-compare">
           <div class="mini-compare-title">5 年存活率 · 低分級（G1–G2）與中分級（G3）</div>
           <div class="mini-bar-head">全體病患<b id="pl-grade-all">—</b></div>
@@ -886,8 +886,8 @@ function renderPlainView() {
   const folds = DATA.cv_diff['1825'].n_folds_used;
   const allCrossZero = TIMES.every(([k]) => includesZero(DATA.cv_diff[k].dAUC_CI_NB) && includesZero(DATA.cv_diff[k].dBrier_CI_NB));
   document.getElementById('pl-cv-note').textContent = allCrossZero
-    ? `經 ${folds} 次不重複的保留樣本測試，1、3、5 年的預測表現變化仍落在誤差範圍內，尚不足以宣稱預測更準。`
-    : `已完成 ${folds} 次不重複的保留樣本測試，請切至互動實驗檢視各年度指標。`;
+    ? `經 ${folds} 個保留樣本驗證折測試（10 次 5 折交叉驗證），1、3、5 年的預測表現變化仍落在誤差範圍內，尚不足以宣稱預測更準。`
+    : `已完成 ${folds} 個保留樣本驗證折測試（10 次 5 折交叉驗證），請切至互動實驗檢視各年度指標。`;
 }
 
 /* --- Render Tab 01: Cutpoint P-Hacking + Late Flip Challenge --- */
