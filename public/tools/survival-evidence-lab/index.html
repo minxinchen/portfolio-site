@@ -6,12 +6,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b1015">
 <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.documentElement.dataset.theme=s;document.querySelector('meta[name="color-scheme"]').content=s;}}catch{}</script>
-<meta name="description" content="TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：用 524 位真實公開癌症臨床資料，提供零術語白話導覽與互動實驗雙視圖，體驗切點挑選、固定分期與交叉驗證。">
+<meta name="description" content="TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：以 524 位公開腎細胞癌臨床追蹤資料，提供重點摘要與互動實驗雙視圖，檢視切點選擇、分期干擾與交叉驗證結果。">
 <title>TCGA-KIRC 存活敏感度實驗室 · Nio</title>
 <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/">
 <meta name="author" content="Nio Chen">
 <meta property="og:title" content="TCGA-KIRC 存活敏感度實驗室 · Nio">
-<meta property="og:description" content="用 524 位真實公開腎細胞癌臨床資料，一鍵切換白話導覽與互動實驗，親眼看見年齡切點翻轉、混雜因子與交叉驗證結果。">
+<meta property="og:description" content="以 524 位公開腎細胞癌臨床追蹤資料，切換重點摘要與互動實驗視圖，直接檢視年齡切點、分期干擾與交叉驗證表現。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/">
 <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
@@ -22,7 +22,7 @@
     {
       "@type": "WebPage",
       "name": "TCGA-KIRC 存活分析切點與混雜因子敏感度實驗室",
-      "description": "TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：用 524 位真實公開癌症臨床資料，提供零術語白話導覽與互動實驗雙視圖，體驗切點挑選、固定分期與交叉驗證。",
+      "description": "TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：以 524 位公開腎細胞癌臨床追蹤資料，提供重點摘要與互動實驗雙視圖，檢視切點選擇、分期干擾與交叉驗證結果。",
       "url": "https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/",
       "inLanguage": "zh-Hant",
       "dateModified": "2026-12-18",
@@ -61,7 +61,7 @@
       "operatingSystem": "Web",
       "isAccessibleForFree": true,
       "applicationCategory": "EducationalApplication",
-      "description": "TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：用 524 位真實公開癌症臨床資料，提供零術語白話導覽與互動實驗雙視圖，體驗切點挑選、固定分期與交叉驗證。",
+      "description": "TCGA-KIRC 存活分析切點與混雜因子敏感度探索器：以 524 位公開腎細胞癌臨床追蹤資料，提供重點摘要與互動實驗雙視圖，檢視切點選擇、分期干擾與交叉驗證結果。",
       "url": "https://portfolio-site-1b8.pages.dev/tools/survival-evidence-lab/",
       "inLanguage": "zh-Hant",
       "dateModified": "2026-12-18",
@@ -76,10 +76,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "改變分組會重新訓練預測模型嗎？",
+          "name": "調整分組條件會重新訓練預測模型嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不會。分組比較會即時更新，預測測驗的結果已事先算好。"
+            "text": "不會。分組存活曲線在瀏覽器即時重算，交叉驗證數據則來自離線預計算結果。"
           }
         }
       ],
@@ -277,103 +277,103 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
     <span class="series-pill" id="series-badge">醫學科普互動系列 · EP 01</span>
     <span class="series-meta" id="series-meta">TCGA-KIRC · 讀取追蹤資料中…</span>
   </div>
-  <h1>同一批人，換個年齡分組，差距有多大？</h1>
-  <p class="lead">把年齡「切」在 60 歲，就是分成未滿 60 歲和 60 歲以上兩組。試了很多次才挑最醒目的結果，可能把巧合當成發現。</p>
+  <h1>TCGA-KIRC 存活分析：切點選擇與分期干擾實測</h1>
+  <p class="lead">年齡原本是連續數字，臨床上常為了訂出決策門檻，把病患以 60 歲切成未滿與滿 60 歲兩組；但如果把 45 到 75 歲都試一遍、只挑差距最大的一組發表，看到的往往是挑選偏差，而不是這個年齡真的發生突變。</p>
 
   <!-- Airtable-style View Switcher -->
   <div class="view-bar" role="region" aria-label="資料視圖切換列">
     <div class="view-tabs" role="tablist" aria-label="檢視模式切換">
       <button class="view-tab active" type="button" id="viewbtn-plain" data-view="plain" role="tab" aria-selected="true" aria-controls="view-plain">
         <span class="vt-icon" aria-hidden="true">01</span>
-        <span>真・白話導覽 View<small>零統計術語 · 10 秒看懂核心發現</small></span>
+        <span>重點摘要 View<small>直接看三個發現</small></span>
       </button>
       <button class="view-tab" type="button" id="viewbtn-lab" data-view="lab" role="tab" aria-selected="false" aria-controls="view-lab" tabindex="-1">
         <span class="vt-icon" aria-hidden="true">02</span>
-        <span>互動實驗 View<small>拖動年齡 · 比較病情 · 查看數字</small></span>
+        <span>互動實驗 View<small>調整參數與看明細</small></span>
       </button>
     </div>
-    <span class="view-data-pill"><i aria-hidden="true"></i>同一份 <code>data.json</code> 即時驅動</span>
+    <span class="view-data-pill"><i aria-hidden="true"></i>同一份 <code>data.json</code> 驅動</span>
   </div>
 
-  <!-- VIEW 1: Plain-Language Guide View (Strictly Zero Unexplained Statistical Jargon) -->
+  <!-- VIEW 1: Executive Summary View -->
   <section id="view-plain" tabindex="0" role="tabpanel" aria-labelledby="viewbtn-plain">
     <div class="plain-kpi-strip" aria-label="資料概覽">
       <div class="plain-kpi">
-        <span>這份資料在看誰？</span>
+        <span>分析樣本</span>
         <strong id="plain-n">—</strong>
-        <em>真實腎細胞癌病患公開追蹤紀錄</em>
+        <em>TCGA-KIRC 公開腎細胞癌臨床追蹤紀錄</em>
       </div>
       <div class="plain-kpi">
-        <span>追蹤期間觀測到</span>
+        <span>追蹤事件</span>
         <strong id="plain-events">—</strong>
-        <em>死亡紀錄，其餘只知道最後追蹤時仍在世</em>
+        <em>追蹤期間觀測到的死亡事件，其餘個案末次追蹤仍在世</em>
       </div>
       <div class="plain-kpi">
-        <span>三個問題</span>
-        <strong>切法 · 分期 · 準度</strong>
-        <em>怎麼分組？病情相近嗎？預測更準嗎？</em>
+        <span>核心檢視面向</span>
+        <strong>切點 · 分期 · 增量價值</strong>
+        <em>分組門檻敏感度、分期干擾與預測增益</em>
       </div>
     </div>
 
     <div class="plain-cards">
       <article class="plain-card">
-        <span class="plain-tag">01 · 怎麼分組？</span>
-        <h2>看晚期病人，切在 73 歲比 60 歲差得多</h2>
-        <p>比較第三、四期病人。左邊是未滿門檻的人，右邊是達到或超過門檻的人。</p>
+        <span class="plain-tag">01 · 分組切點</span>
+        <h2>改換年齡切點，晚期病患的存活差距隨之改變</h2>
+        <p>以 207 位晚期（第三、四期）病患為例，比較未滿與達到門檻兩組的 5 年存活率。若把所有年齡切點逐一試過再挑差距最大者發表，容易放大挑選偏差。</p>
         <div class="mini-compare">
-          <div class="mini-compare-title">估計 5 年後仍在世的比例</div>
+          <div class="mini-compare-title">晚期病患 5 年存活率（未滿門檻 vs. 滿門檻）</div>
           <div class="mini-bar-head">切在 60 歲<b id="pl-late60">—</b></div>
           <div class="mini-bar-head">切在 73 歲<b id="pl-late73">—</b></div>
           <span class="mini-note" id="pl-cut-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="late-flip">
-          <span>進實驗視圖：親手試「晚期翻轉挑戰」</span><span aria-hidden="true">→</span>
+          <span>前往互動實驗：檢視晚期切點翻轉</span><span aria-hidden="true">→</span>
         </button>
       </article>
 
       <article class="plain-card">
-        <span class="plain-tag">02 · 病情相近嗎？</span>
-        <h2>只看第一期，兩組的差距縮小了</h2>
-        <p>「分級」看癌細胞有多異常，「分期」看癌症擴散多遠。兩組晚期病人的比例不同，也可能影響結果。</p>
+        <span class="plain-tag">02 · 分期干擾</span>
+        <h2>單看分級差 14.9 個百分點，鎖定第一期後差距縮小</h2>
+        <p>單看細胞分級時，低分級與中分級的 5 年存活率差了 14.9 個百分點；但中分級裡晚期病患比例原本就高出逾一倍，未固定分期時容易把分期差異混算進分級。</p>
         <div class="mini-compare">
-          <div class="mini-compare-title">5 年後仍在世的估計比例 · 低分級與中分級</div>
-          <div class="mini-bar-head">所有人<b id="pl-grade-all">—</b></div>
-          <div class="mini-bar-head">只看第一期<b id="pl-grade-s1">—</b></div>
+          <div class="mini-compare-title">5 年存活率 · 低分級（G1–G2）與中分級（G3）</div>
+          <div class="mini-bar-head">全體病患<b id="pl-grade-all">—</b></div>
+          <div class="mini-bar-head">固定第一期<b id="pl-grade-s1">—</b></div>
           <span class="mini-note" id="pl-conf-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="grade-stage">
-          <span>進實驗視圖：打開「固定分期」開關</span><span aria-hidden="true">→</span>
+          <span>前往互動實驗：切換固定分期對照</span><span aria-hidden="true">→</span>
         </button>
       </article>
 
       <article class="plain-card">
-        <span class="plain-tag">03 · 預測更準嗎？</span>
-        <h2>多看細胞分級，還看不出預測更準</h2>
-        <p>先用病情分期、年齡和性別預測，再加上細胞分級。每次都用沒參與這次練習的病人資料來考試。</p>
+        <span class="plain-tag">03 · 新增指標有沒有幫助</span>
+        <h2>已知分期與年齡下，加進細胞分級尚不足以宣稱更準</h2>
+        <p>臨床上已掌握病患的分期、年齡與性別。此處檢視在既有條件之外，額外納入細胞分級是否能帶來穩定的存活預測增益。</p>
         <div class="mini-compare">
-          <div class="mini-compare-title">預測 1、3、5 年後是否仍在世</div>
+          <div class="mini-compare-title">1 年、3 年、5 年預測表現評估</div>
           <span class="mini-note" id="pl-cv-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="cp04">
-          <span>進實驗視圖：看 50 次實測完整數字</span><span aria-hidden="true">→</span>
+          <span>前往互動實驗：查看 50 次驗證明細</span><span aria-hidden="true">→</span>
         </button>
       </article>
     </div>
 
     <div class="plain-bridge">
       <div>
-        <h3>想自己拖滑桿、點曲線、查每個時間點剩多少人？</h3>
-        <p>切到「互動實驗 View」，可以親手分組、看曲線，也能查先前算好的測驗結果。</p>
+        <h3>需要調整參數或核對完整數據？</h3>
+        <p>切換至「互動實驗 View」，可直接拖動切點、固定單一分期，並查閱離線交叉驗證指標與方法邊界。</p>
       </div>
-      <button class="cta-primary" type="button" id="btn-enter-lab">進入互動實驗 View 親手驗證 →</button>
+      <button class="cta-primary" type="button" id="btn-enter-lab">切換至互動實驗 View →</button>
     </div>
 
     <div class="series-roadmap" aria-label="醫學科普互動系列架構">
-      <span><strong>醫學科普互動系列框架：</strong>統一「白話導覽＋互動實驗」雙視圖與單一公開資料檔設計，後續專題可直接沿用。</span>
+      <span><strong>醫學科普互動系列架構：</strong>統一「重點摘要＋互動實驗」雙視圖與單一公開資料檔，便於延伸其他專題。</span>
       <div class="series-chips">
-        <span class="series-chip now">EP 01 · 年齡怎麼分組（本頁）</span>
-        <span class="series-chip">EP 02 · 篩檢陽性就一定生病嗎？（規劃中）</span>
-        <span class="series-chip">EP 03 · 人數多就代表差距大嗎？（規劃中）</span>
+        <span class="series-chip now">EP 01 · 切點選擇與分期干擾（本頁）</span>
+        <span class="series-chip">EP 02 · 篩檢偽陽性與先驗機率（規劃中）</span>
+        <span class="series-chip">EP 03 · 樣本數與效果量判讀（規劃中）</span>
       </div>
     </div>
   </section>
@@ -393,20 +393,20 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
           <h2>拖動年齡切點，看 p 值如何隨切法波動或翻轉</h2>
           <p class="sub">全世代 31/31 個切點皆 p &lt; 0.05（p 值隨切點劇烈波動）；真正的顯著性翻轉主要出現在<strong>晚期 Stage III–IV</strong>（60 歲不顯著，70–75 歲達顯著）。</p>
           <div class="cut-explain">
-            <b>為什麼研究要把連續年齡「切」成兩組？</b> 為了建立直覺的臨床門檻（如 &lt; 60 歲 vs. ≥ 60 歲）與雙組存活曲線；但若把 31 個切點逐一試過、只挑最小 p 值報告（Optimal Cutoff），就會放大偶然雜訊。
+            <b>為什麼研究會把連續年齡「切」成兩組？</b> 年齡原本是連續數字，臨床上常為了訂出決策門檻，把病患以 60 歲切成未滿與滿 60 歲兩組；但如果把 45 到 75 歲都試一遍、只挑最小 p 值發表（Optimal Cutoff），看到的往往是挑選偏差，而不是這個年齡真的發生突變。
           </div>
           <div class="controls" id="stage-filter">
             <span class="ctrl-label">篩選病患分期：</span>
             <button class="btn active" type="button" data-stage="ALL" aria-pressed="true">全世代</button>
             <button class="btn" type="button" data-stage="EARLY" aria-pressed="false">早期 Stage I–II</button>
             <button class="btn" type="button" data-stage="LATE" aria-pressed="false">晚期 Stage III–IV</button>
-            <button class="btn challenge" type="button" id="btn-late-flip" aria-pressed="false">🎯 晚期翻轉引導挑戰</button>
+            <button class="btn challenge" type="button" id="btn-late-flip" aria-pressed="false">晚期切點翻轉對照</button>
           </div>
 
           <!-- Guided Late Flip Challenge Panel -->
           <div class="challenge-box hidden" id="flip-challenge" aria-live="polite">
             <div class="challenge-head">
-              <strong>🎯 晚期翻轉挑戰（已鎖定 Stage III–IV，n = 207，117 事件）</strong>
+              <strong>晚期切點翻轉對照（已鎖定 Stage III–IV，n = 207，117 事件）</strong>
               <button class="btn" type="button" id="btn-exit-challenge">返回全世代比較</button>
             </div>
             <div class="challenge-steps" id="flip-steps">
@@ -579,7 +579,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
   <footer class="foot">
     資料來源為公開的 TCGA-KIRC 腎細胞癌追蹤紀錄（TCGA-CDR 2018）。僅供教學，<strong>非臨床診斷工具</strong>。
     <div>原始輸入檔識別碼（SHA-256） <code id="sha-label">—</code></div>
-    <details><summary>改變分組會重新訓練預測模型嗎？</summary><p>不會。分組比較會即時更新，預測測驗的結果已事先算好。</p></details>
+    <details><summary>調整分組條件會重新訓練預測模型嗎？</summary><p>不會。分組存活曲線在瀏覽器即時重算，交叉驗證數據則來自離線預計算結果。</p></details>
     <a href="/projects/nera.html">NERA 覆盤</a> · <a href="/projects/">作品索引</a> · 更新 <time datetime="2026-12-18">2026-12-18</time>
   </footer>
 </main>
@@ -875,19 +875,19 @@ function renderPlainView() {
   for (const cut of [60, 73]) {
     showPair('pl-late' + cut, late.filter(r => r[2] < cut), late.filter(r => r[2] >= cut));
   }
-  document.getElementById('pl-cut-note').textContent = `同樣是這 ${late.length} 人，只換了分組方式。這不能證明過了 73 歲，風險就突然升高。`;
+  document.getElementById('pl-cut-note').textContent = `同一批 ${late.length} 位晚期病患，切在 60 歲時兩組幾乎相同，改切 73 歲後差距明顯拉開。結論高度依賴切點選擇，不能因此推論過了 73 歲風險突然升高。`;
 
   const [low, mid] = gradeGroups(rows);
   showPair('pl-grade-all', low, mid);
   showPair('pl-grade-s1', low.filter(r => r[4] === 'I'), mid.filter(r => r[4] === 'I'));
   const lateShare = group => (100 * group.filter(isLate).length / group.length).toFixed(1);
-  document.getElementById('pl-conf-note').textContent = `低分級裡有 ${lateShare(low)}% 是晚期，中分級裡有 ${lateShare(mid)}% 是晚期。`;
+  document.getElementById('pl-conf-note').textContent = `中分級裡晚期病患比例（${lateShare(mid)}%）高出低分級（${lateShare(low)}%）逾一倍；把比較範圍固定在第一期後，兩組差距隨之縮小。`;
 
   const folds = DATA.cv_diff['1825'].n_folds_used;
   const allCrossZero = TIMES.every(([k]) => includesZero(DATA.cv_diff[k].dAUC_CI_NB) && includesZero(DATA.cv_diff[k].dBrier_CI_NB));
   document.getElementById('pl-cv-note').textContent = allCrossZero
-    ? `輪流考了 ${folds} 次。三個時間點的結果都可能只是巧合，還無法確定加上分級有幫助。`
-    : `已輪流考了 ${folds} 次，請到互動實驗查看各年結果。`;
+    ? `經 ${folds} 次不重複的保留樣本測試，1、3、5 年的預測表現變化仍落在誤差範圍內，尚不足以宣稱預測更準。`
+    : `已完成 ${folds} 次不重複的保留樣本測試，請切至互動實驗檢視各年度指標。`;
 }
 
 /* --- Render Tab 01: Cutpoint P-Hacking + Late Flip Challenge --- */
