@@ -76,10 +76,10 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "拖動切點會重新訓練模型嗎？",
+          "name": "改變分組會重新訓練預測模型嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "不會。頁面用公開資料展示分組差異，交叉驗證結果來自離線計算。"
+            "text": "不會。分組比較會即時更新，預測測驗的結果已事先算好。"
           }
         }
       ],
@@ -92,8 +92,8 @@
 <script defer src="/assets/ga4.js"></script>
 <style>
 :root{color-scheme:dark;--paper:#0b1015;--panel:#111820;--soft:#151e28;--header-bg:rgba(11,16,21,.86);--tooltip-bg:rgba(13,20,28,.96);--ink:#eaf0f6;--ink-2:#c9d5e2;--muted:#8a9bb0;--brand:#34d399;--brand-dark:#4de2aa;--brand-border:rgba(52,211,153,.35);--accent-ink:#062118;--cyan:#38bdf8;--line:#1f2b38;--line-strong:#2c3d4f;--grid:#1f2b38;--grid-5yr:#33465a;--good:#34d399;--good-bg:rgba(52,211,153,.12);--good-bd:rgba(52,211,153,.35);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--warn-bd:rgba(251,191,36,.35);--bad:#f87171;--bad-bg:rgba(248,113,113,.13);--bad-bd:rgba(248,113,113,.35);--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper)}
-:root[data-theme="light"]{color-scheme:light;--paper:#f4f7f9;--panel:#ffffff;--soft:#ebf0f4;--header-bg:rgba(244,247,249,.88);--tooltip-bg:rgba(255,255,255,.97);--ink:#0f1720;--ink-2:#3b4b5c;--muted:#627487;--brand:#059669;--brand-dark:#047857;--brand-border:rgba(5,150,105,.32);--accent-ink:#ffffff;--cyan:#0284c7;--line:#d5dfe8;--line-strong:#b8c7d4;--grid:#e4ebf1;--grid-5yr:#b8c7d4;--good:#047857;--good-bg:#e7f6ef;--good-bd:#a7e2c8;--warn:#92400e;--warn-bg:#fef6e0;--warn-bd:#f3d58d;--bad:#b91c1c;--bad-bg:#feecec;--bad-bd:#f5bcbc}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);overflow-x:hidden}a{color:var(--brand)}
+:root[data-theme="light"]{color-scheme:light;--paper:#f4f7f9;--panel:#ffffff;--soft:#ebf0f4;--header-bg:rgba(244,247,249,.88);--tooltip-bg:rgba(255,255,255,.97);--ink:#0f1720;--ink-2:#3b4b5c;--muted:#495e71;--brand:#036749;--brand-dark:#047857;--brand-border:rgba(5,150,105,.32);--accent-ink:#ffffff;--cyan:#036598;--line:#d5dfe8;--line-strong:#b8c7d4;--grid:#e4ebf1;--grid-5yr:#b8c7d4;--good:#047857;--good-bg:#e7f6ef;--good-bd:#a7e2c8;--warn:#92400e;--warn-bg:#fef6e0;--warn-bd:#f3d58d;--bad:#b91c1c;--bad-bg:#feecec;--bad-bd:#f5bcbc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);overflow-wrap:anywhere}a{color:var(--brand)}
 .site-header{height:68px;position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 32px;background:var(--header-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.logo strong{font:700 18px/1 var(--mono);letter-spacing:-.04em}.logo strong span{color:var(--brand)}.logo small{font:600 10px/1.4 var(--mono);letter-spacing:.1em;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
 .site-header nav{display:flex;align-items:center;gap:14px}.site-header nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:5px 10px;border-radius:7px}.site-header nav a:hover{color:var(--ink);background:var(--soft)}
@@ -114,12 +114,12 @@ h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:-.5px;color:var
 /* Airtable-style View Switcher */
 .view-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--line-strong);border-radius:14px;padding:8px 10px;margin:0 0 22px}
 .view-tabs{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
-.view-tab{cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;color:var(--ink-2);padding:9px 14px;border-radius:10px;font:600 13.5px/1.25 inherit;text-align:left;transition:all .14s}
+.view-tab{cursor:pointer;display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;background:transparent;color:var(--ink-2);padding:9px 14px;border-radius:10px;font:600 13.5px/1.25 system-ui,sans-serif;text-align:left;transition:all .14s}
 .view-tab:hover{background:var(--soft);color:var(--ink)}
 .view-tab.active{background:var(--brand);border-color:var(--brand);color:var(--accent-ink)}
 .view-tab .vt-icon{font:700 12px/1 var(--mono);padding:3px 6px;border-radius:6px;background:var(--soft);color:var(--brand);border:1px solid var(--line)}
 .view-tab.active .vt-icon{background:rgba(0,0,0,.16);color:var(--accent-ink);border-color:transparent}
-.view-tab small{display:block;font-size:11.5px;font-weight:500;opacity:.82;margin-top:2px}
+.view-tab small{display:block;font-size:11.5px;font-weight:500;margin-top:2px}
 .view-data-pill{display:inline-flex;align-items:center;gap:6px;font:600 11.5px/1.3 var(--mono);color:var(--muted);padding:6px 10px;border-radius:8px;background:var(--soft);border:1px solid var(--line)}
 .view-data-pill i{width:7px;height:7px;border-radius:99px;background:var(--brand);display:inline-block}
 
@@ -136,24 +136,18 @@ h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:-.5px;color:var
 .plain-card p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
 .mini-compare{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:9px}
 .mini-compare-title{font-size:12px;font-weight:700;color:var(--ink)}
-.mini-bar-row{display:flex;flex-direction:column;gap:4px}
-.mini-bar-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--ink-2)}
+.mini-bar-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--ink-2)}
 .mini-bar-head b{font-family:var(--mono);color:var(--ink);white-space:nowrap;flex:0 0 auto}
-.mini-track{height:8px;background:var(--paper);border:1px solid var(--line);border-radius:99px;overflow:hidden}
-.mini-fill{height:100%;border-radius:99px}
 .mini-note{font-size:12px;color:var(--muted);line-height:1.5}
-.mini-range{position:relative;height:28px;background:var(--paper);border:1px solid var(--line);border-radius:8px;margin-top:2px;display:flex;align-items:center;padding:0 10px}
-.mini-zero{position:absolute;left:38%;top:3px;bottom:3px;width:2px;background:var(--bad);opacity:.75}
-.mini-span{position:absolute;left:22%;width:44%;height:8px;border-radius:99px;background:var(--warn-bg);border:1px solid var(--warn-bd)}
-.mini-dot{position:absolute;left:45%;width:10px;height:10px;border-radius:99px;background:var(--warn)}
-.mini-range-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
-.card-cta{margin-top:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px solid var(--brand-border);background:var(--good-bg);color:var(--brand);padding:9px 12px;border-radius:9px;font:700 13px/1.2 inherit;transition:all .14s}
+
+
+.card-cta{margin-top:auto;cursor:pointer;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px solid var(--brand-border);background:var(--good-bg);color:var(--brand);padding:9px 12px;border-radius:9px;font:700 13px/1.2 system-ui,sans-serif;transition:all .14s}
 .card-cta:hover{background:var(--brand);color:var(--accent-ink);border-color:var(--brand)}
 
 .plain-bridge{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:var(--panel);border:1px solid var(--brand-border);border-radius:14px;padding:16px 20px;margin:0 0 16px}
 .plain-bridge h3{font-size:15.5px;margin:0 0 3px;color:var(--ink)}
 .plain-bridge p{margin:0;font-size:13px;color:var(--ink-2)}
-.cta-primary{cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--accent-ink);padding:10px 18px;border-radius:10px;font:700 13.5px/1.2 inherit;transition:opacity .14s}
+.cta-primary{cursor:pointer;border:1px solid var(--brand);background:var(--brand);color:var(--accent-ink);padding:10px 18px;border-radius:10px;font:700 13.5px/1.2 system-ui,sans-serif;transition:opacity .14s}
 .cta-primary:hover{opacity:.9}
 
 .series-roadmap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:12.5px;color:var(--ink-2)}
@@ -163,20 +157,20 @@ h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:-.5px;color:var
 
 /* Interactive Lab View */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tab{cursor:pointer;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);padding:10px 16px;border-radius:10px;font:600 13.5px/1.2 inherit;transition:all .12s}
+.tab{cursor:pointer;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink-2);padding:10px 16px;border-radius:10px;font:600 13.5px/1.2 system-ui,sans-serif;transition:all .12s}
 .tab:hover{border-color:var(--brand);color:var(--ink)}
 .tab.active{background:var(--brand);border-color:var(--brand);color:var(--accent-ink);font-weight:700}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr);gap:20px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
 .panel h2{font-size:18px;margin:0 0 8px;color:var(--ink)}.panel h3{font-size:15px;margin:0 0 8px;color:var(--ink)}
 .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
 .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
 .ctrl-label{font-size:12px;color:var(--muted);font-weight:600}
-.btn{cursor:pointer;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);padding:7px 12px;border-radius:8px;font:600 12px/1.25 inherit;transition:border-color .12s,color .12s,background .12s}
+.btn{cursor:pointer;border:1px solid var(--line-strong);background:var(--soft);color:var(--ink);padding:7px 12px;border-radius:8px;font:600 12px/1.25 system-ui,sans-serif;transition:border-color .12s,color .12s,background .12s}
 .btn:hover{border-color:var(--brand);color:var(--brand)}
 .btn.active{background:var(--brand);border-color:var(--brand);color:var(--accent-ink);font-weight:700}
 .btn.challenge{border-color:var(--warn-bd);background:var(--warn-bg);color:var(--warn)}
-.btn.challenge:hover,.btn.challenge.active{background:var(--warn);border-color:var(--warn);color:#111820}
+.btn.challenge:hover,.btn.challenge.active{background:var(--warn);border-color:var(--warn);color:var(--accent-ink)}
 
 .cut-explain{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:11px 14px;font-size:12.5px;color:var(--ink-2);margin:0 0 14px;line-height:1.6}
 .cut-explain b{color:var(--ink)}
@@ -186,7 +180,7 @@ h1{font-size:29px;line-height:1.28;margin:0 0 8px;letter-spacing:-.5px;color:var
 .challenge-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .challenge-head strong{font-size:14px;color:var(--warn)}
 .challenge-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}
-.step-btn{cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line-strong);border-radius:9px;padding:9px 10px;color:var(--ink-2);font:500 12px/1.4 inherit;transition:all .12s}
+.step-btn{cursor:pointer;text-align:left;background:var(--panel);border:1px solid var(--line-strong);border-radius:9px;padding:9px 10px;color:var(--ink-2);font:500 12px/1.4 system-ui,sans-serif;transition:all .12s}
 .step-btn strong{display:block;font:700 12.5px/1.3 var(--mono);color:var(--ink);margin-bottom:2px}
 .step-btn:hover{border-color:var(--warn)}
 .step-btn.active{border-color:var(--brand);background:var(--good-bg);color:var(--ink)}
@@ -209,7 +203,7 @@ input[type=range]{width:100%;accent-color:var(--brand);height:6px;cursor:pointer
 .svg-wrap.interactive{cursor:crosshair;touch-action:manipulation}
 svg{width:100%;height:auto;display:block}
 .km-tip-hint{font:500 11.5px/1.4 var(--mono);color:var(--muted);margin:6px 0 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
-.km-tooltip{position:absolute;top:12px;left:12px;z-index:10;pointer-events:none;min-width:190px;max-width:255px;background:var(--tooltip-bg);border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;box-shadow:0 10px 26px rgba(0,0,0,.28);font-size:12px;color:var(--ink);opacity:0;transition:opacity .1s}
+.km-tooltip{position:absolute;top:12px;left:12px;z-index:10;pointer-events:none;min-width:190px;max-width:min(320px,95%);background:var(--tooltip-bg);border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;box-shadow:0 10px 26px rgba(0,0,0,.28);font-size:12px;color:var(--ink);opacity:0;transition:opacity .1s}
 .km-tooltip.show{opacity:1}
 .km-tt-head{font:700 11.5px/1.3 var(--mono);color:var(--brand);margin-bottom:5px;padding-bottom:4px;border-bottom:1px solid var(--line)}
 .km-tt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;font-size:11.5px}
@@ -248,10 +242,19 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
 .foot details{margin:10px 0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;font-size:13px;color:var(--ink-2)}
 .foot summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .hidden{display:none}
+:focus,#view-lab{scroll-margin-top:80px}
+@media(max-width:600px){
+  .panel{padding:14px}
+  .svg-wrap{padding:6px}
+  .legend-item{display:block}
+  .legend-item .dot{margin-right:5px}
+  .km-tooltip{display:none}
+  .km-tip-hint [aria-live]{font-size:13px;color:var(--ink)}
+}
 .view-tab:focus-visible,.tab:focus-visible,.btn:focus-visible,.step-btn:focus-visible,.card-cta:focus-visible,.cta-primary:focus-visible,.scan-bar:focus-visible,.svg-wrap:focus-visible,.evidence summary:focus-visible,.foot summary:focus-visible,.table-scroll:focus-visible,a:focus-visible,.theme-toggle:focus-visible,input[type=range]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-@media(max-width:920px){.plain-cards,.plain-kpi-strip,.grid{grid-template-columns:1fr}.challenge-steps{grid-template-columns:1fr}}
+@media(max-width:920px){.plain-cards,.plain-kpi-strip,.grid{grid-template-columns:minmax(0,1fr)}.challenge-steps{grid-template-columns:1fr}}
 @media(max-width:860px){.site-header{padding:0 16px}.site-header nav a:not(.pill-link){display:none}}
-@media(max-width:480px){.logo small{display:none}.wrap{padding:20px 14px 48px}h1{font-size:23px}.view-tab{flex:1 1 100%}.view-data-pill{width:100%;justify-content:center}.km-tooltip{max-width:215px;font-size:11px}}
+@media(max-width:480px){.logo small{display:none}.wrap{padding:20px 14px 48px}h1{font-size:23px}.view-tab{flex:1 1 100%}.view-data-pill{width:100%;justify-content:center}}
 </style>
 </head>
 <body>
@@ -272,10 +275,10 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
 <main class="wrap">
   <div class="series-bar" aria-label="醫學科普互動系列識別">
     <span class="series-pill" id="series-badge">醫學科普互動系列 · EP 01</span>
-    <span class="series-meta" id="series-meta">TCGA-KIRC 真實臨床追蹤資料 · N = 524 · 175 起事件</span>
+    <span class="series-meta" id="series-meta">TCGA-KIRC · 讀取追蹤資料中…</span>
   </div>
-  <h1>TCGA-KIRC 存活分析切點與混雜因子敏感度實驗室</h1>
-  <p class="lead">同一份 524 位腎細胞癌真實臨床資料，提供「10 秒零術語白話導覽」與「完整互動實驗」兩種視圖，直接驗證切法選擇、分期干擾與預測準確度。</p>
+  <h1>同一批人，換個年齡分組，差距有多大？</h1>
+  <p class="lead">把年齡「切」在 60 歲，就是分成未滿 60 歲和 60 歲以上兩組。試了很多次才挑最醒目的結果，可能把巧合當成發現。</p>
 
   <!-- Airtable-style View Switcher -->
   <div class="view-bar" role="region" aria-label="資料視圖切換列">
@@ -286,48 +289,42 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
       </button>
       <button class="view-tab" type="button" id="viewbtn-lab" data-view="lab" role="tab" aria-selected="false" aria-controls="view-lab" tabindex="-1">
         <span class="vt-icon" aria-hidden="true">02</span>
-        <span>互動實驗 View<small>完整切點滑桿 · 固定分期開關 · 檢定明細</small></span>
+        <span>互動實驗 View<small>拖動年齡 · 比較病情 · 查看數字</small></span>
       </button>
     </div>
     <span class="view-data-pill"><i aria-hidden="true"></i>同一份 <code>data.json</code> 即時驅動</span>
   </div>
 
   <!-- VIEW 1: Plain-Language Guide View (Strictly Zero Unexplained Statistical Jargon) -->
-  <section id="view-plain" role="tabpanel" aria-labelledby="viewbtn-plain">
+  <section id="view-plain" tabindex="0" role="tabpanel" aria-labelledby="viewbtn-plain">
     <div class="plain-kpi-strip" aria-label="資料概覽">
       <div class="plain-kpi">
         <span>這份資料在看誰？</span>
-        <strong id="plain-n">524 位</strong>
+        <strong id="plain-n">—</strong>
         <em>真實腎細胞癌病患公開追蹤紀錄</em>
       </div>
       <div class="plain-kpi">
         <span>追蹤期間觀測到</span>
-        <strong id="plain-events">175 起</strong>
-        <em>實際發生的死亡事件，其餘持續追蹤</em>
+        <strong id="plain-events">—</strong>
+        <em>死亡紀錄，其餘只知道最後追蹤時仍在世</em>
       </div>
       <div class="plain-kpi">
-        <span>10 秒抓出三個真相</span>
+        <span>三個問題</span>
         <strong>切法 · 分期 · 準度</strong>
-        <em>同一批人，換切法或沒鎖定分期，故事會完全改寫</em>
+        <em>怎麼分組？病情相近嗎？預測更準嗎？</em>
       </div>
     </div>
 
     <div class="plain-cards">
       <article class="plain-card">
-        <span class="plain-tag">重點 01 · 為什麼要把年齡「切兩半」？</span>
-        <h2>改一個年齡門檻，晚期病患的結論就翻盤</h2>
-        <p>年齡原本是連續數字，醫學研究常把它硬「切」成兩組（例如未滿 60 歲 vs. 60 歲以上），是為了訂出好溝通的高低風險門檻。但如果先試完 31 種切法、只挑差距最大的那一種報喜，就會把偶然波動說成重大發現。</p>
-        <div class="mini-compare" id="plain-cut-box">
-          <div class="mini-compare-title">真實數字對照：晚期病患（Stage III–IV，207 位）</div>
-          <div class="mini-bar-row">
-            <div class="mini-bar-head"><span>切在 60 歲（5 年存活）</span><b id="pl-late60">39.2% vs. 41.3%</b></div>
-            <div class="mini-track"><div class="mini-fill" id="pl-late60-bar" style="width:41%;background:var(--cyan)"></div></div>
-          </div>
-          <div class="mini-bar-row">
-            <div class="mini-bar-head"><span>切在 73 歲（5 年存活）</span><b id="pl-late73">44.5% vs. 22.7%</b></div>
-            <div class="mini-track"><div class="mini-fill" id="pl-late73-bar" style="width:76%;background:var(--warn)"></div></div>
-          </div>
-          <span class="mini-note" id="pl-cut-note">看全部 524 位時，31 種切法都看得出差距方向；但真正的「從無差距翻轉成明顯差距」，主要出現在晚期病患（60 歲幾乎打平 → 70–73 歲拉開超過 20 個百分點）。</span>
+        <span class="plain-tag">01 · 怎麼分組？</span>
+        <h2>看晚期病人，切在 73 歲比 60 歲差得多</h2>
+        <p>比較第三、四期病人。左邊是未滿門檻的人，右邊是達到或超過門檻的人。</p>
+        <div class="mini-compare">
+          <div class="mini-compare-title">估計 5 年後仍在世的比例</div>
+          <div class="mini-bar-head">切在 60 歲<b id="pl-late60">—</b></div>
+          <div class="mini-bar-head">切在 73 歲<b id="pl-late73">—</b></div>
+          <span class="mini-note" id="pl-cut-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="late-flip">
           <span>進實驗視圖：親手試「晚期翻轉挑戰」</span><span aria-hidden="true">→</span>
@@ -335,20 +332,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
       </article>
 
       <article class="plain-card">
-        <span class="plain-tag">重點 02 · 為什麼單看一項指標會被誤導？</span>
-        <h2>分級看似差 50%，其實是「病情分期」在背後帶節奏</h2>
-        <p>把全部病患單獨依「細胞惡性分級」分三組，5 年存活率從 77.8% 一路掉到 27.3%，看起來威力驚人。但高分級病患裡有超過八成本來就是晚期；一旦把大家鎖在同一期比較，差距立刻大幅縮水。</p>
-        <div class="mini-compare" id="plain-conf-box">
-          <div class="mini-compare-title">鎖定第一期（Stage I，263 位）5 年存活對照</div>
-          <div class="mini-bar-row">
-            <div class="mini-bar-head"><span>未分期：低分級 vs. 最高分級</span><b id="pl-grade-all">77.8% vs. 27.3%</b></div>
-            <div class="mini-track"><div class="mini-fill" style="width:84%;background:var(--bad)"></div></div>
-          </div>
-          <div class="mini-bar-row">
-            <div class="mini-bar-head"><span>只看第一期：低分級 vs. 中分級</span><b id="pl-grade-s1">81.0% vs. 77.9%</b></div>
-            <div class="mini-track"><div class="mini-fill" style="width:16%;background:var(--brand)"></div></div>
-          </div>
-          <span class="mini-note" id="pl-conf-note">最高分級有 83.1% 是晚期、低分級有 81.3% 是早期；鎖定第一期後，兩大主力組幾乎黏在一起。</span>
+        <span class="plain-tag">02 · 病情相近嗎？</span>
+        <h2>只看第一期，兩組的差距縮小了</h2>
+        <p>「分級」看癌細胞有多異常，「分期」看癌症擴散多遠。兩組晚期病人的比例不同，也可能影響結果。</p>
+        <div class="mini-compare">
+          <div class="mini-compare-title">5 年後仍在世的估計比例 · 低分級與中分級</div>
+          <div class="mini-bar-head">所有人<b id="pl-grade-all">—</b></div>
+          <div class="mini-bar-head">只看第一期<b id="pl-grade-s1">—</b></div>
+          <span class="mini-note" id="pl-conf-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="grade-stage">
           <span>進實驗視圖：打開「固定分期」開關</span><span aria-hidden="true">→</span>
@@ -356,22 +347,12 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
       </article>
 
       <article class="plain-card">
-        <span class="plain-tag">重點 03 · 多加一個指標，預測真的變準嗎？</span>
-        <h2>50 次輪流考試結果：證據不足以宣稱更準</h2>
-        <p>醫師本來就知道病患的「病情分期、年齡、性別」。把這批資料切成小塊、反覆輪流當考題測驗 50 次後，多加進「細胞惡性分級」對 1 年、3 年、5 年的風險判斷，幫助微弱且每次考試都在正負之間晃動。</p>
+        <span class="plain-tag">03 · 預測更準嗎？</span>
+        <h2>多看細胞分級，還看不出預測更準</h2>
+        <p>先用病情分期、年齡和性別預測，再加上細胞分級。每次都用沒參與這次練習的病人資料來考試。</p>
         <div class="mini-compare">
-          <div class="mini-compare-title">多加「細胞分級」後的 50 次實測波動範圍</div>
-          <div class="mini-range" aria-hidden="true">
-            <span class="mini-span"></span>
-            <span class="mini-zero"></span>
-            <span class="mini-dot"></span>
-          </div>
-          <div class="mini-range-labels">
-            <span>反而略差</span>
-            <b style="color:var(--bad)">0（完全沒差）</b>
-            <span>略有進步</span>
-          </div>
-          <span class="mini-note" id="pl-cv-note">1 年、3 年、5 年的 50 次測驗區間全部橫跨「0（沒有改善）」，代表它的資訊大多已被「病情分期」說完，因此誠實報告「無法宣稱變準」。</span>
+          <div class="mini-compare-title">預測 1、3、5 年後是否仍在世</div>
+          <span class="mini-note" id="pl-cv-note"></span>
         </div>
         <button class="card-cta" type="button" data-jump="cp04">
           <span>進實驗視圖：看 50 次實測完整數字</span><span aria-hidden="true">→</span>
@@ -382,7 +363,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
     <div class="plain-bridge">
       <div>
         <h3>想自己拖滑桿、點曲線、查每個時間點剩多少人？</h3>
-        <p>切到「互動實驗 View」，所有曲線、切點掃描與離線驗證明細都由同一份公開資料即時算給你看。</p>
+        <p>切到「互動實驗 View」，可以親手分組、看曲線，也能查先前算好的測驗結果。</p>
       </div>
       <button class="cta-primary" type="button" id="btn-enter-lab">進入互動實驗 View 親手驗證 →</button>
     </div>
@@ -390,9 +371,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
     <div class="series-roadmap" aria-label="醫學科普互動系列架構">
       <span><strong>醫學科普互動系列框架：</strong>統一「白話導覽＋互動實驗」雙視圖與單一公開資料檔設計，後續專題可直接沿用。</span>
       <div class="series-chips">
-        <span class="series-chip now">EP 01 · 存活切點與混雜因子（本頁）</span>
-        <span class="series-chip">EP 02 · 篩檢偽陽性與貝氏直覺（規劃中）</span>
-        <span class="series-chip">EP 03 · 樣本數與效果量迷思（規劃中）</span>
+        <span class="series-chip now">EP 01 · 年齡怎麼分組（本頁）</span>
+        <span class="series-chip">EP 02 · 篩檢陽性就一定生病嗎？（規劃中）</span>
+        <span class="series-chip">EP 03 · 人數多就代表差距大嗎？（規劃中）</span>
       </div>
     </div>
   </section>
@@ -410,15 +391,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
       <div class="grid">
         <div class="panel">
           <h2>拖動年齡切點，看 p 值如何隨切法波動或翻轉</h2>
-          <p class="sub">全世代 31/31 個切點皆 p &lt; 0.05（p 值隨切點劇烈波動）；真正的顯著性翻轉主要出現在<strong>晚期 Stage III–IV</strong>（60 歲不顯著 → 70–73 歲翻轉顯著）。</p>
+          <p class="sub">全世代 31/31 個切點皆 p &lt; 0.05（p 值隨切點劇烈波動）；真正的顯著性翻轉主要出現在<strong>晚期 Stage III–IV</strong>（60 歲不顯著，70–75 歲達顯著）。</p>
           <div class="cut-explain">
             <b>為什麼研究要把連續年齡「切」成兩組？</b> 為了建立直覺的臨床門檻（如 &lt; 60 歲 vs. ≥ 60 歲）與雙組存活曲線；但若把 31 個切點逐一試過、只挑最小 p 值報告（Optimal Cutoff），就會放大偶然雜訊。
           </div>
           <div class="controls" id="stage-filter">
             <span class="ctrl-label">篩選病患分期：</span>
-            <button class="btn active" type="button" data-stage="ALL" aria-pressed="true">全世代（524 人）</button>
-            <button class="btn" type="button" data-stage="EARLY" aria-pressed="false">早期 Stage I–II（317 人）</button>
-            <button class="btn" type="button" data-stage="LATE" aria-pressed="false">晚期 Stage III–IV（207 人）</button>
+            <button class="btn active" type="button" data-stage="ALL" aria-pressed="true">全世代</button>
+            <button class="btn" type="button" data-stage="EARLY" aria-pressed="false">早期 Stage I–II</button>
+            <button class="btn" type="button" data-stage="LATE" aria-pressed="false">晚期 Stage III–IV</button>
             <button class="btn challenge" type="button" id="btn-late-flip" aria-pressed="false">🎯 晚期翻轉引導挑戰</button>
           </div>
 
@@ -431,18 +412,18 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
             <div class="challenge-steps" id="flip-steps">
               <button class="step-btn active" type="button" data-flip-cut="60" aria-pressed="true">
                 <strong>步驟 1 · 60 歲切點</strong>
-                <span id="step-desc-60">標準中位數：p = 0.431（不顯著）</span>
+                <span></span>
               </button>
               <button class="step-btn" type="button" data-flip-cut="70" aria-pressed="false">
                 <strong>步驟 2 · 70 歲切點</strong>
-                <span id="step-desc-70">跨過門檻：p = 0.013（翻轉顯著）</span>
+                <span></span>
               </button>
               <button class="step-btn" type="button" data-flip-cut="73" aria-pressed="false">
                 <strong>步驟 3 · 73 歲切點</strong>
-                <span id="step-desc-73">挑到最小 p：p = 0.002（強烈顯著）</span>
+                <span></span>
               </button>
             </div>
-            <p class="challenge-status" id="flip-status">目前在步驟 1（60 歲）：兩組 5 年存活幾乎打平，若依標準中位數切點，會得出「晚期年齡分組未達顯著」的結論。</p>
+            <p class="challenge-status" id="flip-status" role="status"></p>
             <div class="challenge-actions">
               <button class="btn active" type="button" id="btn-flip-next">下一步：切到 70 歲看翻轉 →</button>
               <span style="font-size:12px;color:var(--muted)">也可直接拖動下方滑桿觀察 31 個切點變化</span>
@@ -456,14 +437,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
             </div>
             <input id="cut-slider" type="range" min="45" max="75" value="60" step="1" aria-label="年齡切點">
             <div class="controls" style="margin:12px 0 0">
-              <button class="btn" type="button" id="btn-median">標準中位數（60 歲）</button>
+              <button class="btn" type="button" id="btn-reset-cut">起始參考（60 歲）</button>
               <button class="btn" type="button" id="btn-bestp">刻意挑出最小 p 值（P-hacking）</button>
-              <button class="btn" type="button" id="btn-worstp">挑出最不顯著切點</button>
+              <button class="btn" type="button" id="btn-worstp">找最大 p 值</button>
             </div>
           </div>
-          <div class="svg-wrap interactive" id="km-phack" tabindex="0" aria-label="切點分組 Kaplan-Meier 存活曲線，滑鼠移入、觸控點擊或按左右鍵可檢視各年份存活率與剩餘追蹤人數"></div>
+          <div class="svg-wrap interactive" role="group" id="km-phack" tabindex="0" aria-label="切點分組 Kaplan-Meier 存活曲線，滑鼠移入、觸控點擊或按左右鍵可檢視各年份存活率與剩餘追蹤人數"></div>
           <div class="km-tip-hint">
-            <span>互動提示：滑鼠移入、點擊曲線或按 ← / → 鍵，查看對應年份的存活率與剩餘追蹤人數（at-risk n）。</span>
+            <span>移入或點按查看，← → 每次移動 1 天，Shift 加方向鍵移動 1 年，Home／End 到兩端，Esc 清除。人數按當天開始時計算，存活率含當天死亡。</span>
             <span id="km-phack-readout" aria-live="polite"></span>
           </div>
           <div class="legend" id="legend-phack"></div>
@@ -488,7 +469,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
             </div>
             <div class="scan-strip" id="scan-strip" role="group" aria-label="31 個年齡切點的 p 值掃描"></div>
             <div class="callout" id="phack-callout">
-              <strong>精準判讀：</strong> 全世代 31/31 切點皆 p &lt; 0.05，但 p 值隨切點橫跨數百倍；切換至<strong>晚期 Stage III–IV</strong> 後，只有 70–75 歲（6/31）會翻轉為 p &lt; 0.05。正規研究應預先指定切點或將連續年齡直接納入多變量模型。
+              <strong>精準判讀：</strong> 全世代 31/31 切點皆 p &lt; 0.05，但不同切點的 p 值仍有差距；切換至<strong>晚期 Stage III–IV</strong> 後，只有 70–75 歲（6/31）會翻轉為 p &lt; 0.05。正規研究應預先指定切點或將連續年齡直接納入多變量模型。
             </div>
           </div>
         </div>
@@ -500,7 +481,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
       <div class="grid">
         <div class="panel">
           <h2>真實病患群組存活曲線比較</h2>
-          <p class="sub">選擇不同臨床分組，比較各組 Kaplan-Meier 存活曲線與 1 年／3 年／5 年存活率；切到「病理分級」可開啟「固定分期」開關觀察混雜因子效應。</p>
+          <p class="sub">選擇不同臨床分組，比較各組 Kaplan-Meier 存活曲線及 1 年、5 年存活率；切到「病理分級」可開啟「固定分期」開關觀察混雜因子效應。</p>
           <div class="controls" id="vs-controls">
             <button class="btn active" type="button" data-group="stage" aria-pressed="true">腫瘤分期（Stage I–IV）</button>
             <button class="btn" type="button" data-group="grade" aria-pressed="false">病理分級（Grade G1–2 / G3 / G4）</button>
@@ -509,19 +490,15 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
 
           <div class="subfilter-bar hidden" id="grade-stage-filter" role="region" aria-label="病理分級固定分期開關">
             <div class="controls">
-              <span class="ctrl-label">固定分期開關（控制 Stage 混雜因子）：</span>
-              <button class="btn active" type="button" data-gstage="ALL" aria-pressed="true">全分期（524 人）</button>
-              <button class="btn" type="button" data-gstage="STAGE_I" aria-pressed="false">只看 Stage I（263 人）</button>
-              <button class="btn" type="button" data-gstage="STAGE_III" aria-pressed="false">只看 Stage III（124 人）</button>
-              <button class="btn" type="button" data-gstage="LATE" aria-pressed="false">只看晚期 Stage III–IV（207 人）</button>
-              <button class="btn" type="button" data-gstage="STAGE_IV" aria-pressed="false">只看 Stage IV（83 人）</button>
+              <span class="ctrl-label">分期範圍（選單一期別可固定分期）：</span>
+              <span id="grade-options" style="display:contents"></span>
             </div>
-            <p class="subfilter-hint" id="grade-stage-hint">全分期下 G1–2 到 G4 拉開超過 50 個百分點；點「只看 Stage I」或「只看 Stage IV」，觀察曲線如何黏在一起或差距縮小。</p>
+            <p class="subfilter-hint" id="grade-stage-hint" aria-live="polite"></p>
           </div>
 
-          <div class="svg-wrap interactive" id="km-vs" tabindex="0" aria-label="群組對照 Kaplan-Meier 存活曲線，滑鼠移入、觸控點擊或按左右鍵可檢視各年份存活率與剩餘追蹤人數"></div>
+          <div class="svg-wrap interactive" role="group" id="km-vs" tabindex="0" aria-label="群組對照 Kaplan-Meier 存活曲線，滑鼠移入、觸控點擊或按左右鍵可檢視各年份存活率與剩餘追蹤人數"></div>
           <div class="km-tip-hint">
-            <span>互動提示：滑鼠移入、點擊曲線或按 ← / → 鍵，查看該追蹤時間點的各組存活率與剩餘人數。</span>
+            <span>移入或點按查看，← → 每次移動 1 天，Shift 加方向鍵移動 1 年，Home／End 到兩端，Esc 清除。人數按當天開始時計算，存活率含當天死亡。</span>
             <span id="km-vs-readout" aria-live="polite"></span>
           </div>
           <div class="legend" id="legend-vs"></div>
@@ -530,16 +507,16 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
           <h2>5 年存活率百分條（Savant 風格）</h2>
           <p class="sub" id="vs-summary">—</p>
           <div id="savant-bars"></div>
-          <div class="callout" id="vs-note"></div>
+          <div class="callout" id="vs-note" aria-live="polite"></div>
         </div>
       </div>
     </section>
 
     <!-- TAB 3: CP04 v2 Honest Validation -->
-    <section id="tab-cp04" class="hidden" role="tabpanel" aria-labelledby="tabbtn-cp04">
+    <section id="tab-cp04" tabindex="0" class="hidden" role="tabpanel" aria-labelledby="tabbtn-cp04">
       <div class="panel">
         <h2>單變量很顯著，為什麼「加入模型」卻沒有明確改善？</h2>
-        <p class="sub">在分頁 02 固定分期後你已經看到，病理分級（Grade）的大部分訊號與腫瘤分期（Stage）高度重疊。真正的臨床問題是：<strong>在已經校正 Stage、Age、Sex 之後，多加 Grade 能不能讓 1／3／5 年風險預測真的變準？</strong></p>
+        <p class="sub">在分頁 02 固定分期後你已經看到，病理分級（Grade）的組間差距會隨腫瘤分期（Stage）而變。真正的臨床問題是：<strong>在已經校正 Stage、Age、Sex 之後，多加 Grade 能不能讓 1／3／5 年風險預測真的變準？</strong></p>
         <div class="grid" style="margin-top:16px">
           <div>
             <h3>ΔAUC 95% 信賴區間（M1 加 Grade 減去 M0 基準）</h3>
@@ -550,7 +527,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
             <div class="grade-card warn">
               <span class="grade-badge">CP04 v2 誠實結論 · 10×5-Fold CV + 訓練折 IPCW</span>
               <strong>未見明確增量改善（區間皆含 0）</strong>
-              <p>1 年、3 年、5 年的 ΔAUC 與 ΔBrier 95% 信賴區間全部跨過 0。這說明 Grade 單獨看雖然顯著，但大部分預後資訊已被 Stage（分期）吸收。</p>
+              <p>1 年、3 年、5 年的 ΔAUC 與 ΔBrier 95% 信賴區間全部跨過 0。目前無法確認加入 Grade 能改善預測，也不能據此認定 Grade 沒有作用。</p>
             </div>
             <div class="callout">
               <strong>為什麼這項陰性結果值得完整保留？</strong> 很多分析只秀出好看的單變量 p 值；嚴謹驗證會在校正混雜因子與交叉驗證後，如實報告區間跨過 0 的保守結論，不把過度配適包裝成突破。
@@ -600,8 +577,9 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 8px;b
   </section>
 
   <footer class="foot">
-    資料來源：公開 TCGA-KIRC 臨床世代（TCGA-CDR 2018，n = 524，事件數 = 175，去識別化，輸入檔案 SHA-256：<code id="sha-label">—</code>）。CP04 v2 結果由 Python（<code>scikit-survival 0.28</code>）與 R（<code>survival::cox.zph</code>）離線交叉驗證產出。本頁面為純靜態 HTML＋預計算資料，僅供統計方法教學與作品展示，<strong>非臨床醫療診斷工具</strong>。
-    <details><summary>拖動切點會重新訓練模型嗎？</summary><p>不會。頁面用公開資料展示分組差異，交叉驗證結果來自離線計算。</p></details>
+    資料來源為公開的 TCGA-KIRC 腎細胞癌追蹤紀錄（TCGA-CDR 2018）。僅供教學，<strong>非臨床診斷工具</strong>。
+    <div>原始輸入檔識別碼（SHA-256） <code id="sha-label">—</code></div>
+    <details><summary>改變分組會重新訓練預測模型嗎？</summary><p>不會。分組比較會即時更新，預測測驗的結果已事先算好。</p></details>
     <a href="/projects/nera.html">NERA 覆盤</a> · <a href="/projects/">作品索引</a> · 更新 <time datetime="2026-12-18">2026-12-18</time>
   </footer>
 </main>
@@ -611,7 +589,6 @@ const SERIES_META = Object.freeze({
   series: '醫學科普互動系列',
   episode: 'EP 01',
   dataset: 'TCGA-KIRC',
-  maxYears: 10,
   maxDay: 3650,
 });
 const COLORS = ['var(--brand)', 'var(--cyan)', 'var(--warn)', 'var(--bad)'];
@@ -645,9 +622,15 @@ function kmCurve(rows) {
 }
 
 function survAt(pts, day) {
+  if (day > pts.at(-1).t) return null;
   let s = 1;
   for (const p of pts) { if (p.t <= day) s = p.s; else break; }
   return s;
+}
+
+function survivalText(km, day) {
+  const value = survAt(km.pts, day);
+  return value === null ? '超出追蹤期' : (value * 100).toFixed(1) + '%';
 }
 
 function atRiskAt(times, day) {
@@ -703,7 +686,7 @@ function verdict(d) {
 /* --- Interactive KM SVG Renderer + Hover / Click / Keyboard Tooltip --- */
 const kmState = {};
 function renderKmSvg(targetId, legendId, series) {
-  const W = 620, H = 310, pad = { l: 48, r: 18, t: 16, b: 36 };
+  const W = 620, H = 310, pad = { l: 54, r: 18, t: 16, b: 36 };
   const maxDay = SERIES_META.maxDay;
   const x = d => pad.l + (Math.min(Math.max(d, 0), maxDay) / maxDay) * (W - pad.l - pad.r);
   const y = s => pad.t + (1 - s) * (H - pad.t - pad.b);
@@ -712,12 +695,12 @@ function renderKmSvg(targetId, legendId, series) {
   for (const pct of [0, 0.25, 0.5, 0.75, 1]) {
     const yy = y(pct).toFixed(1);
     grid += `<line x1="${pad.l}" y1="${yy}" x2="${W - pad.r}" y2="${yy}" stroke="var(--grid)" stroke-width="1"/>`;
-    grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${Math.round(pct * 100)}%</text>`;
+    grid += `<text x="${pad.l - 8}" y="${Number(yy) + 4}" text-anchor="end" font-size="15" fill="var(--muted)">${Math.round(pct * 100)}%</text>`;
   }
   for (const yr of [0, 1, 3, 5, 8, 10]) {
     const xx = x(yr * 365).toFixed(1);
     grid += `<line x1="${xx}" y1="${pad.t}" x2="${xx}" y2="${H - pad.b}" stroke="${yr === 5 ? 'var(--grid-5yr)' : 'var(--grid)'}" stroke-dasharray="${yr === 5 ? '4 4' : ''}" stroke-width="1"/>`;
-    grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">${yr}年</text>`;
+    grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="15" fill="var(--muted)">${yr}年</text>`;
   }
 
   let paths = '';
@@ -736,14 +719,15 @@ function renderKmSvg(targetId, legendId, series) {
   });
 
   const wrap = document.getElementById(targetId);
-  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kaplan-Meier 存活曲線">${grid}${paths}<line class="km-cursor" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0"/>${dots}</svg><div class="km-tooltip" role="status" aria-hidden="true"></div>`;
+  wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Kaplan-Meier 存活曲線">${grid}${paths}<line class="km-cursor" x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--ink-2)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0"/>${dots}</svg><div class="km-tooltip" aria-hidden="true"></div>`;
 
   document.getElementById(legendId).innerHTML = series.map((s, idx) => {
     const smallBadge = s.km.n < 15 ? `<span class="small-n-badge">小樣本</span>` : '';
-    return `<span class="legend-item"><i class="dot" style="background:${COLORS[idx % COLORS.length]}"></i><b>${s.label}</b>（n=${s.km.n}，事件 ${s.km.events}，5年存活 ${(survAt(s.km.pts, 1825) * 100).toFixed(1)}%）${smallBadge}</span>`;
+    return `<span class="legend-item"><i class="dot" style="background:${COLORS[idx % COLORS.length]}"></i><b>${s.label}</b>（n=${s.km.n}，事件 ${s.km.events}，5年存活 ${survivalText(s.km, 1825)}）${smallBadge}</span>`;
   }).join('');
 
   kmState[targetId] = { W, H, pad, maxDay, series, activeDay: null, x, y };
+  document.getElementById(targetId + '-readout').textContent = '';
   bindKmInteraction(targetId);
 }
 
@@ -767,8 +751,9 @@ function updateKmTooltip(targetId, day) {
   }
 
   const clamped = Math.max(0, Math.min(st.maxDay, Math.round(day)));
+  if (clamped === st.activeDay) return;
   st.activeDay = clamped;
-  const yrs = (clamped / 365).toFixed(1);
+  const yrs = (clamped / 365).toFixed(2);
   const cx = st.x(clamped);
 
   if (cursor) {
@@ -777,37 +762,36 @@ function updateKmTooltip(targetId, day) {
     cursor.setAttribute('opacity', '0.9');
   }
 
+  const summary = [];
   const rowsHtml = st.series.map((s, idx) => {
     const sv = survAt(s.km.pts, clamped);
     const ar = atRiskAt(s.km.times, clamped);
     const dot = svg?.querySelector(`.km-dot[data-idx="${idx}"]`);
-    if (dot) {
+    if (sv !== null) {
       dot.setAttribute('cx', cx.toFixed(1));
       dot.setAttribute('cy', st.y(sv).toFixed(1));
-      dot.setAttribute('opacity', '1');
     }
-    return `<div class="km-tt-row"><span class="km-tt-lbl"><i class="dot" style="background:${COLORS[idx % COLORS.length]}"></i>${s.label}</span><span class="km-tt-val">${(sv * 100).toFixed(1)}% · 剩 ${ar} 人</span></div>`;
+    dot.setAttribute('opacity', sv === null ? '0' : '1');
+    const value = `${sv === null ? '超出追蹤期' : (sv * 100).toFixed(1) + '%'} · 日初 ${ar} 人`;
+    summary.push(`${s.label} ${value}`);
+    return `<div class="km-tt-row"><span class="km-tt-lbl"><i class="dot" style="background:${COLORS[idx]}"></i>${s.label}</span><span class="km-tt-val">${value}</span></div>`;
   }).join('');
 
-  tip.innerHTML = `<div class="km-tt-head">追蹤第 ${yrs} 年（第 ${clamped} 天）</div>${rowsHtml}`;
+  const time = `第 ${clamped} 天（${yrs} 年）`;
+  readout.textContent = time + '：' + summary.join('｜');
+  tip.innerHTML = `<div class="km-tt-head">${time}</div>${rowsHtml}`;
   tip.classList.add('show');
-  tip.setAttribute('aria-hidden', 'false');
+  if (!tip.offsetWidth) return;
 
-  // Keep tooltip strictly inside .svg-wrap bounds on desktop and 390px mobile
+  // Small screens use the live readout below the chart.
   const wrapRect = wrap.getBoundingClientRect();
   const svgRect = svg.getBoundingClientRect();
   const relX = (cx / st.W) * svgRect.width + (svgRect.left - wrapRect.left);
-  const tipW = tip.offsetWidth || 210;
+  const tipW = tip.offsetWidth;
   let left = relX + 12;
   if (left + tipW > wrapRect.width - 8) left = relX - tipW - 12;
   left = Math.max(8, Math.min(left, wrapRect.width - tipW - 8));
   tip.style.left = left.toFixed(0) + 'px';
-  tip.style.top = '12px';
-
-  if (readout) {
-    const summary = st.series.map(s => `${s.label} ${(survAt(s.km.pts, clamped) * 100).toFixed(1)}%（剩 ${atRiskAt(s.km.times, clamped)} 人）`).join('｜');
-    readout.textContent = `第 ${yrs} 年：${summary}`;
-  }
 }
 
 function bindKmInteraction(targetId) {
@@ -834,10 +818,11 @@ function bindKmInteraction(targetId) {
   wrap.addEventListener('pointerleave', e => {
     if (e.pointerType === 'mouse') updateKmTooltip(targetId, null);
   });
+  wrap.addEventListener('blur', () => updateKmTooltip(targetId, null));
   wrap.addEventListener('keydown', e => {
     const st = kmState[targetId];
     if (!st) return;
-    const step = 182.5; // 0.5 year
+    const step = e.shiftKey ? 365 : 1;
     const cur = st.activeDay === null ? 1825 : st.activeDay;
     if (e.key === 'ArrowRight') { e.preventDefault(); updateKmTooltip(targetId, Math.min(st.maxDay, cur + step)); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); updateKmTooltip(targetId, Math.max(0, cur - step)); }
@@ -849,19 +834,20 @@ function bindKmInteraction(targetId) {
 
 /* --- Application State & View / Tab Controllers --- */
 let DATA = null;
-let activeView = 'plain';
 let stageMode = 'ALL';
 let vsMode = 'stage';
 let gradeStageMode = 'ALL';
 let flipChallengeOpen = false;
 
-function filteredRows() {
+const isLate = r => r[4] === 'III' || r[4] === 'IV';
+function filteredRows(mode = stageMode) {
   if (!DATA) return [];
-  if (stageMode === 'EARLY') return DATA.rows.filter(r => r[4] === 'I' || r[4] === 'II');
-  if (stageMode === 'LATE') return DATA.rows.filter(r => r[4] === 'III' || r[4] === 'IV');
+  if (mode === 'EARLY') return DATA.rows.filter(r => r[4] === 'I' || r[4] === 'II');
+  if (mode === 'LATE') return DATA.rows.filter(isLate);
   return DATA.rows;
 }
 
+const scansByStage = new Map();
 function scanAllCutpoints(rows) {
   const res = [];
   for (let c = 45; c <= 75; c++) {
@@ -873,49 +859,39 @@ function scanAllCutpoints(rows) {
 }
 
 /* --- Render Plain View (100% live from data.json, zero statistical jargon) --- */
+function showPair(id, a, b) {
+  document.getElementById(id).textContent = [a, b].map(g => survivalText(kmCurve(g), 1825)).join(' 與 ');
+}
+
 function renderPlainView() {
   const rows = DATA.rows;
   const events = rows.reduce((acc, r) => acc + r[1], 0);
   document.getElementById('plain-n').textContent = `${rows.length} 位`;
   document.getElementById('plain-events').textContent = `${events} 起`;
-  document.getElementById('series-meta').textContent = `${SERIES_META.dataset} 真實臨床追蹤資料 · N = ${rows.length} · ${events} 起事件`;
+  document.getElementById('series-badge').textContent = `${SERIES_META.series} · ${SERIES_META.episode}`;
+  document.getElementById('series-meta').textContent = `${SERIES_META.dataset} · 腎細胞癌追蹤資料`;
 
-  const late = rows.filter(r => r[4] === 'III' || r[4] === 'IV');
-  const s5Cut = (subset, cut) => {
-    const lo = kmCurve(subset.filter(r => r[2] < cut));
-    const hi = kmCurve(subset.filter(r => r[2] >= cut));
-    return [survAt(lo.pts, 1825) * 100, survAt(hi.pts, 1825) * 100];
-  };
-  const [l60a, l60b] = s5Cut(late, 60);
-  const [l73a, l73b] = s5Cut(late, 73);
-  const gap73 = Math.abs(l73a - l73b);
-  document.getElementById('pl-late60').textContent = `${l60a.toFixed(1)}% vs. ${l60b.toFixed(1)}%`;
-  document.getElementById('pl-late73').textContent = `${l73a.toFixed(1)}% vs. ${l73b.toFixed(1)}%`;
-  document.getElementById('pl-late60-bar').style.width = `${Math.max(8, Math.round(Math.abs(l60a - l60b) * 3))}%`;
-  document.getElementById('pl-late73-bar').style.width = `${Math.min(100, Math.round(gap73 * 3.5))}%`;
-  document.getElementById('pl-cut-note').textContent = `看全部 ${rows.length} 位時，31 種切法都看得出差距方向；但真正的「從幾乎打平翻轉成明顯差距」，主要出現在晚期病患（${late.length} 位：60 歲幾乎打平 → 70–73 歲差距拉開達 ${gap73.toFixed(1)} 個百分點）。`;
+  const late = rows.filter(isLate);
+  for (const cut of [60, 73]) {
+    showPair('pl-late' + cut, late.filter(r => r[2] < cut), late.filter(r => r[2] >= cut));
+  }
+  document.getElementById('pl-cut-note').textContent = `同樣是這 ${late.length} 人，只換了分組方式。這不能證明過了 73 歲，風險就突然升高。`;
 
-  const g12All = kmCurve(rows.filter(r => r[5] === 'G1' || r[5] === 'G2'));
-  const g4All = kmCurve(rows.filter(r => r[5] === 'G4'));
-  const s1 = rows.filter(r => r[4] === 'I');
-  const g12S1 = kmCurve(s1.filter(r => r[5] === 'G1' || r[5] === 'G2'));
-  const g3S1 = kmCurve(s1.filter(r => r[5] === 'G3'));
-  const g4LatePct = (rows.filter(r => r[5] === 'G4' && (r[4] === 'III' || r[4] === 'IV')).length / g4All.n * 100).toFixed(1);
-  const g12EarlyPct = (rows.filter(r => (r[5] === 'G1' || r[5] === 'G2') && (r[4] === 'I' || r[4] === 'II')).length / g12All.n * 100).toFixed(1);
-
-  document.getElementById('pl-grade-all').textContent = `${(survAt(g12All.pts, 1825) * 100).toFixed(1)}% vs. ${(survAt(g4All.pts, 1825) * 100).toFixed(1)}%`;
-  document.getElementById('pl-grade-s1').textContent = `${(survAt(g12S1.pts, 1825) * 100).toFixed(1)}% vs. ${(survAt(g3S1.pts, 1825) * 100).toFixed(1)}%`;
-  document.getElementById('pl-conf-note').textContent = `最高分級裡有 ${g4LatePct}% 本來就是晚期、低分級裡有 ${g12EarlyPct}% 本來就是早期；鎖定第一期（${s1.length} 位）後，兩大主力組 5 年存活幾乎黏在一起。`;
+  const [low, mid] = gradeGroups(rows);
+  showPair('pl-grade-all', low, mid);
+  showPair('pl-grade-s1', low.filter(r => r[4] === 'I'), mid.filter(r => r[4] === 'I'));
+  const lateShare = group => (100 * group.filter(isLate).length / group.length).toFixed(1);
+  document.getElementById('pl-conf-note').textContent = `低分級裡有 ${lateShare(low)}% 是晚期，中分級裡有 ${lateShare(mid)}% 是晚期。`;
 
   const folds = DATA.cv_diff['1825'].n_folds_used;
   const allCrossZero = TIMES.every(([k]) => includesZero(DATA.cv_diff[k].dAUC_CI_NB) && includesZero(DATA.cv_diff[k].dBrier_CI_NB));
   document.getElementById('pl-cv-note').textContent = allCrossZero
-    ? `1 年、3 年、5 年的 ${folds} 次輪流測驗區間全部橫跨「0（沒有改善）」，代表它的資訊大多已被「病情分期」說完，因此誠實報告「無法宣稱變準」。`
-    : `已完成 ${folds} 次輪流測驗，請切進互動實驗檢視各時間點區間細節。`;
+    ? `輪流考了 ${folds} 次。三個時間點的結果都可能只是巧合，還無法確定加上分級有幫助。`
+    : `已輪流考了 ${folds} 次，請到互動實驗查看各年結果。`;
 }
 
 /* --- Render Tab 01: Cutpoint P-Hacking + Late Flip Challenge --- */
-function updateFlipChallengeUi(cut) {
+function updateFlipChallengeUi(cut, lo, hi, p) {
   const box = document.getElementById('flip-challenge');
   const trigger = document.getElementById('btn-late-flip');
   box.classList.toggle('hidden', !flipChallengeOpen);
@@ -923,43 +899,28 @@ function updateFlipChallengeUi(cut) {
   trigger.setAttribute('aria-pressed', String(flipChallengeOpen));
   if (!flipChallengeOpen || !DATA) return;
 
-  const late = DATA.rows.filter(r => r[4] === 'III' || r[4] === 'IV');
-  const calc = c => {
-    const lo = late.filter(r => r[2] < c), hi = late.filter(r => r[2] >= c);
-    const lr = logRank2(lo, hi);
-    return { p: lr.p, sLo: survAt(kmCurve(lo).pts, 1825) * 100, sHi: survAt(kmCurve(hi).pts, 1825) * 100, nLo: lo.length, nHi: hi.length };
-  };
-  const r60 = calc(60), r70 = calc(70), r73 = calc(73);
-  document.getElementById('step-desc-60').textContent = `標準中位數：${fmtPEq(r60.p)}（不顯著）`;
-  document.getElementById('step-desc-70').textContent = `開始翻轉：${fmtPEq(r70.p)}（達顯著）`;
-  document.getElementById('step-desc-73').textContent = `最低 p 值：${fmtPEq(r73.p)}（翻轉顯著）`;
-
+  const scans = scansByStage.get('LATE');
   document.querySelectorAll('#flip-steps .step-btn').forEach(b => {
-    const on = Number(b.dataset.flipCut) === cut;
+    const age = Number(b.dataset.flipCut);
+    const step = scans.find(s => s.c === age);
+    b.querySelector('span').textContent = fmtPEq(step.p) + (step.p < 0.05 ? '（達顯著）' : '（未達顯著）');
+    const on = age === cut;
     b.classList.toggle('active', on);
     b.setAttribute('aria-pressed', String(on));
   });
 
   const nextBtn = document.getElementById('btn-flip-next');
   const status = document.getElementById('flip-status');
-  if (cut === 60) {
-    status.textContent = `步驟 1（60 歲，${r60.nLo} vs. ${r60.nHi} 人）：5 年存活 ${r60.sLo.toFixed(1)}% vs. ${r60.sHi.toFixed(1)}%，${fmtPEq(r60.p)}（未達 0.05）。依標準中位數切點，晚期年齡分組看不出顯著差異。`;
-    nextBtn.textContent = '下一步：切到 70 歲看翻轉 →';
-    nextBtn.dataset.nextCut = '70';
-  } else if (cut === 70) {
-    status.textContent = `步驟 2（70 歲，${r70.nLo} vs. ${r70.nHi} 人）：5 年存活拉開為 ${r70.sLo.toFixed(1)}% vs. ${r70.sHi.toFixed(1)}%，${fmtPEq(r70.p)}，正式跨過 0.05 門檻開始翻轉！`;
-    nextBtn.textContent = '下一步：切到 73 歲看最小 p 值 →';
-    nextBtn.dataset.nextCut = '73';
-  } else if (cut === 73) {
-    status.textContent = `步驟 3（73 歲，${r73.nLo} vs. ${r73.nHi} 人）：5 年存活差距達 ${(r73.sLo - r73.sHi).toFixed(1)} 個百分點（${r73.sLo.toFixed(1)}% vs. ${r73.sHi.toFixed(1)}%），${fmtPEq(r73.p)}——這正是 31 個切點裡挑出的最小 p 值！`;
-    nextBtn.textContent = '重頭再看：切回 60 歲對照 ↺';
-    nextBtn.dataset.nextCut = '60';
-  } else {
-    const cur = calc(cut);
-    status.textContent = `自訂探索（${cut} 歲，${cur.nLo} vs. ${cur.nHi} 人）：${fmtPEq(cur.p)}（${cur.p < 0.05 ? '達 p < 0.05 顯著' : '未達 0.05'}）。晚期 31 個切點中僅 70–75 歲（6 個）達顯著。`;
-    nextBtn.textContent = '跳回步驟 1（60 歲）→';
-    nextBtn.dataset.nextCut = '60';
-  }
+  const steps = [60, 70, 73];
+  const index = steps.indexOf(cut);
+  const next = steps[index + 1] ?? steps[0];
+  const label = index < 0 ? '自訂探索' : `步驟 ${index + 1}`;
+  const explanation = cut === 73
+    ? '這是 31 次嘗試中的最小 p 值，未校正多次比較。'
+    : p < 0.05 ? '未校正的 p 值低於 0.05。' : '未達顯著，不能據此認定兩組相同。';
+  status.textContent = `${label}（${cut} 歲，${lo.n} vs. ${hi.n} 人）：5 年存活 ${survivalText(lo, 1825)} vs. ${survivalText(hi, 1825)}，${fmtPEq(p)}。${explanation}`;
+  nextBtn.textContent = next === 60 ? '回到 60 歲對照 ↺' : `下一步：切到 ${next} 歲 →`;
+  nextBtn.dataset.nextCut = String(next);
 }
 
 function renderPhack() {
@@ -971,13 +932,14 @@ function renderPhack() {
 
   const lo = rows.filter(r => r[2] < cut), hi = rows.filter(r => r[2] >= cut);
   const kmLo = kmCurve(lo), kmHi = kmCurve(hi);
-  const lr = logRank2(lo, hi);
+  const scans = scansByStage.get(stageMode);
+  const selected = scans.find(s => s.c === cut);
+  const lr = selected.valid ? selected : logRank2(lo, hi);
   renderKmSvg('km-phack', 'legend-phack', [
     { label: `< ${cut} 歲`, km: kmLo },
     { label: `≥ ${cut} 歲`, km: kmHi },
   ]);
 
-  const scans = scanAllCutpoints(rows);
   const validScans = scans.filter(s => s.valid);
   const sigCount = validScans.filter(s => s.p < 0.05).length;
   const best = validScans.reduce((a, b) => b.p < a.p ? b : a, validScans[0]);
@@ -990,9 +952,9 @@ function renderPhack() {
   `;
 
   const card = document.getElementById('risk-card');
-  const isPicked = cut === best.c && cut !== 60;
+  const isPicked = cut === best.c;
   card.className = 'grade-card ' + (isPicked ? 'bad' : lr.p < 0.05 ? 'warn' : 'good');
-  document.getElementById('risk-badge').textContent = isPicked ? 'D 級 · P-Hacking 過度配適風險' : lr.p < 0.05 ? 'B 級 · 單變量顯著（仍受切點與分期影響）' : 'S 級 · 保守判讀（未見單變量顯著）';
+  document.getElementById('risk-badge').textContent = isPicked ? '多次嘗試 · 留意挑選偏誤' : lr.p < 0.05 ? '單變量顯著（未校正多次比較）' : '未見單變量顯著';
   document.getElementById('risk-title').textContent = isPicked ? `切點 ${cut} 歲是 31 次嘗試裡挑出的最低 p 值（${fmtPEq(lr.p)}）` : lr.p < 0.05 ? `${fmtPEq(lr.p)}，但仍受切點與分期影響` : `${fmtPEq(lr.p)}（未達 0.05）`;
   const scopeNote = stageMode === 'ALL'
     ? `全世代 ${validScans.length} 個有效切點全數（${sigCount}/${validScans.length}）為 p < 0.05，p 值隨切點劇烈波動；真正的顯著性翻轉主要出現在「晚期 Stage III–IV」。`
@@ -1003,20 +965,29 @@ function renderPhack() {
   strip.innerHTML = scans.map(s => {
     const score = s.valid ? Math.min(100, Math.round(-Math.log10(Math.max(s.p, 1e-6)) * 18)) : 8;
     const bg = !s.valid ? 'var(--line)' : s.c === cut ? 'var(--brand)' : s.p < 0.05 ? 'var(--cyan)' : 'var(--line-strong)';
-    const desc = s.valid ? `${fmtPEq(s.p)}${s.p < 0.05 ? '（< 0.05）' : ''}` : '任一組少於 15 人，未計算';
+    const desc = s.valid ? fmtPEq(s.p) : '任一組少於 15 人，未計算';
     return `<button type="button" class="scan-bar" data-cut="${s.c}" title="${s.c} 歲：${desc}" aria-label="切點 ${s.c} 歲，${desc}" aria-pressed="${s.c === cut}" style="height:${Math.max(16, score)}%;background:${bg}"></button>`;
   }).join('');
 
-  updateFlipChallengeUi(cut);
+  updateFlipChallengeUi(cut, kmLo, kmHi, lr.p);
 }
 
 /* --- Render Tab 02: VS Mode + Grade Fixed-Stage Confounding Toggle --- */
-function gradeStageSubset(rows) {
-  if (gradeStageMode === 'STAGE_I') return { rows: rows.filter(r => r[4] === 'I'), label: '只看 Stage I' };
-  if (gradeStageMode === 'STAGE_III') return { rows: rows.filter(r => r[4] === 'III'), label: '只看 Stage III' };
-  if (gradeStageMode === 'STAGE_IV') return { rows: rows.filter(r => r[4] === 'IV'), label: '只看 Stage IV' };
-  if (gradeStageMode === 'LATE') return { rows: rows.filter(r => r[4] === 'III' || r[4] === 'IV'), label: '只看晚期 Stage III–IV' };
-  return { rows, label: '全分期' };
+function gradeGroups(rows) {
+  return [rows.filter(r => r[5] === 'G1' || r[5] === 'G2'),
+          rows.filter(r => r[5] === 'G3'), rows.filter(r => r[5] === 'G4')];
+}
+
+const gradeScopes = new Map();
+function initGradeScopes(rows) {
+  gradeScopes.set('ALL', { rows, label: '全分期' });
+  for (const stage of ['I', 'II', 'III', 'IV']) {
+    gradeScopes.set('STAGE_' + stage, { rows: rows.filter(r => r[4] === stage), label: '只看 Stage ' + stage });
+  }
+  gradeScopes.set('LATE', { rows: rows.filter(isLate), label: '晚期 Stage III–IV' });
+  document.getElementById('grade-options').innerHTML = [...gradeScopes].map(([key, scope]) =>
+    `<button class="btn${key === gradeStageMode ? ' active' : ''}" type="button" data-gstage="${key}" aria-pressed="${key === gradeStageMode}">${scope.label}（${scope.rows.length} 人）</button>`
+  ).join('');
 }
 
 function renderVs() {
@@ -1027,15 +998,13 @@ function renderVs() {
   if (vsMode === 'stage') {
     groups = ['I', 'II', 'III', 'IV'].map(st => ({ label: `Stage ${st}`, rows: allRows.filter(r => r[4] === st) }));
     const s5 = st => (survAt(kmCurve(allRows.filter(r => r[4] === st)).pts, 1825) * 100).toFixed(1);
-    note = `腫瘤分期（Stage）是腎細胞癌最強的已知臨床預後因子：Stage I 五年存活率 ${s5('I')}%，Stage IV 降到 ${s5('IV')}%。評估任何新指標時都必須先校正 Stage。`;
+    note = `在這份資料中，Stage I 五年存活率 ${s5('I')}%，Stage IV 降到 ${s5('IV')}%。評估任何新指標時都必須先校正 Stage。`;
   } else if (vsMode === 'grade') {
-    const sub = gradeStageSubset(allRows);
+    const sub = gradeScopes.get(gradeStageMode);
     const rows = sub.rows;
     const events = rows.reduce((a, r) => a + r[1], 0);
     scopeText = `${sub.label}（n = ${rows.length}，事件 ${events}）`;
-    const g12 = rows.filter(r => r[5] === 'G1' || r[5] === 'G2');
-    const g3 = rows.filter(r => r[5] === 'G3');
-    const g4 = rows.filter(r => r[5] === 'G4');
+    const [g12, g3, g4] = gradeGroups(rows);
     groups = [
       { label: 'G1–G2（低分級）', rows: g12 },
       { label: 'G3（中分級）', rows: g3 },
@@ -1044,18 +1013,12 @@ function renderVs() {
     const p12_3 = logRank2(g12, g3).p;
     const p3_4 = logRank2(g3, g4).p;
     const p12_4 = logRank2(g12, g4).p;
-    if (gradeStageMode === 'ALL') {
-      note = `未固定分期時，G1–G2 與 G4 的 5 年存活差超過 50 個百分點（G1–G2 vs. G3 ${fmtPEq(p12_3)}；G1–G2 vs. G4 ${fmtPEq(p12_4)}）。但因 G4 有 83.1% 屬晚期、G1–G2 有 81.3% 屬早期，請點擊上方「固定分期開關」驗證混雜因子效應！`;
-    } else if (gradeStageMode === 'STAGE_I') {
-      note = `固定在 Stage I（n = ${rows.length}）後，G1–G2（n=${g12.length}）與 G3（n=${g3.length}）兩條主力曲線幾乎黏在一起（Log-Rank ${fmtPEq(p12_3)}，無顯著差異）！G4 僅 ${g4.length} 人（事件 ${g4.reduce((a,r)=>a+r[1],0)}，小樣本，與 G1–G2 ${fmtPEq(p12_4)}）。`;
-    } else if (gradeStageMode === 'STAGE_III') {
-      note = `固定在 Stage III（n = ${rows.length}，三組樣本皆 ≥ 25 人）後，G1–G2（n=${g12.length}）與 G3（n=${g3.length}）差距縮小至未達顯著（${fmtPEq(p12_3)}）；僅 G4（n=${g4.length}）仍偏低（vs. G3 ${fmtPEq(p3_4)}）。`;
-    } else if (gradeStageMode === 'STAGE_IV') {
-      note = `固定在 Stage IV（n = ${rows.length}）後，兩大主力組 G3（n=${g3.length}）與 G4（n=${g4.length}）的曲線幾乎重疊黏在一起（Log-Rank ${fmtPEq(p3_4)}）！G1–G2 僅 ${g12.length} 人（小樣本）。`;
-    } else {
-      note = `在晚期 Stage III–IV（n = ${rows.length}）中三組差距仍存在（G1–G2 vs. G3 ${fmtPEq(p12_3)}；G3 vs. G4 ${fmtPEq(p3_4)}），因為這裡仍混著 Stage III 與 Stage IV；再切到「只看 Stage I」或「只看 Stage IV」更能看到鎖定單一分期後的收斂！`;
-    }
-    document.getElementById('grade-stage-hint').textContent = `目前篩選：${scopeText}。下方圖例與百分條均如實標註各組樣本數 n 與事件數（n < 15 標註小樣本）。`;
+    note = `雙組 Log-Rank（未校正多重比較）：G1–G2 vs. G3 ${fmtPEq(p12_3)}；G1–G2 vs. G4 ${fmtPEq(p12_4)}；G3 vs. G4 ${fmtPEq(p3_4)}。`;
+    note += ['ALL', 'LATE'].includes(gradeStageMode)
+      ? '這裡混合了不同分期。選擇單一分期，比較同一對分級的差距如何改變。'
+      : '未達顯著不代表兩組相同。';
+    if (groups.some(g => g.rows.length < 15)) note += ' 有組別少於 15 人，估計可能不穩定。';
+    document.getElementById('grade-stage-hint').textContent = scopeText;
   } else {
     groups = [
       { label: '男性（M）', rows: allRows.filter(r => r[3] === 'M') },
@@ -1069,10 +1032,10 @@ function renderVs() {
   renderKmSvg('km-vs', 'legend-vs', series);
   document.getElementById('vs-summary').textContent = `比較 ${series.length} 組真實 TCGA-KIRC 病患（${scopeText}）`;
   document.getElementById('savant-bars').innerHTML = series.map((s, idx) => {
-    const s5 = survAt(s.km.pts, 1825) * 100;
-    const s1 = survAt(s.km.pts, 365) * 100;
+    const s5 = survivalText(s.km, 1825);
+    const s1 = survivalText(s.km, 365);
     const smallBadge = s.km.n < 15 ? `<span class="small-n-badge">小樣本</span>` : '';
-    return `<div class="savant-row"><div class="savant-head"><b>${s.label}（n=${s.km.n}，事件 ${s.km.events}）${smallBadge}</b><span>1年 ${s1.toFixed(1)}% · <b>5年 ${s5.toFixed(1)}%</b></span></div><div class="savant-track"><div class="savant-fill" style="width:${s5.toFixed(1)}%;background:${COLORS[idx % COLORS.length]}"></div></div></div>`;
+    return `<div class="savant-row"><div class="savant-head"><b>${s.label}（n=${s.km.n}，事件 ${s.km.events}）${smallBadge}</b><span>1年 ${s1} · <b>5年 ${s5}</b></span></div><div class="savant-track"><div class="savant-fill" style="width:${s5.endsWith('%') ? s5 : '0%'};background:${COLORS[idx % COLORS.length]}"></div></div></div>`;
   }).join('');
   document.getElementById('vs-note').textContent = note;
 }
@@ -1122,7 +1085,6 @@ function renderEvidence() {
 
 /* --- Navigation Helpers --- */
 function selectView(viewKey, focus) {
-  activeView = viewKey;
   document.querySelectorAll('.view-tab').forEach(b => {
     const on = b.dataset.view === viewKey;
     b.classList.toggle('active', on);
@@ -1183,14 +1145,27 @@ fetch('./data.json').then(r => {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }).then(json => {
+  if (json.rows.length !== json.cohort.n524 || json.rows.reduce((n, r) => n + r[1], 0) !== json.cohort.events524) {
+    throw new Error('追蹤紀錄與摘要不符');
+  }
   DATA = json;
-  document.getElementById('sha-label').textContent = json.input_sha256.slice(0, 16) + '…';
+  document.getElementById('sha-label').textContent = json.input_sha256;
+  for (const button of document.querySelectorAll('[data-stage]')) {
+    const rows = filteredRows(button.dataset.stage);
+    scansByStage.set(button.dataset.stage, scanAllCutpoints(rows));
+    button.textContent += `（${rows.length} 人）`;
+  }
+  initGradeScopes(DATA.rows);
   renderPlainView();
   renderPhack();
   renderVs();
   renderCp04();
   renderEvidence();
 }).catch(err => {
+  DATA = null;
+  const message = document.getElementById('series-meta');
+  message.setAttribute('role', 'alert');
+  message.textContent = '無法載入追蹤資料，請重新整理頁面。';
   const card = document.getElementById('risk-card');
   card.className = 'grade-card bad';
   document.getElementById('risk-badge').textContent = '資料載入失敗';
@@ -1209,7 +1184,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#btn-enter-lab')) {
     selectView('lab', false);
     selectTab('phack', false);
-    document.getElementById('view-lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('.tab[aria-selected="true"]').focus();
     return;
   }
 
@@ -1230,7 +1205,7 @@ document.addEventListener('click', e => {
     } else if (dest === 'cp04') {
       selectTab('cp04', false);
     }
-    document.getElementById('view-lab').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelector('.tab[aria-selected="true"]').focus();
     return;
   }
 
@@ -1256,6 +1231,7 @@ document.addEventListener('click', e => {
   }
 
   if (e.target.closest('#btn-exit-challenge')) {
+    document.getElementById('btn-late-flip').focus();
     flipChallengeOpen = false;
     stageMode = 'ALL';
     pressOnly('#stage-filter .btn[data-stage]', document.querySelector('#stage-filter .btn[data-stage="ALL"]'));
@@ -1302,20 +1278,13 @@ document.addEventListener('click', e => {
     return;
   }
 
-  if (e.target.id === 'btn-median') { document.getElementById('cut-slider').value = 60; renderPhack(); return; }
-  if (e.target.id === 'btn-bestp') {
-    const valid = scanAllCutpoints(filteredRows()).filter(s => s.valid);
-    const best = valid.reduce((a, b) => b.p < a.p ? b : a, valid[0]);
-    document.getElementById('cut-slider').value = best.c;
+  if (e.target.id === 'btn-reset-cut') { document.getElementById('cut-slider').value = 60; renderPhack(); return; }
+  if (e.target.id === 'btn-bestp' || e.target.id === 'btn-worstp') {
+    const lowest = e.target.id === 'btn-bestp';
+    const valid = scansByStage.get(stageMode).filter(s => s.valid);
+    const pick = valid.reduce((a, b) => (lowest ? b.p < a.p : b.p > a.p) ? b : a);
+    document.getElementById('cut-slider').value = pick.c;
     renderPhack();
-    return;
-  }
-  if (e.target.id === 'btn-worstp') {
-    const valid = scanAllCutpoints(filteredRows()).filter(s => s.valid);
-    const worst = valid.reduce((a, b) => b.p > a.p ? b : a, valid[0]);
-    document.getElementById('cut-slider').value = worst.c;
-    renderPhack();
-    return;
   }
 });
 
