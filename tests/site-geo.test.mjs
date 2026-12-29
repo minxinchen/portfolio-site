@@ -18,11 +18,17 @@ const xml = read('public/sitemap.xml').trim();
 const entries = [...xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>\s*<\/url>/g)];
 const lastmodByUrl = new Map(entries.map(([, url, modified]) => [url, modified]));
 const allowed = new Set([
-  'minxinchen', 'minxinchen/portfolio-site/actions', 'minxinchen/document-compression-lab',
-  'minxinchen/context-recall-lab', 'minxinchen/wiki-change-impact', 'minxinchen/ai-workstation-handoff',
-  'minxinchen/seo-aio-b2b-case-study', 'minxinchen/kohler-plant-chat-demo', 'inikulin/parse5',
-  'mozilla/readability', 'samclarke/robots-parser', 'GoogleChrome/lighthouse',
-].map(path => 'https://github.com/' + path));
+  ...[
+    'minxinchen', 'minxinchen/portfolio-site/actions', 'minxinchen/document-compression-lab',
+    'minxinchen/context-recall-lab', 'minxinchen/wiki-change-impact', 'minxinchen/ai-workstation-handoff',
+    'minxinchen/seo-aio-b2b-case-study', 'minxinchen/kohler-plant-chat-demo', 'inikulin/parse5',
+    'mozilla/readability', 'samclarke/robots-parser', 'GoogleChrome/lighthouse',
+    'gelenmedya/rustyfiles', 'KnifeLemon/Filee', 'KnifeLemon/Filee#command-line',
+    'koala73/worldmonitor', 'Koimsurai/Arke', 'Koimsurai/Arke#features', 'Ray-lea/Argus',
+  ].map(path => 'https://github.com/' + path),
+  'https://rustyfiles.com/',
+  'https://www.worldmonitor.app/',
+]);
 const forbidden = /IRB|\birb\b|文獻回顧\s*20\s*篇|20\s*篇文獻|utm_(source|medium|campaign)=/;
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value;
 const walk = node => [node, ...(node.childNodes ?? []).flatMap(walk)];
@@ -37,7 +43,7 @@ function date(value) {
 }
 
 test('crawler rules and Markdown directory cover the public site', () => {
-  assert.equal(paths.length, 20);
+  assert.equal(paths.length, 24);
   assert.doesNotMatch(robotsTxt + llmsTxt, forbidden);
   assert.ok(robotsTxt.split('\n').includes('Sitemap: ' + origin + '/sitemap.xml'));
   const rules = parseRobotsTxt(robotsTxt, '/');
@@ -134,7 +140,7 @@ function checkGraph(nodes, path, meta, modified) {
     assert.equal(list['@id'], url + '#items');
     assert.equal(page.mainEntity['@id'], list['@id']);
     const items = list.itemListElement;
-    assert.equal(items.length, path.startsWith('journal') ? 9 : 7);
+    assert.equal(items.length, path.startsWith('journal') ? 13 : 7);
     items.forEach((item, i) => assert.ok(item.position === i + 1 && item.name && urls.includes(item.url)));
   }
   if (article) {

@@ -45,14 +45,14 @@
       "title": "Nio Chen",
       "section": "Core Pages",
       "summary": "從首頁進入互動工具、案例與技術筆記。",
-      "lastmod": "2026-12-18"
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/journal/",
       "title": "技術文章",
       "section": "Core Pages",
-      "summary": "依主題或關鍵字查找九篇實測與工作流筆記。",
-      "lastmod": "2026-12-18"
+      "summary": "依主題或關鍵字查找十三篇實測與工作流筆記。",
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/projects/",
@@ -158,6 +158,34 @@
       "section": "Technical Field Notes",
       "summary": "區分訂閱網址、舊轉址與應收錄的正式頁面。",
       "lastmod": "2026-12-18"
+    },
+    {
+      "path": "/journal/local-search-lab-ai-decision-system.html",
+      "title": "本機搜尋實驗室 01：AI 決策系統構想",
+      "section": "Technical Field Notes",
+      "summary": "構想用一句提問整合訂單、郵件與工程圖並標出衝突證據，虛構案例、尚未實作。",
+      "lastmod": "2026-12-29"
+    },
+    {
+      "path": "/journal/local-search-lab-cross-system-data-cards.html",
+      "title": "本機搜尋實驗室 02：跨系統資料卡與批號核對",
+      "section": "Technical Field Notes",
+      "summary": "以資料卡標註原件位置、權限、批號關聯與缺口，由倉管與品保核對交付圖版。",
+      "lastmod": "2026-12-29"
+    },
+    {
+      "path": "/journal/local-search-lab-dynamic-workbench-ui.html",
+      "title": "本機搜尋實驗室 03：問題驅動的動態工作介面",
+      "section": "Technical Field Notes",
+      "summary": "借鏡 WorldMonitor 切換圖層思路，明示日期依據與篩選條件避免漏看跨月客訴。",
+      "lastmod": "2026-12-29"
+    },
+    {
+      "path": "/journal/local-search-lab-open-source-evaluation.html",
+      "title": "本機搜尋實驗室 04：五個開源專案研究與交接測試",
+      "section": "Technical Field Notes",
+      "summary": "以交接能否回查原件評估 RustyFiles、Arke、Filee、WorldMonitor 與 Argus。",
+      "lastmod": "2026-12-29"
     },
     {
       "path": "/journal/session-continuity.html",

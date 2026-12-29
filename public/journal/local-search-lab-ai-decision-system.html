@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <meta name="description" content="本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，每項判斷都能回查原件並標出衝突證據，由人做最終決定；目前為虛構案例與未實作設計筆記。">
+  <title>我想打造一個能自動整合各種資訊的 AI 決策系統 · Nio</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="我想打造一個能自動整合各種資訊的 AI 決策系統 · Nio">
+  <meta property="og:description" content="本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，每項判斷都能回查原件並標出衝突證據，由人做最終決定；目前為虛構案例與未實作設計筆記。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "我想打造一個能自動整合各種資訊的 AI 決策系統",
+      "description": "本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，每項判斷都能回查原件並標出衝突證據，由人做最終決定；目前為虛構案例與未實作設計筆記。",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author",
+        "url": "https://portfolio-site-1b8.pages.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "image": "https://portfolio-site-1b8.pages.dev/assets/og-card.png",
+      "about": {
+        "@type": "Thing",
+        "name": "我想打造一個能自動整合各種資訊的 AI 決策系統"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "本機搜尋實驗室"
+      },
+      "datePublished": "2026-12-29",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "我想打造一個能自動整合各種資訊的 AI 決策系統",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "訂單金額下降代表客戶買得更少嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "未必。先按品項拆開數量、單價與產品組合，再向採購確認需求。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "客訴能證明訂單金額下降的原因嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不能只憑時間接近下結論，還要核對品項、批次與客戶的採購決策。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-29"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>.article-head h1{text-wrap:balance}.article-head h1 .title-keep{white-space:nowrap}.article-prose .tiny-link{display:inline;white-space:normal;overflow-wrap:anywhere;max-width:100%}.article-prose .tiny-link::after{content:none}.series-pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px}.series-pager a{max-width:100%}.wb-concept{margin:24px 0;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}.wb-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:12px 18px;background:var(--surface-alt);border-bottom:1px solid var(--line);border-radius:calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0}.wb-title{font-family:var(--mono);font-size:13px;color:var(--ink)}.wb-scope{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:999px;padding:2px 10px}.wb-prompt{padding:16px 18px;border-bottom:1px solid var(--line);background:var(--bg)}.article-prose .wb-zone-label{margin:0 0 8px;font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:0.06em;color:var(--mute)}.article-prose .wb-quote{margin:0;padding:10px 14px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;color:var(--ink);font-size:15.5px;line-height:1.7}.article-prose .wb-quote p{margin:0}.wb-workspace{padding:16px 18px}.article-prose .wb-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.article-prose .wb-card{min-width:0;padding:14px 15px;border:1px solid var(--line);border-top:3px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--bg)}.article-prose .wb-card--known{border-top-color:var(--accent)}.article-prose .wb-card--check{border-top-color:var(--earth)}.article-prose .wb-card--conflict{border-top-color:var(--danger)}.article-prose .wb-card--gap{border-top-color:var(--mute);border-top-style:dashed}.article-prose .wb-card h3{margin:0 0 8px;font-size:15.5px;line-height:1.45;color:var(--ink);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}.wb-status{font-family:var(--mono);font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface-alt);color:var(--ink-2)}.wb-status--known{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-border)}.wb-status--check{color:var(--earth);background:var(--earth-soft);border-color:var(--earth)}.wb-status--conflict{color:var(--danger);background:var(--surface);border-color:var(--danger)}.wb-status--gap{color:var(--ink-2);background:var(--surface-alt);border-color:var(--line-strong);border-style:dashed}.article-prose .wb-card p{margin:0;font-size:14.5px;line-height:1.72;color:var(--ink-2);overflow-wrap:anywhere}.wb-verdict{padding:14px 18px;border-top:1px solid var(--line);background:var(--surface-alt);border-radius:0 0 calc(var(--radius) - 1px) calc(var(--radius) - 1px)}.article-prose .wb-verdict p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink)}@media (max-width:740px){.article-prose .wb-grid{grid-template-columns:1fr}.wb-bar{flex-direction:column;align-items:flex-start}.wb-prompt,.wb-workspace,.wb-verdict{padding:14px}}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container head-inner">
+      <a class="logo" href="../index.html" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+      <nav class="site-nav" id="main-nav" aria-label="主選單">
+        <a href="../index.html">首頁</a>
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html" aria-current="page">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a class="nav-contact" href="../about.html#contact">聯絡</a>
+      </nav>
+      <div class="head-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+          <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+          <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="reading">
+        <header class="article-head">
+          <a class="back-link" href="index.html">← 返回技術文章</a>
+          <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // 本機搜尋實驗室</p>
+          <h1><span class="title-keep">我想打造一個</span><wbr><span class="title-keep">能自動整合</span><wbr><span class="title-keep">各種資訊的</span> <span class="title-keep">AI 決策系統</span></h1>
+          <p class="lead">本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，每項判斷都能回查原件並標出衝突證據，由人做最終決定；目前為虛構案例與未實作設計筆記。</p>
+          <div class="article-info">
+            <span>本站刊登 <time datetime="2026-12-29">2026-12-29</time> · 更新 <time datetime="2026-12-29">2026-12-29</time></span>
+            <span>Nio Chen</span>
+            <span>分類：AI 工作流</span>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <p>我想試試看，能不能只問一句話，就讓訂單、郵件、工程圖和會議錄音出現在同一個工作畫面。每一項判斷都能點回原件，資料有矛盾時，畫面也能指出來。</p>
+
+          <p>我把這個構想叫作本機搜尋實驗室（LSL）。我想交給 AI 的工作是找資料、整理時間順序、標出互相衝突的證據。最後該怎麼向客戶開口，由人決定。</p>
+
+          <h2>如果現在就能打開它</h2>
+
+          <figure class="wb-concept" aria-labelledby="wb-concept-title">
+            <figcaption class="wb-bar" id="wb-concept-title">
+              <span class="wb-title"><strong>工作台概念示意｜虛構資料，尚未實作</strong></span>
+              <span class="wb-scope">甲公司 · 第三季</span>
+            </figcaption>
+            <div class="wb-prompt" role="region" aria-labelledby="wb-prompt-label">
+              <p class="wb-zone-label" id="wb-prompt-label">使用者提問</p>
+              <blockquote class="wb-quote">
+                <p>「下週要去甲公司。幫我查第三季訂單金額為什麼下降，跟那封尺寸客訴有關嗎？」</p>
+              </blockquote>
+            </div>
+            <div class="wb-workspace" role="region" aria-labelledby="wb-clues-label">
+              <p class="wb-zone-label" id="wb-clues-label">畫面上可以追查的線索</p>
+              <ol class="wb-grid">
+                <li class="wb-card wb-card--known">
+                  <h3 id="wb-card-1"><span class="wb-card-name">訂單明細</span><span class="sr-only">｜</span><span class="wb-status wb-status--known">已知</span></h3>
+                  <p>金額較第二季低。展開各品項的數量與單價。</p>
+                </li>
+                <li class="wb-card wb-card--check">
+                  <h3 id="wb-card-2"><span class="wb-card-name">客戶來信</span><span class="sr-only">｜</span><span class="wb-status wb-status--check">待核對</span></h3>
+                  <p>10 月 2 日收到 P100 尺寸客訴。打開附件看批號。</p>
+                </li>
+                <li class="wb-card wb-card--conflict">
+                  <h3 id="wb-card-3"><span class="wb-card-name">工程圖</span><span class="sr-only">｜</span><span class="wb-status wb-status--conflict">有衝突</span></h3>
+                  <p>型號相同，標題欄卻寫乙公司。從甲公司拜訪資料中排除。</p>
+                </li>
+                <li class="wb-card wb-card--gap">
+                  <h3 id="wb-card-4"><span class="wb-card-name">下一步</span><span class="sr-only">｜</span><span class="wb-status wb-status--gap">缺資料</span></h3>
+                  <p>查出貨批次與適用圖版。向採購確認需求變化。</p>
+                </li>
+              </ol>
+            </div>
+            <div class="wb-verdict" role="region" aria-labelledby="wb-verdict-label">
+              <p><strong id="wb-verdict-label">目前能回答到哪裡？</strong> 訂單金額下降屬實。客訴與降幅是否有關，現有資料還無法判斷。</p>
+            </div>
+          </figure>
+
+          <h2>如果只給我一段摘要，我可能會帶錯圖出門</h2>
+
+          <p>想像週五下午，主管催著要檢討報告。「下週去拜訪，要我帶品保還是業務主管？」</p>
+
+          <p>業務從企業資源規劃系統（ERP）拉出訂單，翻過客戶關係管理系統（CRM）裡的拜訪紀錄。客服轉來客訴信，工程師也寄了一張改過尺寸的圖。三個部門給的資料，似乎正好能填滿報告上的「原因」和「改善措施」。</p>
+
+          <p>但把圖面放大，右下角寫的是乙公司。</p>
+
+          <p>這一行，決定了那張圖能不能帶出門。另一個藏在報表裡的問題也值得追問。假如客戶從整組零件改買替換件，即使採購數量沒少，訂單金額也可能下降。</p>
+
+          <p>所以我希望工作台讓人看見兩件事。這張圖為什麼被找出來？還差什麼證據，才能把它用在這份報告裡？</p>
+
+          <h2>先從一張能打開的圖開始</h2>
+
+          <p>我的設計順序是先取得有權限的資料，保留原件並建立可搜尋的文字與預覽，再用客戶編號、訂單和批號核對關係。當我用語音追問「把那張圖放大」，系統要能回到剛才那份文件，連版本都不能換。</p>
+
+          <p>有個小練習現在就能做。依<a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">開源檔案管理器（RustyFiles）</a>的<a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">官方預覽說明</a>，選取一份測試圖面 P100-RevB.pdf，按空白鍵。Windows 版使用 DirectLook，macOS 版使用系統快速查看（Quick Look）。</p>
+
+          <p>先不看檔名，讀標題欄的客戶、圖號和版次，再對照出貨單。工具能幫你打開圖。要證明客戶收到哪一版，還得往下查。</p>
+
+          <h2>四點前，我會這樣交報告</h2>
+
+          <blockquote>
+            <p>甲公司第三季訂單金額較第二季下降。十月收到 P100 尺寸客訴，尚未確認與訂單變化有關。業務先拆解各品項的數量與單價，品保另查客訴批次與交付圖版。</p>
+          </blockquote>
+
+          <p>我會請業務主管一起去談採購計畫，今天就把客訴交給品保追蹤。若客戶希望同場確認改善進度，再請品保帶上核對過的紀錄。</p>
+
+          <p>這就是我想先驗證的能力。當大家都急著填上原因，這套系統能不能讓我在送出前，看見那張不該帶出門的圖？</p>
+
+          <p class="muted"><em>設計筆記 01。來源、介面與技術仍在評估。案例為虛構，工具操作依官方資料整理，未上機實測。</em></p>
+
+          <section aria-labelledby="sources-heading">
+            <h2 id="sources-heading">參考來源與操作文件</h2>
+            <ul>
+              <li><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">開源檔案管理器（RustyFiles）GitHub 專案</a></li>
+              <li><a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">RustyFiles 官方預覽說明（DirectLook / Quick Look）</a></li>
+            </ul>
+          </section>
+
+          <nav class="note-box" aria-labelledby="series-nav-heading">
+            <h2 id="series-nav-heading" style="margin-top:0">系列延伸閱讀（本機搜尋實驗室）</h2>
+            <ol>
+              <li><span aria-current="page"><strong>本篇：我想打造一個能自動整合各種資訊的 AI 決策系統</strong></span></li>
+              <li><a href="local-search-lab-cross-system-data-cards.html">如何讓 AI 看懂散落在不同系統、不同格式的資料？</a></li>
+              <li><a href="local-search-lab-dynamic-workbench-ui.html">如果工作介面能隨著你的問題即時生成？從 WorldMonitor 得到的靈感</a></li>
+              <li><a href="local-search-lab-open-source-evaluation.html">打造個人 AI 決策系統之前，我研究了這五個開源專案</a></li>
+            </ol>
+            <div class="series-pager">
+              <a class="tiny-link" href="local-search-lab-cross-system-data-cards.html">下一篇：如何讓 AI 看懂散落在不同系統、不同格式的資料？</a>
+            </div>
+          </nav>
+
+          <hr class="soft-rule" style="margin:36px 0 22px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <a class="tiny-link" href="index.html">返回技術文章列表</a>
+          </div>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">常見問題</h2>
+            <details><summary>訂單金額下降代表客戶買得更少嗎？</summary><p>未必。先按品項拆開數量、單價與產品組合，再向採購確認需求。</p></details>
+            <details><summary>客訴能證明訂單金額下降的原因嗎？</summary><p>不能只憑時間接近下結論，還要核對品項、批次與客戶的採購決策。</p></details>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../index.html"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+        <p>© 2026 Nio Chen · Built with static HTML &amp; Cloudflare Pages</p>
+      </div>
+      <div class="footer-links">
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a href="https://github.com/minxinchen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../assets/site.js"></script>
+</body>
+</html>

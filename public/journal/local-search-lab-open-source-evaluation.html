@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
+  <meta name="description" content="以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。">
+  <title>打造個人 AI 決策系統之前，我研究了這五個開源專案 · Nio</title>
+  <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html">
+  <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html">
+  <meta property="article:published_time" content="2026-12-29">
+  <meta property="article:modified_time" content="2026-12-29">
+  <meta name="author" content="Nio Chen">
+  <meta property="og:title" content="打造個人 AI 決策系統之前，我研究了這五個開源專案 · Nio">
+  <meta property="og:description" content="以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "打造個人 AI 決策系統之前，我研究了這五個開源專案",
+      "description": "以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。",
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-29",
+      "author": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author",
+        "url": "https://portfolio-site-1b8.pages.dev/about.html"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Nio Chen",
+        "@id": "https://portfolio-site-1b8.pages.dev/#author"
+      },
+      "image": "https://portfolio-site-1b8.pages.dev/assets/og-card.png",
+      "about": {
+        "@type": "Thing",
+        "name": "打造個人 AI 決策系統之前，我研究了這五個開源專案"
+      },
+      "isPartOf": {
+        "@type": "CreativeWorkSeries",
+        "name": "本機搜尋實驗室"
+      },
+      "datePublished": "2026-12-29",
+      "url": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html",
+      "mainEntityOfPage": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首頁",
+          "item": "https://portfolio-site-1b8.pages.dev/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "技術文章",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "打造個人 AI 決策系統之前，我研究了這五個開源專案",
+          "item": "https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "交接筆記至少要留下什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "留下結論、原件位置、版本、核對依據、待查事項和負責窗口。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "接手人打不開原件怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "若因格式打不開，可先保留原件並轉出檢視副本核對；若是權限不足，先請有權限的窗口協助確認，並標示尚未核實。"
+          }
+        }
+      ],
+      "inLanguage": "zh-Hant",
+      "dateModified": "2026-12-29"
+    }
+  ]
+}
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>.article-head h1{text-wrap:balance}.article-head h1 .title-keep{white-space:nowrap}.article-prose .tiny-link{display:inline;white-space:normal;overflow-wrap:anywhere;max-width:100%}.article-prose .tiny-link::after{content:none}.series-pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:12px}.series-pager a{max-width:100%}</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container head-inner">
+      <a class="logo" href="../index.html" aria-label="Nio 首頁"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+      <nav class="site-nav" id="main-nav" aria-label="主選單">
+        <a href="../index.html">首頁</a>
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html" aria-current="page">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a class="nav-contact" href="../about.html#contact">聯絡</a>
+      </nav>
+      <div class="head-tools">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="切換深色或淺色模式">
+          <span class="mode-dark"><span aria-hidden="true">☾</span><span>深色</span></span>
+          <span class="mode-light"><span aria-hidden="true">☀</span><span>淺色</span></span>
+        </button>
+        <button class="menu-toggle" type="button" data-menu aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="reading">
+        <header class="article-head">
+          <a class="back-link" href="index.html">← 返回技術文章</a>
+          <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // 本機搜尋實驗室</p>
+          <h1><span class="title-keep">打造個人</span> <span class="title-keep">AI 決策系統之前，</span><wbr><span class="title-keep">我研究了</span><wbr><span class="title-keep">這五個開源專案</span></h1>
+          <p class="lead">以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。</p>
+          <div class="article-info">
+            <span>本站刊登 <time datetime="2026-12-29">2026-12-29</time> · 更新 <time datetime="2026-12-29">2026-12-29</time></span>
+            <span>Nio Chen</span>
+            <span>分類：AI 工作流</span>
+          </div>
+        </header>
+
+        <article class="article-prose">
+          <p>如果明天換人接手，他能從我的結論一路查回原件嗎？</p>
+
+          <p>我用這個問題挑了五個開源專案。想快速找文件，我會看 RustyFiles 和 Arke。遇到同事打不開的格式，會試 Filee。想讓同一件事的不同資料一起出現在畫面上，我會研究 WorldMonitor。至於監控資源的 Argus，我決定先放一旁。</p>
+
+          <h2>用一份沒有附件的交接筆記做測試</h2>
+
+          <p>想像甲公司的採購半小時後要開會，原本負責的同事今天休假。你只拿到一份筆記。</p>
+
+          <blockquote>
+            <p>甲公司，P100，批次 L082。九月二十八日出貨，十月二日收到尺寸客訴。交付圖版待品保確認。</p>
+          </blockquote>
+
+          <p>在 Windows 測試資料夾裡，把這段虛構內容存為 handoff.md。依<a href="https://github.com/Koimsurai/Arke#features" target="_blank" rel="noopener noreferrer">檔案管理器（Arke）的功能說明</a>，選取檔案按空白鍵，用快速預覽（Quick Look）讀取筆記。</p>
+
+          <p>現在請接手的同事找出貨單。只給他這份筆記，即使一秒就能讀完，也沒辦法確認那批貨究竟交給了誰。</p>
+
+          <p>這個缺口，剛好說明我為什麼要把工具分開看。</p>
+
+          <h2>五個專案，各試一件事</h2>
+
+          <div class="data-table">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">開源專案</th>
+                  <th scope="col">我會怎麼評估</th>
+                  <th scope="col">需要另外解決的問題</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">RustyFiles</a></td>
+                  <td>將兩份同型號的測試圖面放在一起，依<a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">預覽說明</a>按空白鍵，比對客戶欄。</td>
+                  <td>如何知道哪張圖適用於該批出貨？</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">Arke</a></td>
+                  <td>延續上面的筆記練習，大量檔案處理期間再切換預覽，觀察前台能否繼續操作。</td>
+                  <td>背景工作失敗時，如何告知使用者哪些資料還沒處理？</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">Filee</a></td>
+                  <td>安裝命令列工具後，在測試目錄執行 <code>filee convert photo.heic --to jpg</code>，比對標籤照片。</td>
+                  <td>如何保留原件與轉檔副本的對應關係？</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">WorldMonitor</a></td>
+                  <td>在<a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">公開儀表板</a>固定地區、切換圖層，觀察哪些資訊跟著改變。</td>
+                  <td>換到企業資料，如何固定客戶或批次並保留不同日期？</td>
+                </tr>
+                <tr>
+                  <td><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Argus</a></td>
+                  <td>若有 Windows 測試環境，可在轉檔前後查看程序的處理器與記憶體用量。</td>
+                  <td>我的目標是 Mac。先用內建工具量出瓶頸，再決定要不要另外做監控。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>我還得自己設計哪一段？</h2>
+
+          <p>我會把整個系統拆成五份工作。先依權限取得資料，再解析檔案並保留原件。第三步整理關聯，讓每個批號和版次都指向可查的紀錄。接著由 AI 把提問轉成查詢條件，最後交給畫面呈現結果和缺口。</p>
+
+          <p>我最想先動手測第三步。只要一張錯誤的圖被當成交付證明，前面搜尋得多快，後面畫面做得多漂亮，都救不了那封寄出去的信。</p>
+
+          <p>我的第一個測試會刻意抽掉甲公司的工單，只留下乙公司的同型號圖面。接手的人能不能指出「這張圖屬於乙公司，我還缺甲公司的工單」，並知道該向誰索取？</p>
+
+          <p>這個問題答得出來，我才會往下試語音和動態介面。</p>
+
+          <p class="muted"><em>設計筆記 04。以上是依官方文件設計的評估方法。尚未執行工具效能或交接測試，五個專案也尚未整合。</em></p>
+
+          <section aria-labelledby="sources-heading">
+            <h2 id="sources-heading">參考來源與操作文件</h2>
+            <ul>
+              <li><a href="https://github.com/Koimsurai/Arke#features" target="_blank" rel="noopener noreferrer">開源檔案管理器（Arke）功能說明（#features）</a></li>
+              <li><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">開源檔案管理器（Arke）GitHub 專案</a></li>
+              <li><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">開源檔案管理器（RustyFiles）GitHub 專案</a></li>
+              <li><a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">RustyFiles 官方預覽說明</a></li>
+              <li><a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">開源轉檔工具（Filee）命令列說明（#command-line）</a></li>
+              <li><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">世界監測儀表板（WorldMonitor）GitHub 專案</a></li>
+              <li><a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">WorldMonitor 官方公開儀表板</a></li>
+              <li><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Windows 資源監控專案（Argus）GitHub 專案</a></li>
+            </ul>
+          </section>
+
+          <nav class="note-box" aria-labelledby="series-nav-heading">
+            <h2 id="series-nav-heading" style="margin-top:0">系列延伸閱讀（本機搜尋實驗室）</h2>
+            <ol>
+              <li><a href="local-search-lab-ai-decision-system.html">我想打造一個能自動整合各種資訊的 AI 決策系統</a></li>
+              <li><a href="local-search-lab-cross-system-data-cards.html">如何讓 AI 看懂散落在不同系統、不同格式的資料？</a></li>
+              <li><a href="local-search-lab-dynamic-workbench-ui.html">如果工作介面能隨著你的問題即時生成？從 WorldMonitor 得到的靈感</a></li>
+              <li><span aria-current="page"><strong>本篇：打造個人 AI 決策系統之前，我研究了這五個開源專案</strong></span></li>
+            </ol>
+            <div class="series-pager">
+              <a class="tiny-link" href="local-search-lab-dynamic-workbench-ui.html">上一篇：如果工作介面能隨著你的問題即時生成？從 WorldMonitor 得到的靈感</a>
+            </div>
+          </nav>
+
+          <hr class="soft-rule" style="margin:36px 0 22px">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <a class="tiny-link" href="index.html">返回技術文章列表</a>
+          </div>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">常見問題</h2>
+            <details><summary>交接筆記至少要留下什麼？</summary><p>留下結論、原件位置、版本、核對依據、待查事項和負責窗口。</p></details>
+            <details><summary>接手人打不開原件怎麼辦？</summary><p>若因格式打不開，可先保留原件並轉出檢視副本核對；若是權限不足，先請有權限的窗口協助確認，並標示尚未核實。</p></details>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="logo" href="../index.html"><strong>Nio<span>.</span>Chen</strong><small>LAB &amp; NOTES</small></a>
+        <p>© 2026 Nio Chen · Built with static HTML &amp; Cloudflare Pages</p>
+      </div>
+      <div class="footer-links">
+        <a href="../projects/index.html">作品與實驗室</a>
+        <a href="../journal/index.html">技術文章</a>
+        <a href="../about.html">關於</a>
+        <a href="https://github.com/minxinchen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </footer>
+  <script defer src="../assets/site.js"></script>
+</body>
+</html>
