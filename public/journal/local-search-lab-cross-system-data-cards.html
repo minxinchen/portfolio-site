@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
-  <meta name="description" content="跨系統檔案只靠型號搜尋容易拿錯圖，因此設計以資料卡標註原件位置、權限、批號關聯與待確認缺口；並說明以 Filee 轉檔看清標籤後，須由倉管與品保核對交付版次。">
+  <meta name="description" content="只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。">
   <title>如何讓 AI 看懂散落在不同系統、不同格式的資料？ · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-cross-system-data-cards.html">
   <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-cross-system-data-cards.html">
@@ -13,7 +13,7 @@
   <meta property="article:modified_time" content="2026-12-29">
   <meta name="author" content="Nio Chen">
   <meta property="og:title" content="如何讓 AI 看懂散落在不同系統、不同格式的資料？ · Nio">
-  <meta property="og:description" content="跨系統檔案只靠型號搜尋容易拿錯圖，因此設計以資料卡標註原件位置、權限、批號關聯與待確認缺口；並說明以 Filee 轉檔看清標籤後，須由倉管與品保核對交付版次。">
+  <meta property="og:description" content="只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
   <script type="application/ld+json">
@@ -23,7 +23,7 @@
     {
       "@type": "TechArticle",
       "headline": "如何讓 AI 看懂散落在不同系統、不同格式的資料？",
-      "description": "跨系統檔案只靠型號搜尋容易拿錯圖，因此設計以資料卡標註原件位置、權限、批號關聯與待確認缺口；並說明以 Filee 轉檔看清標籤後，須由倉管與品保核對交付版次。",
+      "description": "只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。",
       "inLanguage": "zh-Hant",
       "dateModified": "2026-12-29",
       "author": {
@@ -130,7 +130,7 @@
           <a class="back-link" href="index.html">← 返回技術文章</a>
           <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // 本機搜尋實驗室</p>
           <h1><span class="title-keep">如何讓 AI 看懂</span><wbr><span class="title-keep">散落在不同系統、</span><wbr><span class="title-keep">不同格式的資料？</span></h1>
-          <p class="lead">跨系統檔案只靠型號搜尋容易拿錯圖，因此設計以資料卡標註原件位置、權限、批號關聯與待確認缺口；並說明以 Filee 轉檔看清標籤後，須由倉管與品保核對交付版次。</p>
+          <p class="lead">只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。</p>
           <div class="article-info">
             <span>本站刊登 <time datetime="2026-12-29">2026-12-29</time> · 更新 <time datetime="2026-12-29">2026-12-29</time></span>
             <span>Nio Chen</span>
@@ -139,17 +139,15 @@
         </header>
 
         <article class="article-prose">
-          <p>把客訴信、工程圖和出貨單都轉成能搜尋的文字，AI 就能找到三份都寫著 P100 的資料。但如果十家客戶都買這個型號，它該打開哪一張圖？</p>
+          <p>把客訴信、工程圖和出貨單都建進搜尋系統，AI 就能撈出三份寫著 P100 的資料。但如果十家客戶都買同型號，它該開哪一張圖？</p>
 
-          <p>我想讓每份資料多帶一張卡。卡上寫清楚原件在哪裡、誰可以看、哪個欄位把它與其他資料連起來，還有哪些地方需要人確認。</p>
+          <p>我想讓每份資料多帶一張「資料卡」，記下原件位置、誰能看、用哪個欄位連到其他檔案，以及哪些地方還待人工確認。</p>
 
           <h2>客戶問的是九月那批貨</h2>
 
           <p>「你傳來的是最新版。我問的是，九月寄給我的那批，照哪一版做的？」</p>
 
-          <p>延續上篇的虛構案例。甲公司分兩次收貨，中間發生過一次改版。倉庫裡還有先前做好的庫存。即使出貨日在改版之後，也不能只靠日期選圖。</p>
-
-          <p>這次我會先向客戶要包裝標籤照片。假設照片裡能讀到 L082，我就有了一條可以逐步核對的路。</p>
+          <p>甲公司分兩次收貨，中間改過版，倉庫也有舊庫存，光靠出貨日期選圖一定會錯。我會先請客戶拍包裝標籤，讀出批號 L082，再順著批號逐項核對：</p>
 
           <div class="data-table">
             <table>
@@ -180,29 +178,28 @@
             </table>
           </div>
 
-          <p>每一列都要能回到原始附件、表格列或文件頁面。若兩個工廠都用過 L082，還得加上廠別。這就是我會讓工作台顯示配對依據的原因。</p>
+          <p>每一列都要能點回原始附件、表格或文件頁；若兩座工廠都用過 L082，還得補上廠別。</p>
 
-          <h2>轉檔最有用的時候，可能只是讓人看清一個字</h2>
+          <h2>先把不同格式變成能讀的資料</h2>
 
-          <p>假設現場用手機拍了標籤，收件人的電腦打不開 HEIC。可以參考<a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener noreferrer">開源轉檔工具（Filee）</a>的<a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">命令列說明</a>。先確認已安裝命令列工具，只有桌面程式的話，請先查看所用平台的安裝說明。</p>
+          <p>跨部門檔案格式五花八門，還沒談 AI，光是打不開就足以卡關。開源工具 <a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener noreferrer">Filee</a> 是完全離線的萬用批次轉檔工具，檔案丟進資料夾就能自動批次轉，資料不上傳雲端。</p>
 
-          <p>在測試資料夾放一張名為 photo.heic 的示意照片，於該資料夾執行 <code>filee convert photo.heic --to jpg</code>。把輸出圖片和原照並排，確認最後一碼是 2 還是 Z。字跡模糊就請現場補拍。轉檔不能補回原照沒拍到的細節。</p>
+          <p>不用裝 AutoCAD，就能把 CAD 工程圖（DWG、DXF）轉成 PDF 或圖片；不用裝 Office，就能把 PDF、Word、簡報、Outlook 郵件轉成可編輯的 Word 或純文字檔，把 Excel 轉成純資料表（CSV），也能把手機拍的 HEIC 照片直接轉成電腦打得開的 JPG。</p>
+
+          <p>現場拍來的 HEIC 標籤照只是其中一個日常例子：轉成 JPG 打開核對批號最後一碼是 2 還是 Z，字跡模糊就請現場補拍。真正省力的，是整批工程圖、郵件與報表都不用開專業軟體，就能直接轉成能看、能搜的檔案。</p>
 
           <h2>什麼時候可以回覆客戶？</h2>
 
-          <p>照片確認後，工作台可以列出候選出貨單。倉管確認批次，品保核對工單、變更範圍與實際生產紀錄後，業務才有依據回覆交付版次。</p>
+          <p>標籤確認後，工作台列出候選出貨單；倉管確認批次、品保核對工單與生產紀錄，業務才有依據回覆圖版。</p>
 
-          <p>如果目前只拿到照片，我會回信說「已收到標籤照片，正在核對 L082 的生產紀錄。確認交付版次後再提供對應圖面。」</p>
+          <p>若只拿到照片，我會先回信：「已收到標籤照片，正在核對 L082 的生產紀錄，確認交付版次後再提供對應圖面。」我希望 AI 把「正在核對」留在資料卡上，下一位同事打開就知道要找品保，還不能寄圖。</p>
 
-          <p>我希望 AI 能把這句話裡的「正在核對」保留下來。下一位同事打開資料卡時，就知道要找品保，也知道還不能把圖寄出去。</p>
-
-          <p class="muted"><em>設計筆記 02。批次及情境均為虛構，資料卡尚未實作，轉檔步驟未上機實測。</em></p>
+          <p class="muted"><em>設計構想筆記 02：資料卡與流程仍在規劃階段，尚未實作。</em></p>
 
           <section aria-labelledby="sources-heading">
             <h2 id="sources-heading">參考來源與操作文件</h2>
             <ul>
               <li><a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener noreferrer">開源轉檔工具（Filee）GitHub 專案</a></li>
-              <li><a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">Filee 命令列說明（#command-line 操作文件）</a></li>
             </ul>
           </section>
 

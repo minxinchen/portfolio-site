@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
-  <meta name="description" content="借鏡 WorldMonitor 固定座標切換圖層的思路，LSL 構想讓 AI 依提問組合預定義面板、寫明日期依據與查詢條件，避免只看第三季時漏掉跨月客訴信。">
+  <meta name="description" content="借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。">
   <title>如果工作介面能隨問題即時生成？從 WorldMonitor 得到的靈感 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-dynamic-workbench-ui.html">
   <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-dynamic-workbench-ui.html">
@@ -13,7 +13,7 @@
   <meta property="article:modified_time" content="2026-12-29">
   <meta name="author" content="Nio Chen">
   <meta property="og:title" content="如果工作介面能隨問題即時生成？從 WorldMonitor 得到的靈感 · Nio">
-  <meta property="og:description" content="借鏡 WorldMonitor 固定座標切換圖層的思路，LSL 構想讓 AI 依提問組合預定義面板、寫明日期依據與查詢條件，避免只看第三季時漏掉跨月客訴信。">
+  <meta property="og:description" content="借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
   <script type="application/ld+json">
@@ -23,7 +23,7 @@
     {
       "@type": "TechArticle",
       "headline": "如果工作介面能隨著你的問題即時生成？從 WorldMonitor 得到的靈感",
-      "description": "借鏡 WorldMonitor 固定座標切換圖層的思路，LSL 構想讓 AI 依提問組合預定義面板、寫明日期依據與查詢條件，避免只看第三季時漏掉跨月客訴信。",
+      "description": "借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。",
       "inLanguage": "zh-Hant",
       "dateModified": "2026-12-29",
       "author": {
@@ -130,7 +130,7 @@
           <a class="back-link" href="index.html">← 返回技術文章</a>
           <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // 本機搜尋實驗室</p>
           <h1><span class="title-keep">如果工作介面</span><wbr><span class="title-keep">能隨著你的問題</span><wbr><span class="title-keep">即時生成？</span><wbr><span class="title-keep">從 WorldMonitor</span> <span class="title-keep">得到的靈感</span></h1>
-          <p class="lead">借鏡 WorldMonitor 固定座標切換圖層的思路，LSL 構想讓 AI 依提問組合預定義面板、寫明日期依據與查詢條件，避免只看第三季時漏掉跨月客訴信。</p>
+          <p class="lead">借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。</p>
           <div class="article-info">
             <span>本站刊登 <time datetime="2026-12-29">2026-12-29</time> · 更新 <time datetime="2026-12-29">2026-12-29</time></span>
             <span>Nio Chen</span>
@@ -139,23 +139,23 @@
         </header>
 
         <article class="article-prose">
-          <p>我想像的工作台，打開時可以只有一句「你想查什麼？」。問業績，畫面展開報表。追問客訴，旁邊出現郵件時間軸。再說「把交付圖放大」，同一批貨的圖面就留在報表旁邊。</p>
+          <p>我想像的工作台，打開時只有一句「你想查什麼？」。問業績展開報表，追問客訴旁邊出現郵件時間軸，再說「把交付圖放大」，同一批貨的圖面就留在報表旁。</p>
 
-          <p>這裡的「生成」有個界線。我希望 AI 從一組已經定義好用途的面板裡挑選、排列，並把查詢條件寫在畫面上。使用者可以逐項改動，也能退回上一個畫面。</p>
+          <p>這裡的「生成」有個界線：AI 不是憑空亂畫網頁，而是從幾種固定用途的區塊裡挑選、排列，並把篩選條件寫在畫面上，讓使用者隨時修改或退回上一步。</p>
 
-          <h2>先試著切換一張地圖</h2>
+          <h2>把不同來源疊在同一個座標上</h2>
 
-          <p>打開<a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">世界監測儀表板（WorldMonitor）</a>，點「啟動儀表板」。如果出現初次引導（START WITH A VIEW），先關閉。固定視野，從圖層選單選一個尚未開啟的船舶交通或航班延誤圖層。等標記出現，再取消勾選。若畫面沒有變化，可換區域或確認該圖層目前是否有資料。</p>
+          <p>靈感來自開源網站 <a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">WorldMonitor</a>。它把新聞、航運塞港、航班延誤和股市全疊在同一張世界地圖上，開關一按就能切換不同來源，不用開十個分頁來回找。</p>
 
-          <p><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">這個開源專案</a>用地理位置把不同事件擺在一起。最吸引我的是，切換圖層時，我仍然知道自己在看哪一個地方。</p>
+          <p><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">這個開源專案</a>最吸引我的地方，是無論切了幾個開關，我都還知道自己在看哪一個地方。</p>
 
-          <p>如果把地點換成一批貨呢？</p>
+          <p>借鏡這個做法，把地圖換成「同一家客戶」或「同一批貨」，訂單、客訴信和工程圖全在同一個畫面裡切著看，不會一換分頁就忘了自己在查哪筆案子。</p>
 
           <h2>「只看第三季」讓一封信消失了</h2>
 
-          <p>延續虛構的甲公司案例。我正在查 L082。九月二十八日出貨，十月二日收到客訴信。主管要我「只看第三季」。假如工作台把所有面板一律切到七月至九月，客訴信就從眼前消失了。</p>
+          <p>正在查甲公司的 L082：九月二十八日出貨，十月二日收到客訴信。主管要「只看第三季」，如果系統把所有區塊硬切到七月至九月，這封信就消失了。</p>
 
-          <p>這時候我希望系統多問一句，「你要按收信日，還是按出貨日？」</p>
+          <p>這時我希望系統多問一句：「你要按收信日，還是按出貨日？」</p>
 
           <div class="data-table">
             <table>
@@ -172,25 +172,25 @@
                 </tr>
                 <tr>
                   <td>品保要追蹤第三季交付的批次</td>
-                  <td>依出貨日篩選。若信件與 L082 的關聯已核對，保留它並標示十月二日收信。</td>
+                  <td>依出貨日篩選。確認與 L082 相關後保留，並標示十月二日收信。</td>
                 </tr>
                 <tr>
                   <td>業務要帶資料拜訪</td>
-                  <td>固定 L082，並排信件、交付圖與尚待確認的問題。</td>
+                  <td>固定 L082，並排信件、交付圖與待確認問題。</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p>我會把「第三季出貨，含後續來信，資料更新至十月二日」留在畫面頂端。即使同事只收到一張截圖，也能理解十月的信為何在這裡。</p>
+          <p>畫面頂端留著「第三季出貨，含後續來信，資料更新至十月二日」，同事就算只收到截圖，也能看懂十月的信為何在這裡。</p>
 
           <h2>哪一種畫面值得留下？</h2>
 
-          <p>每天開工時，情報首頁適合看異動。接到客戶電話時，固定的客戶頁能讓我迅速找到前情。追查異常時，按問題組合畫面才最有吸引力。</p>
+          <p>每天開工看異動首頁，接客戶電話開固定客戶頁，追查異常時依問題現場組裝。</p>
 
-          <p>三種畫面是否都需要，還得實際試過。我想先測一個很小的動作。當我把日期從收信日改成出貨日，畫面能不能說明那封信為什麼重新出現，並讓我一鍵回到原信？</p>
+          <p>三種是否都需要，還得實際試過。我想先驗證一個動作：把日期從收信日改成出貨日時，畫面能不能說明那封信為何重新出現，並一鍵點回原信？</p>
 
-          <p class="muted"><em>設計筆記 03。地圖入口與引導文案已核對，未實測即時圖層切換。公司資料與公開地圖沒有串接，語音工作台仍是構想。</em></p>
+          <p class="muted"><em>設計構想筆記 03：動態工作台仍在規劃階段，尚未實作。</em></p>
 
           <section aria-labelledby="sources-heading">
             <h2 id="sources-heading">參考來源與操作文件</h2>

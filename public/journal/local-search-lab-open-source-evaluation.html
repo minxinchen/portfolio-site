@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <script>try{const s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark")document.querySelector('meta[name="color-scheme"]').content=s;}catch{}</script>
-  <meta name="description" content="以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。">
+  <meta name="description" content="以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。">
   <title>打造個人 AI 決策系統之前，我研究了這五個開源專案 · Nio</title>
   <link rel="canonical" href="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html">
   <meta property="og:url" content="https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html">
@@ -13,7 +13,7 @@
   <meta property="article:modified_time" content="2026-12-29">
   <meta name="author" content="Nio Chen">
   <meta property="og:title" content="打造個人 AI 決策系統之前，我研究了這五個開源專案 · Nio">
-  <meta property="og:description" content="以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。">
+  <meta property="og:description" content="以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。">
   <meta property="og:type" content="article">
   <meta property="og:image" content="https://portfolio-site-1b8.pages.dev/assets/og-card.png">
   <script type="application/ld+json">
@@ -23,7 +23,7 @@
     {
       "@type": "TechArticle",
       "headline": "打造個人 AI 決策系統之前，我研究了這五個開源專案",
-      "description": "以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。",
+      "description": "以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。",
       "inLanguage": "zh-Hant",
       "dateModified": "2026-12-29",
       "author": {
@@ -130,7 +130,7 @@
           <a class="back-link" href="index.html">← 返回技術文章</a>
           <p class="smallcaps" style="margin:22px 0 0">AI 工作流 // 本機搜尋實驗室</p>
           <h1><span class="title-keep">打造個人</span> <span class="title-keep">AI 決策系統之前，</span><wbr><span class="title-keep">我研究了</span><wbr><span class="title-keep">這五個開源專案</span></h1>
-          <p class="lead">以「換人接手能否從結論查回原件」為標準，整理 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個專案的評估方法，並規劃優先驗證的關聯核對測試。</p>
+          <p class="lead">以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。</p>
           <div class="article-info">
             <span>本站刊登 <time datetime="2026-12-29">2026-12-29</time> · 更新 <time datetime="2026-12-29">2026-12-29</time></span>
             <span>Nio Chen</span>
@@ -141,58 +141,54 @@
         <article class="article-prose">
           <p>如果明天換人接手，他能從我的結論一路查回原件嗎？</p>
 
-          <p>我用這個問題挑了五個開源專案。想快速找文件，我會看 RustyFiles 和 Arke。遇到同事打不開的格式，會試 Filee。想讓同一件事的不同資料一起出現在畫面上，我會研究 WorldMonitor。至於監控資源的 Argus，我決定先放一旁。</p>
+          <p>帶著這個問題，我研究了五個開源專案，拆解它們各自能解決什麼現場痛點，以及整套系統還得自己補上哪幾段。</p>
 
-          <h2>用一份沒有附件的交接筆記做測試</h2>
+          <h2>一份沒有附件的交接筆記，能幫上多少忙？</h2>
 
-          <p>想像甲公司的採購半小時後要開會，原本負責的同事今天休假。你只拿到一份筆記。</p>
+          <p>甲公司採購半小時後開會，負責同事休假，接手的人只拿到一段筆記：</p>
 
           <blockquote>
             <p>甲公司，P100，批次 L082。九月二十八日出貨，十月二日收到尺寸客訴。交付圖版待品保確認。</p>
           </blockquote>
 
-          <p>在 Windows 測試資料夾裡，把這段虛構內容存為 handoff.md。依<a href="https://github.com/Koimsurai/Arke#features" target="_blank" rel="noopener noreferrer">檔案管理器（Arke）的功能說明</a>，選取檔案按空白鍵，用快速預覽（Quick Look）讀取筆記。</p>
+          <p>就算一秒就能打開檔案，沒有連回原件的出貨單和工單，接手的人依然說不出這批貨照哪一版做。工具能把單一動作變快，但「把線索串成同一件事」得靠系統補齊。</p>
 
-          <p>現在請接手的同事找出貨單。只給他這份筆記，即使一秒就能讀完，也沒辦法確認那批貨究竟交給了誰。</p>
-
-          <p>這個缺口，剛好說明我為什麼要把工具分開看。</p>
-
-          <h2>五個專案，各試一件事</h2>
+          <h2>五個開源工具，各自能幹嘛？</h2>
 
           <div class="data-table">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">開源專案</th>
-                  <th scope="col">我會怎麼評估</th>
-                  <th scope="col">需要另外解決的問題</th>
+                  <th scope="col">開源工具</th>
+                  <th scope="col">它能幹嘛（應用）</th>
+                  <th scope="col">系統還得補什麼</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">RustyFiles</a></td>
-                  <td>將兩份同型號的測試圖面放在一起，依<a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">預覽說明</a>按空白鍵，比對客戶欄。</td>
-                  <td>如何知道哪張圖適用於該批出貨？</td>
+                  <td>加強版電腦資料夾總管：開幾千份圖檔、報價單不轉圈卡死；壓縮檔免解壓直看；左右雙視窗並排比對兩版文件。</td>
+                  <td>辨識哪一版對應這批出貨。</td>
                 </tr>
                 <tr>
                   <td><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">Arke</a></td>
-                  <td>延續上面的筆記練習，大量檔案處理期間再切換預覽，觀察前台能否繼續操作。</td>
-                  <td>背景工作失敗時，如何告知使用者哪些資料還沒處理？</td>
+                  <td>解決 Windows 背景複製或整理幾千個檔案時整個視窗卡住點不動的問題，背景照跑、前台照常秒開檔案查資料。</td>
+                  <td>背景處理失敗或漏檔時主動提醒。</td>
                 </tr>
                 <tr>
-                  <td><a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">Filee</a></td>
-                  <td>安裝命令列工具後，在測試目錄執行 <code>filee convert photo.heic --to jpg</code>，比對標籤照片。</td>
-                  <td>如何保留原件與轉檔副本的對應關係？</td>
+                  <td><a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener noreferrer">Filee</a></td>
+                  <td>完全離線的萬用批次轉檔：免裝 AutoCAD 轉 DWG、DXF 為 PDF 或圖片；免裝 Office 轉 PDF、Word、簡報、Outlook 郵件為 Word 或純文字，Excel 轉 CSV，HEIC 轉 JPG，資料不上雲。</td>
+                  <td>保留原件與轉檔副本的對應，讓 AI 與人能回查原檔。</td>
                 </tr>
                 <tr>
                   <td><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">WorldMonitor</a></td>
-                  <td>在<a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">公開儀表板</a>固定地區、切換圖層，觀察哪些資訊跟著改變。</td>
-                  <td>換到企業資料，如何固定客戶或批次並保留不同日期？</td>
+                  <td>把新聞、航運塞港、航班延誤和股市疊在同一張世界地圖上，開關一按切換來源，免開十個分頁來回找。</td>
+                  <td>把地圖換成同一家客戶或同一批貨，處理跨月日期篩選。</td>
                 </tr>
                 <tr>
                   <td><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Argus</a></td>
-                  <td>若有 Windows 測試環境，可在轉檔前後查看程序的處理器與記憶體用量。</td>
-                  <td>我的目標是 Mac。先用內建工具量出瓶頸，再決定要不要另外做監控。</td>
+                  <td>加強版 Windows 工作管理員：大量轉檔或跑 AI 變慢時揪出吃爆 CPU 或記憶體的程式，可回查 30 天紀錄（內建僅 60 秒）。</td>
+                  <td>主力用 Mac 先放一旁，先量本機瓶頸再決定。</td>
                 </tr>
               </tbody>
             </table>
@@ -200,26 +196,21 @@
 
           <h2>我還得自己設計哪一段？</h2>
 
-          <p>我會把整個系統拆成五份工作。先依權限取得資料，再解析檔案並保留原件。第三步整理關聯，讓每個批號和版次都指向可查的紀錄。接著由 AI 把提問轉成查詢條件，最後交給畫面呈現結果和缺口。</p>
+          <p>系統分五步：依權限取資料、轉檔並留原件、建立批號與版次關聯、讓 AI 把提問轉成查詢條件、在畫面呈現結果與缺口。</p>
 
-          <p>我最想先動手測第三步。只要一張錯誤的圖被當成交付證明，前面搜尋得多快，後面畫面做得多漂亮，都救不了那封寄出去的信。</p>
+          <p>我最想先測第三步。一張錯的圖若被當成交付證明，前面搜得多快、畫面多漂亮，都救不了寄出去的信。</p>
 
-          <p>我的第一個測試會刻意抽掉甲公司的工單，只留下乙公司的同型號圖面。接手的人能不能指出「這張圖屬於乙公司，我還缺甲公司的工單」，並知道該向誰索取？</p>
+          <p>第一個測試會刻意抽掉甲公司工單，只留乙公司同型號圖面。接手的人能不能一眼指出「這張圖屬乙公司，還缺甲公司工單」，並知道該向誰索取？答得出來，我才往下做語音和動態介面。</p>
 
-          <p>這個問題答得出來，我才會往下試語音和動態介面。</p>
-
-          <p class="muted"><em>設計筆記 04。以上是依官方文件設計的評估方法。尚未執行工具效能或交接測試，五個專案也尚未整合。</em></p>
+          <p class="muted"><em>設計構想筆記 04：五套工具目前僅做架構選型研究，系統尚未實作。</em></p>
 
           <section aria-labelledby="sources-heading">
             <h2 id="sources-heading">參考來源與操作文件</h2>
             <ul>
-              <li><a href="https://github.com/Koimsurai/Arke#features" target="_blank" rel="noopener noreferrer">開源檔案管理器（Arke）功能說明（#features）</a></li>
-              <li><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">開源檔案管理器（Arke）GitHub 專案</a></li>
               <li><a href="https://github.com/gelenmedya/rustyfiles" target="_blank" rel="noopener noreferrer">開源檔案管理器（RustyFiles）GitHub 專案</a></li>
-              <li><a href="https://rustyfiles.com/" target="_blank" rel="noopener noreferrer">RustyFiles 官方預覽說明</a></li>
-              <li><a href="https://github.com/KnifeLemon/Filee#command-line" target="_blank" rel="noopener noreferrer">開源轉檔工具（Filee）命令列說明（#command-line）</a></li>
+              <li><a href="https://github.com/Koimsurai/Arke" target="_blank" rel="noopener noreferrer">開源檔案管理器（Arke）GitHub 專案</a></li>
+              <li><a href="https://github.com/KnifeLemon/Filee" target="_blank" rel="noopener noreferrer">開源轉檔工具（Filee）GitHub 專案</a></li>
               <li><a href="https://github.com/koala73/worldmonitor" target="_blank" rel="noopener noreferrer">世界監測儀表板（WorldMonitor）GitHub 專案</a></li>
-              <li><a href="https://www.worldmonitor.app/" target="_blank" rel="noopener noreferrer">WorldMonitor 官方公開儀表板</a></li>
               <li><a href="https://github.com/Ray-lea/Argus" target="_blank" rel="noopener noreferrer">Windows 資源監控專案（Argus）GitHub 專案</a></li>
             </ul>
           </section>

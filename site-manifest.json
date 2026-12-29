@@ -163,28 +163,28 @@
       "path": "/journal/local-search-lab-ai-decision-system.html",
       "title": "本機搜尋實驗室 01：AI 決策系統構想",
       "section": "Technical Field Notes",
-      "summary": "構想用一句提問整合訂單、郵件與工程圖並標出衝突證據，虛構案例、尚未實作。",
+      "summary": "本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，讓每項判斷都能回查原件、標出互相衝突的證據，最後交由人做決定。",
       "lastmod": "2026-12-29"
     },
     {
       "path": "/journal/local-search-lab-cross-system-data-cards.html",
       "title": "本機搜尋實驗室 02：跨系統資料卡與批號核對",
       "section": "Technical Field Notes",
-      "summary": "以資料卡標註原件位置、權限、批號關聯與缺口，由倉管與品保核對交付圖版。",
+      "summary": "只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。",
       "lastmod": "2026-12-29"
     },
     {
       "path": "/journal/local-search-lab-dynamic-workbench-ui.html",
       "title": "本機搜尋實驗室 03：問題驅動的動態工作介面",
       "section": "Technical Field Notes",
-      "summary": "借鏡 WorldMonitor 切換圖層思路，明示日期依據與篩選條件避免漏看跨月客訴。",
+      "summary": "借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。",
       "lastmod": "2026-12-29"
     },
     {
       "path": "/journal/local-search-lab-open-source-evaluation.html",
       "title": "本機搜尋實驗室 04：五個開源專案研究與交接測試",
       "section": "Technical Field Notes",
-      "summary": "以交接能否回查原件評估 RustyFiles、Arke、Filee、WorldMonitor 與 Argus。",
+      "summary": "以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。",
       "lastmod": "2026-12-29"
     },
     {

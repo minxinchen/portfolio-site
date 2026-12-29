@@ -31,9 +31,9 @@
 - [CRM Studio 的六條業務邏輯](https://portfolio-site-1b8.pages.dev/journal/crm-studio-business-logic.html): 從報價條件、流失原因到升級 ERP 的判斷。
 - [GitHub AI 工具選型](https://portfolio-site-1b8.pages.dev/journal/github-radar.html): 追蹤六期開源專案後，如何判斷是否值得安裝。
 - [GSC 未索引分流](https://portfolio-site-1b8.pages.dev/journal/gsc-not-indexed-triage.html): 區分訂閱網址、舊轉址與應收錄的正式頁面。
-- [本機搜尋實驗室 01：AI 決策系統構想](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html): 構想用一句提問整合訂單、郵件與工程圖並標出衝突證據，虛構案例、尚未實作。
-- [本機搜尋實驗室 02：跨系統資料卡與批號核對](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-cross-system-data-cards.html): 以資料卡標註原件位置、權限、批號關聯與缺口，由倉管與品保核對交付圖版。
-- [本機搜尋實驗室 03：問題驅動的動態工作介面](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-dynamic-workbench-ui.html): 借鏡 WorldMonitor 切換圖層思路，明示日期依據與篩選條件避免漏看跨月客訴。
-- [本機搜尋實驗室 04：五個開源專案研究與交接測試](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html): 以交接能否回查原件評估 RustyFiles、Arke、Filee、WorldMonitor 與 Argus。
+- [本機搜尋實驗室 01：AI 決策系統構想](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-ai-decision-system.html): 本機搜尋實驗室（LSL）構想用一句提問整合訂單、郵件、工程圖與待查事項，讓每項判斷都能回查原件、標出互相衝突的證據，最後交由人做決定。
+- [本機搜尋實驗室 02：跨系統資料卡與批號核對](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-cross-system-data-cards.html): 只靠型號搜尋容易拿錯圖，因此設計以資料卡記錄原件位置、權限、批號關聯與待查缺口；並介紹離線批次轉檔工具 Filee 如何把 CAD、文件、郵件與照片轉成能讀的格式，再交由倉管與品保核對交付版次。
+- [本機搜尋實驗室 03：問題驅動的動態工作介面](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-dynamic-workbench-ui.html): 借鏡 WorldMonitor 把新聞、航運與航班疊在同一張世界地圖上切換的做法，LSL 構想把「客戶或批號」當作固定座標，讓 AI 依提問組裝工作畫面並標明日期條件，避免只看第三季時漏掉跨月客訴信。
+- [本機搜尋實驗室 04：五個開源專案研究與交接測試](https://portfolio-site-1b8.pages.dev/journal/local-search-lab-open-source-evaluation.html): 以「換人接手能否從結論查回原件」為標準，拆解 RustyFiles、Arke、Filee、WorldMonitor 與 Argus 五個開源工具各自能解決什麼現場痛點，以及 AI 決策系統還得自己補上的核心環節。
 - [Claude 與 Codex 交接](https://portfolio-site-1b8.pages.dev/journal/session-continuity.html): 避免把模型互相引用的假設當成已確認需求。
 - [零點擊、CTR 與表單歸因](https://portfolio-site-1b8.pages.dev/journal/zero-click-ctr-and-lead-attribution.html): 調整內容導流，另行記錄詢價來源。
