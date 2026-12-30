@@ -6,9 +6,6 @@ const root = new URL('../public/', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
 const forbidden = /IRB|文獻回顧\s*20\s*篇|20\s*篇文獻|utm_|GA4|aggregateRating|["'](?:offers|price|review)["']/i;
 
-// One local-only POS demo. Keep all other HTML subject to manifest equality.
-export const unlistedDemo = 'd9344d0223c2bfa61a51b01081d82f16/index.html';
-
 export function generate(manifest) {
   const { siteUrl, author, pages, robots, llms } = manifest;
   const parsed = new URL(siteUrl);
@@ -32,8 +29,7 @@ export function generate(manifest) {
     }
   }
 
-  assert.ok(read(unlistedDemo).includes('<meta name="robots" content="noindex, nofollow, noarchive"'), 'Demo requires noindex');
-  const paths = readdirSync(root, { recursive: true }).filter(f => f.endsWith('.html') && f !== unlistedDemo).sort()
+  const paths = readdirSync(root, { recursive: true }).filter(f => f.endsWith('.html')).sort()
     .map(f => '/' + f.replace(/(^|\/)index\.html$/, '$1'));
   const byPath = new Map();
   const sections = new Map(llms.sections.map(label => [label, []]));

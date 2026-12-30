@@ -1,4 +1,3 @@
-import { unlistedDemo } from '../scripts/generate-geo-files.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -12,7 +11,7 @@ const llmsTxt = read('public/llms.txt');
 const shell = read('tools/wp-search-lab/src/shell.html');
 const wp = 'tools/wp-search-lab/index.html';
 const paths = readdirSync(new URL('../public/', import.meta.url), { recursive: true })
-  .filter(path => path.endsWith('.html') && path !== unlistedDemo).sort();
+  .filter(path => path.endsWith('.html')).sort();
 const canonical = path => origin + '/' + path.replace(/index\.html$/, '');
 const urls = paths.map(canonical).sort();
 const xml = read('public/sitemap.xml').trim();
@@ -222,21 +221,4 @@ for (const path of paths) test('GEO metadata, links and self-audit — ' + path,
     assert.equal(status(id), 'PASS', id);
   }
   assert.equal(status('geo-ai-citation'), 'UNKNOWN');
-});
-
-test('unlisted demo is isolated from navigation and discovery files', () => {
-  const token = unlistedDemo.split('/')[0];
-  for (const file of [...paths, 'robots.txt', 'llms.txt', 'sitemap.xml']) {
-    assert.ok(!read('public/' + file).includes(token), file);
-  }
-  assert.ok(!read('site-manifest.json').includes(token));
-  const nodes = walk(parse(read('public/' + unlistedDemo)));
-  const robots = nodes.filter(n => n.tagName === 'meta' && attr(n, 'name') === 'robots');
-  assert.deepEqual(robots.map(n => attr(n, 'content')), ['noindex, nofollow, noarchive']);
-  assert.ok(!nodes.some(n => n.tagName === 'a' || attr(n, 'value') === 'live'));
-  for (const n of nodes) {
-    for (const key of ['href', 'src']) {
-      if (attr(n, key)) assert.ok(attr(n, key).startsWith('./'));
-    }
-  }
 });
